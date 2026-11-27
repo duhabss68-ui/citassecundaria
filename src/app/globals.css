@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Sistema de diseño · Severo Conecta
+ * Los colores institucionales (--brand, --accent) se inyectan por escuela
+ * desde el servidor; todas las variantes se derivan con color-mix para que
+ * la personalización mantenga una paleta coherente y accesible.
+ */
+:root {
+  --brand: #1e3a8a;
+  --accent: #b45309;
+
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --ring: color-mix(in oklab, var(--brand) 55%, white);
+  --radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-50: color-mix(in oklab, var(--brand) 6%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 12%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 24%, white);
+  --color-brand-300: color-mix(in oklab, var(--brand) 40%, white);
+  --color-brand-500: color-mix(in oklab, var(--brand) 80%, white);
+  --color-brand-600: var(--brand);
+  --color-brand-700: color-mix(in oklab, var(--brand) 85%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 70%, black);
+  --color-brand-900: color-mix(in oklab, var(--brand) 55%, black);
+
+  --color-accent: var(--accent);
+  --color-accent-50: color-mix(in oklab, var(--accent) 8%, white);
+  --color-accent-100: color-mix(in oklab, var(--accent) 16%, white);
+  --color-accent-700: color-mix(in oklab, var(--accent) 85%, black);
+
+  --radius-xl: calc(var(--radius) - 0.25rem);
+  --radius-2xl: var(--radius);
+  --radius-3xl: calc(var(--radius) + 0.5rem);
+
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 12px 32px -8px rgb(15 23 42 / 0.16);
+
+  --animate-fade-in: fade-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  ::selection { background: color-mix(in oklab, var(--brand) 20%, white); }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+}
+
+@layer utilities {
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .text-balance { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── FullCalendar: integración con el sistema de diseño ───────────── */
+.fc {
+  --fc-border-color: var(--border);
+  --fc-today-bg-color: color-mix(in oklab, var(--brand) 6%, white);
+  --fc-event-border-color: transparent;
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: #f8fafc;
+  --fc-button-bg-color: var(--surface);
+  --fc-button-text-color: var(--foreground);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: #f1f5f9;
+  --fc-button-hover-border-color: var(--border);
+  --fc-button-active-bg-color: var(--brand);
+  --fc-button-active-border-color: var(--brand);
+  font-size: 0.875rem;
+}
+.fc .fc-button { border-radius: 0.75rem; font-weight: 500; padding: 0.4rem 0.8rem; box-shadow: none !important; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: white; }
+.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: var(--muted); text-decoration: none; text-transform: capitalize; }
+.fc .fc-event { border-radius: 0.5rem; padding: 1px 4px; cursor: pointer; }
+.fc .fc-timegrid-slot { height: 2.2rem; }
+.fc .fc-scrollgrid { border-radius: 0.75rem; overflow: hidden; }
+@media (max-width: 640px) {
+  .fc .fc-toolbar { flex-direction: column; gap: 0.5rem; }
+}
