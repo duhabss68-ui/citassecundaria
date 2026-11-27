@@ -11,8 +11,6 @@ export function NotificationBell({ userId, initialUnread }: { userId: string; in
   const [unread, setUnread] = useState(initialUnread);
   const router = useRouter();
 
-  useEffect(() => setUnread(initialUnread), [initialUnread]);
-
   useEffect(() => {
     const supabase = createClient();
     const channel = supabase

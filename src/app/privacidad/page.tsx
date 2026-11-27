@@ -12,6 +12,12 @@ export const metadata: Metadata = { title: "Aviso de privacidad" };
  * debe ser revisado y aprobado por la Unidad de Transparencia / área jurídica
  * de la autoridad educativa antes de su publicación oficial.
  */
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-8"><h2 className="mb-2 text-lg font-semibold">{title}</h2><div className="space-y-3 text-[15px] leading-relaxed text-slate-700">{children}</div></section>
+  );
+}
+
 export default async function PrivacyPage() {
   const school = await getSchool().catch(() => null);
   let officer: string | null = null;
@@ -21,10 +27,6 @@ export default async function PrivacyPage() {
     officer = data?.privacy_officer_contact ?? null;
   } catch { /* visitante anónimo: sin acceso a políticas */ }
   const name = school?.name ?? "Escuela Secundaria Francisco Severo Maldonado";
-
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <section className="mt-8"><h2 className="mb-2 text-lg font-semibold">{title}</h2><div className="space-y-3 text-[15px] leading-relaxed text-slate-700">{children}</div></section>
-  );
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8">

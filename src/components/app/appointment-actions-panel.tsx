@@ -33,7 +33,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
   const [open, setOpen] = useState<null | "decline" | "reschedule" | "cancel">(null);
   const [message, setMessage] = useState("");
 
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
   const future = new Date(a.starts_at).getTime() > now;
   const active = ["pending", "confirmed", "rescheduled"].includes(a.status);
   const awaitingMe = a.awaiting_role === role && future && active;

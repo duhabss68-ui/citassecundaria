@@ -58,7 +58,7 @@ export default async function Landing() {
                   <p className="text-xs text-emerald-700">Folio SC-26-K7M2QX · Aula 12</p>
                 </div>
               </div>
-              <div className="absolute -left-6 -bottom-6 hidden rounded-2xl border border-border bg-white p-3 shadow-lift sm:flex sm:items-center sm:gap-3">
+              <div className="absolute -left-6 -bottom-12 hidden rounded-2xl border border-border bg-white p-3 shadow-lift sm:flex sm:items-center sm:gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-accent-50 text-accent"><BellRing className="size-5" /></span>
                 <span className="text-sm"><span className="block font-semibold">Recordatorio</span><span className="text-muted">Tu reunión es mañana</span></span>
               </div>

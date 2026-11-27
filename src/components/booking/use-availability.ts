@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/client";
 import { addDays, schoolDate } from "@/lib/datetime";
 import type { Slot } from "@/lib/types";
 
+interface State { key: string; slots: Slot[]; error: string | null }
+
 /**
  * Disponibilidad de un docente, sincronizada en tiempo real:
  * - escucha el canal `availability:<docente>` (difusión desde la base de datos);
@@ -13,37 +15,40 @@ import type { Slot } from "@/lib/types";
  */
 export function useAvailability(opts: { teacherId: string | null; studentId: string | null; days: number; excludeAppointment?: string }) {
   const { teacherId, studentId, days, excludeAppointment } = opts;
-  const [slots, setSlots] = useState<Slot[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [changedAt, setChangedAt] = useState<number>(0);
+  const key = `${teacherId}|${studentId}|${days}|${excludeAppointment ?? ""}`;
+  const [state, setState] = useState<State | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [changedAt, setChangedAt] = useState(0);
   const seq = useRef(0);
 
-  const load = useCallback(async (silent = false) => {
+  const load = useCallback(async () => {
     if (!teacherId) return;
     const id = ++seq.current;
-    if (!silent) setLoading(true);
     const from = schoolDate();
     const r = await fetchSlots({ teacherId, studentId, from, to: addDays(from, Math.min(days, 62)), excludeAppointment });
     if (id !== seq.current) return;
-    if (r.ok) { setSlots(r.data ?? []); setError(null); } else setError(r.error);
-    setLoading(false);
-  }, [teacherId, studentId, days, excludeAppointment]);
+    setState({ key, slots: r.ok ? r.data ?? [] : [], error: r.ok ? null : r.error });
+    setRefreshing(false);
+  }, [teacherId, studentId, days, excludeAppointment, key]);
 
-  useEffect(() => { setSlots([]); load(); }, [load]);
+  const reload = useCallback(() => { setRefreshing(true); return load(); }, [load]);
+
+  useEffect(() => { void load(); }, [load]);
 
   useEffect(() => {
     if (!teacherId) return;
     const supabase = createClient();
     const channel = supabase.channel(`availability:${teacherId}`)
-      .on("broadcast", { event: "availability_changed" }, () => { setChangedAt(Date.now()); load(true); })
+      .on("broadcast", { event: "availability_changed" }, () => { setChangedAt(Date.now()); void load(); })
       .subscribe();
-    const onFocus = () => load(true);
+    const onFocus = () => void load();
     window.addEventListener("focus", onFocus);
-    const timer = window.setInterval(() => document.visibilityState === "visible" && load(true), 45_000);
+    const timer = window.setInterval(() => document.visibilityState === "visible" && load(), 45_000);
     return () => { supabase.removeChannel(channel); window.removeEventListener("focus", onFocus); window.clearInterval(timer); };
   }, [teacherId, load]);
 
+  const current = state?.key === key ? state : null;
+  const slots = useMemo(() => current?.slots ?? [], [current]);
   const byDate = useMemo(() => {
     const m = new Map<string, Slot[]>();
     for (const s of slots) {
@@ -53,5 +58,5 @@ export function useAvailability(opts: { teacherId: string | null; studentId: str
     return m;
   }, [slots]);
 
-  return { slots, byDate, loading, error, reload: load, changedAt };
+  return { slots, byDate, loading: !!teacherId && (!current || refreshing), error: current?.error ?? null, reload, changedAt };
 }

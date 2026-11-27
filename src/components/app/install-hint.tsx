@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const noop = () => () => {};
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -8,11 +10,9 @@ interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void>; 
 /** Botón de instalación de la PWA (Android/escritorio) o instrucciones para iPhone. */
 export function InstallHint() {
   const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [ios, setIos] = useState(false);
-  const [installed, setInstalled] = useState(false);
+  const ios = useSyncExternalStore(noop, () => /iphone|ipad|ipod/i.test(navigator.userAgent), () => false);
+  const installed = useSyncExternalStore(noop, () => window.matchMedia("(display-mode: standalone)").matches, () => false);
   useEffect(() => {
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    setInstalled(window.matchMedia("(display-mode: standalone)").matches);
     const on = (e: Event) => { e.preventDefault(); setEvt(e as BeforeInstallPromptEvent); };
     window.addEventListener("beforeinstallprompt", on);
     return () => window.removeEventListener("beforeinstallprompt", on);

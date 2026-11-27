@@ -30,7 +30,6 @@ export function InviteForm({ students }: { students: { id: string; name: string;
 
   useEffect(() => {
     if (!studentId) return;
-    setGuardians(null); setGuardianId("");
     loadGuardians(studentId).then((g) => { setGuardians(g); if (g.length === 1) setGuardianId(g[0].guardian_id); });
   }, [studentId]);
 
@@ -52,7 +51,7 @@ export function InviteForm({ students }: { students: { id: string; name: string;
           <ul className="max-h-96 space-y-1 overflow-y-auto" role="listbox" aria-label="Estudiantes">
             {filtered.map((s) => (
               <li key={s.id}>
-                <button type="button" role="option" aria-selected={studentId === s.id} onClick={() => setStudentId(s.id)}
+                <button type="button" role="option" aria-selected={studentId === s.id} onClick={() => { if (s.id !== studentId) { setGuardians(null); setGuardianId(""); setStudentId(s.id); } }}
                   className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left", studentId === s.id ? "bg-brand-50 text-brand-700 ring-1 ring-brand-200" : "hover:bg-slate-50")}>
                   <span className="font-medium">{s.name}</span><span className="text-sm text-muted">{s.group}</span>
                 </button>

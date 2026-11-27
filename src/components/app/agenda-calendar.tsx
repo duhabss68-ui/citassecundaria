@@ -7,21 +7,17 @@ import listPlugin from "@fullcalendar/list";
 import interactionPlugin from "@fullcalendar/interaction";
 import esLocale from "@fullcalendar/core/locales/es";
 import type { EventInput } from "@fullcalendar/core";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const MQ = "(max-width: 640px)";
+const subscribe = (cb: () => void) => { const mq = window.matchMedia(MQ); mq.addEventListener("change", cb); return () => mq.removeEventListener("change", cb); };
 
 /** Agenda interactiva (día / semana / mes / lista) en la zona horaria escolar. */
 export function AgendaCalendar({ events, slotMin = "07:00:00", slotMax = "16:00:00", hiddenDays = [0, 6] }: {
   events: EventInput[]; slotMin?: string; slotMax?: string; hiddenDays?: number[];
 }) {
   const router = useRouter();
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px)");
-    setMobile(mq.matches);
-    const on = () => setMobile(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
+  const mobile = useSyncExternalStore(subscribe, () => window.matchMedia(MQ).matches, () => false);
 
   return (
     <div className="rounded-2xl border border-border/70 bg-surface p-3 shadow-soft sm:p-4">

@@ -142,7 +142,7 @@ export function AppShell({ role, userId, name, avatarUrl, school, badges, unread
           <Link href="/inicio" className="rounded-xl lg:hidden"><SchoolMark school={school} /></Link>
           <p className="hidden truncate text-sm text-muted lg:block">{school.name}</p>
           <div className="flex items-center gap-1.5">
-            <NotificationBell userId={userId} initialUnread={unread} />
+            <NotificationBell key={unread} userId={userId} initialUnread={unread} />
             {userMenu}
           </div>
         </div>
