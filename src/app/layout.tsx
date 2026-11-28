@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1E4D3E",
+  themeColor: "#1F3B73",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -29,7 +29,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const school = await getSchool().catch(() => null);
-  const brand = school && HEX.test(school.primary_color) ? school.primary_color : "#1E4D3E";
+  const brand = school && HEX.test(school.primary_color) ? school.primary_color : "#1F3B73";
   const accent = school && HEX.test(school.accent_color) ? school.accent_color : "#5A3E9E";
 
   return (
@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-dvh font-sans">
         <InkFilter />
         {children}
-        <Toaster position="top-center" closeButton toastOptions={{ className: "!rounded-xl !border !border-[#d5ddd8] !font-sans !text-[15px] !text-[#1a2421]" }} />
+        <Toaster position="top-center" closeButton toastOptions={{ className: "!rounded-xl !border !border-[#D4DBE5] !font-sans !text-[15px] !text-[#18212F]" }} />
         <ServiceWorkerRegister />
       </body>
     </html>

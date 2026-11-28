@@ -198,7 +198,7 @@ export function ScheduleEditor(props: Props) {
                             return (
                               <button key={b.id} type="button" onClick={() => setDialog({ type: "block", block: { ...b, starts_at: hhmm(b.starts_at), ends_at: hhmm(b.ends_at) } })}
                                 className="absolute inset-x-1 overflow-hidden rounded-xl border border-line px-2 py-1 text-left text-[11px] font-bold leading-tight transition-transform hover:scale-[1.02]"
-                                style={{ top: top + 1, height: h - 2, background: `color-mix(in oklab, ${color} 28%, white)`, color: "#1A2421" }}>
+                                style={{ top: top + 1, height: h - 2, background: `color-mix(in oklab, ${color} 28%, white)`, color: "#18212F" }}>
                                 <span className="block truncate font-semibold">{b.kind === "class" ? (groupLabel(b.group_id) ?? "Clase") : "Administrativa"}</span>
                                 {h > 30 && <span className="block truncate opacity-80">{b.kind === "class" ? subjectName(b.subject_id) ?? b.label : b.label}</span>}
                                 {h > 44 && <span className="block opacity-70 tabular-nums">{hhmm(b.starts_at)}–{hhmm(b.ends_at)}</span>}

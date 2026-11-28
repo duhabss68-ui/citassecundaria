@@ -9,8 +9,8 @@ import type { ReasonCategory } from "@/lib/types";
 /* Paleta validada (CVD ΔE ≥ 18.3, visión normal ≥ 24): violeta del sello, verde y ámbar.
    Cada gráfica incluye su tabla de datos accesible. */
 const SERIES = { total: "#7A5BC7", no_show: "#C08A2E", attended: "#2F7D4F" };
-const GRID = "#E4EAE6";
-const AXIS = { fontSize: 13, fill: "#56635D", fontWeight: 500 };
+const GRID = "#E3E8EF";
+const AXIS = { fontSize: 13, fill: "#566173", fontWeight: 500 };
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 interface Monthly { month: string; total: number; attended: number; no_show: number; cancelled: number }
@@ -59,7 +59,7 @@ export function MonthlyChart({ data }: { data: Monthly[] }) {
                 <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
                 <Tooltip content={<TooltipBox />} cursor={{ stroke: "#94a3b8", strokeWidth: 1 }} />
-                <Legend iconType="plainline" wrapperStyle={{ fontSize: 14, fontWeight: 700 }} formatter={(v: string) => <span style={{ color: "#1A2421" }}>{v}</span>} />
+                <Legend iconType="plainline" wrapperStyle={{ fontSize: 14, fontWeight: 700 }} formatter={(v: string) => <span style={{ color: "#18212F" }}>{v}</span>} />
                 <Line type="monotone" dataKey="total" name="Solicitadas" stroke={SERIES.total} strokeWidth={2.5} dot={{ r: 4.5, strokeWidth: 2, stroke: "#fff", fill: SERIES.total }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }} />
                 <Line type="monotone" dataKey="attended" name="Atendidas" stroke={SERIES.attended} strokeWidth={2.5} dot={{ r: 4.5, strokeWidth: 2, stroke: "#fff", fill: SERIES.attended }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }} />
                 <Line type="monotone" dataKey="no_show" name="Inasistencias" stroke={SERIES.no_show} strokeWidth={2.5} dot={{ r: 4.5, strokeWidth: 2, stroke: "#fff", fill: SERIES.no_show }} activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }} />
@@ -87,7 +87,7 @@ export function ReasonsChart({ data }: { data: { reason: ReasonCategory; total: 
                 <YAxis type="category" dataKey="name" width={190} tick={AXIS} axisLine={false} tickLine={false} />
                 <Tooltip content={<TooltipBox />} cursor={{ fill: "#f1f5f9" }} />
                 <Bar dataKey="total" name="Citas" fill={SERIES.total} radius={[0, 4, 4, 0]} maxBarSize={22}>
-                  <LabelList dataKey="total" position="right" style={{ fontSize: 14, fill: "#1A2421", fontWeight: 700 }} />
+                  <LabelList dataKey="total" position="right" style={{ fontSize: 14, fill: "#18212F", fontWeight: 700 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

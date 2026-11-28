@@ -5,22 +5,22 @@
  * Sistema de diseño · Severo Conecta — «Citatorio»
  * La identidad viene del papeleo escolar mexicano: el citatorio, el talón
  * con folio y el sello de tinta violeta de la escuela. Superficies de papel
- * planas, líneas de gis y verde pizarrón. Un solo elemento memorable: el
+ * planas, líneas de gis y azul institucional. Un solo elemento memorable: el
  * sello. Todo lo demás, sobrio y muy legible (Atkinson Hyperlegible Next,
  * diseñada para personas con baja visión).
  * --brand y --accent son institucionales (se inyectan por escuela).
  */
 :root {
-  --brand: #1e4d3e;   /* verde pizarrón */
+  --brand: #1F3B73;   /* azul institucional */
   --accent: #5a3e9e;  /* tinta de sello */
 
-  --ink: #1a2421;
-  --background: #f4f6f3;
+  --ink: #18212F;
+  --background: #F3F5F8;
   --surface: #ffffff;
-  --foreground: #1a2421;
-  --muted: #56635d;
-  --line: #d5ddd8;
-  --border: #d5ddd8;
+  --foreground: #18212F;
+  --muted: #566173;
+  --line: #D4DBE5;
+  --border: #D4DBE5;
   --ring: #5a3e9e;
   --radius: 10px;
 }
@@ -54,7 +54,7 @@
   --color-accent-700: color-mix(in oklab, var(--accent) 80%, black);
 
   /* Tonos de apoyo (nombres heredados; valores sobrios) */
-  --color-sun: color-mix(in oklab, var(--brand) 10%, white);       /* realce: verde muy claro */
+  --color-sun: color-mix(in oklab, var(--brand) 10%, white);       /* realce: azul muy claro */
   --color-sun-soft: color-mix(in oklab, var(--brand) 5%, white);
   --color-sky: #dbe6ef;
   --color-sky-light: #e7eef4;
@@ -72,8 +72,8 @@
   --color-amber: #8a6410;
   --color-amber-soft: #faf2dc;
   --color-violet-soft: color-mix(in oklab, var(--accent) 8%, white);
-  --color-mist: #e4eae6;
-  --color-ice: #f4f6f3;
+  --color-mist: #E3E8EF;
+  --color-ice: #F3F5F8;
 
   --radius-xl: 8px;
   --radius-2xl: var(--radius);
@@ -129,7 +129,7 @@
   .sticker-hover { transition: border-color 0.15s ease, background-color 0.15s ease; }
   .sticker-hover:hover { border-color: color-mix(in oklab, var(--brand) 45%, white); }
 
-  /* Encabezado de sección: hoja con filete superior en verde pizarrón. */
+  /* Encabezado de sección: hoja con filete superior en azul institucional. */
   .band {
     position: relative;
     background-color: var(--surface);
@@ -224,25 +224,25 @@
 
 /* ── FullCalendar ────────────────────────────────────────────────── */
 .fc {
-  --fc-border-color: #d5ddd8;
+  --fc-border-color: #D4DBE5;
   --fc-today-bg-color: #edf3ef;
   --fc-event-border-color: transparent;
   --fc-page-bg-color: #ffffff;
-  --fc-neutral-bg-color: #f4f6f3;
+  --fc-neutral-bg-color: #F3F5F8;
   --fc-button-bg-color: #ffffff;
-  --fc-button-text-color: #1a2421;
-  --fc-button-border-color: #d5ddd8;
+  --fc-button-text-color: #18212F;
+  --fc-button-border-color: #D4DBE5;
   --fc-button-hover-bg-color: #edf3ef;
-  --fc-button-hover-border-color: #b9c6bf;
-  --fc-button-active-bg-color: #1e4d3e;
-  --fc-button-active-border-color: #1e4d3e;
+  --fc-button-hover-border-color: #B6C0CD;
+  --fc-button-active-bg-color: #1F3B73;
+  --fc-button-active-border-color: #1F3B73;
   --fc-now-indicator-color: #5a3e9e;
   font-size: 0.9rem;
 }
 .fc .fc-button { border-radius: 8px; font-weight: 600; padding: 0.4rem 0.85rem; box-shadow: none !important; }
 .fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
 .fc .fc-toolbar-title { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
-.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #1a2421; font-weight: 600; text-decoration: none; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #18212F; font-weight: 600; text-decoration: none; text-transform: capitalize; }
 .fc .fc-event { border-radius: 6px; padding: 1px 4px; cursor: pointer; font-weight: 600; }
 .fc .fc-timegrid-slot { height: 2.2rem; }
 .fc .fc-scrollgrid { border-radius: 10px; overflow: hidden; }

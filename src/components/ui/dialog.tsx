@@ -12,11 +12,11 @@ export function DialogContent({ className, children, title, description, ...prop
   React.ComponentProps<typeof D.Content> & { title: string; description?: string }) {
   return (
     <D.Portal>
-      <D.Overlay className="fixed inset-0 z-50 bg-[#1a2421]/40 data-[state=open]:animate-fade-in" />
+      <D.Overlay className="fixed inset-0 z-50 bg-[#18212F]/40 data-[state=open]:animate-fade-in" />
       <D.Content
         className={cn(
 "fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-2xl border border-line bg-surface p-6 pb-safe data-[state=open]:animate-fade-in",
-"sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:pb-6 sm:shadow-[0_24px_60px_-20px_rgb(26_36_33/0.35)] sm:data-[state=open]:animate-pop",
+"sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:pb-6 sm:shadow-[0_24px_60px_-20px_rgb(24_33_47/0.35)] sm:data-[state=open]:animate-pop",
           className,
         )}
         {...props}

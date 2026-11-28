@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function Switch({ className, ...props }: React.ComponentProps<typeof Sw.Root>) {
   return (
     <Sw.Root
-      className={cn("relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-[#c5d0ca] transition-colors data-[state=checked]:bg-brand disabled:opacity-50", className)}
+      className={cn("relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-[#C5CED9] transition-colors data-[state=checked]:bg-brand disabled:opacity-50", className)}
       {...props}
     >
       <Sw.Thumb className="block size-5 translate-x-1 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-6" />
@@ -35,7 +35,7 @@ export const DropdownMenuTrigger = Dd.Trigger;
 export function DropdownMenuContent({ className, ...props }: React.ComponentProps<typeof Dd.Content>) {
   return (
     <Dd.Portal>
-      <Dd.Content sideOffset={8} align="end" className={cn("z-50 min-w-60 rounded-xl border border-line bg-surface p-1.5 shadow-[0_16px_40px_-16px_rgb(26_36_33/0.3)] animate-pop", className)} {...props} />
+      <Dd.Content sideOffset={8} align="end" className={cn("z-50 min-w-60 rounded-xl border border-line bg-surface p-1.5 shadow-[0_16px_40px_-16px_rgb(24_33_47/0.3)] animate-pop", className)} {...props} />
     </Dd.Portal>
   );
 }

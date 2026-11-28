@@ -20,7 +20,7 @@ export const STATUS_META: Record<AppointmentStatus, {
   },
   cancelled: {
     label: "Cancelada", short: "Cancelada",
-    tone: "bg-mist text-muted", dot: "bg-[#8d9a93]", calendar: "#E4EAE6", calendarText: "#56635D",
+    tone: "bg-mist text-muted", dot: "bg-[#8C97A8]", calendar: "#E3E8EF", calendarText: "#566173",
     description: "La reunión no se realizará.",
   },
   rejected: {
@@ -30,7 +30,7 @@ export const STATUS_META: Record<AppointmentStatus, {
   },
   attended: {
     label: "Atendida", short: "Atendida",
-    tone: "bg-brand-50 text-brand-800", dot: "bg-brand", calendar: "#1E4D3E", calendarText: "#FFFFFF",
+    tone: "bg-brand-50 text-brand-800", dot: "bg-brand", calendar: "#1F3B73", calendarText: "#FFFFFF",
     description: "La reunión se realizó.",
   },
   no_show: {

@@ -40,7 +40,7 @@ export default async function AgendaPage() {
     }),
     ...(office ?? []).map((o) => ({ daysOfWeek: [o.weekday % 7], startTime: hhmm(o.starts_at), endTime: hhmm(o.ends_at), display: "background", backgroundColor: "#2F7D4F" })),
     ...(blocks ?? []).map((b) => ({ daysOfWeek: [b.weekday % 7], startTime: hhmm(b.starts_at), endTime: hhmm(b.ends_at), display: "background", backgroundColor: b.kind === "class" ? "#94A3B8" : "#CBD5E1" })),
-    ...(cal ?? []).map((e) => ({ title: e.title, start: e.starts_on, end: addDays(e.ends_on, 1), allDay: true, backgroundColor: e.kind === "activity" ? "#DBE6EF" : "#F3D9D6", borderColor: "transparent", textColor: "#1A2421" })),
+    ...(cal ?? []).map((e) => ({ title: e.title, start: e.starts_on, end: addDays(e.ends_on, 1), allDay: true, backgroundColor: e.kind === "activity" ? "#DBE6EF" : "#F3D9D6", borderColor: "transparent", textColor: "#18212F" })),
   ];
   const starts = (workdays ?? []).map((w) => w.starts_at).sort();
   const ends = (workdays ?? []).map((w) => w.ends_at).sort();

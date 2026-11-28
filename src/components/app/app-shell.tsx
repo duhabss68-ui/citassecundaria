@@ -181,7 +181,7 @@ export function AppShell({ role, userId, name, avatarUrl, school, badges, unread
                 Más
               </D.Trigger>
               <D.Portal>
-                <D.Overlay className="fixed inset-0 z-40 bg-[#1a2421]/40 data-[state=open]:animate-fade-in" />
+                <D.Overlay className="fixed inset-0 z-40 bg-[#18212F]/40 data-[state=open]:animate-fade-in" />
                 <D.Content className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-safe data-[state=open]:animate-fade-in">
                   <div className="mb-2 flex items-center justify-between px-2">
                     <D.Title className="text-[19px] font-bold text-ink">Menú</D.Title>

@@ -16,8 +16,8 @@ export function Citatorio({ school, className, animate = true }: { school: strin
   return (
     <figure aria-label="Ejemplo de cita confirmada" className={cn("relative mx-auto w-full max-w-[30rem]", className)}>
       {/* hoja de abajo, para dar grosor al papel */}
-      <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-[6px] border border-line bg-[#eef1ed]" />
-      <div className="relative rounded-[6px] border border-line bg-white px-6 pb-7 pt-6 shadow-[0_30px_60px_-30px_rgb(26_36_33/0.35)] sm:px-8">
+      <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-2 rounded-[6px] border border-line bg-[#EEF1F6]" />
+      <div className="relative rounded-[6px] border border-line bg-white px-6 pb-7 pt-6 shadow-[0_30px_60px_-30px_rgb(24_33_47/0.35)] sm:px-8">
         <div className="flex items-start justify-between gap-4 border-b-2 border-brand pb-3">
           <div>
             <p className="text-[13px] font-semibold text-muted">{school}</p>
@@ -29,7 +29,7 @@ export function Citatorio({ school, className, animate = true }: { school: strin
           {rows.map(([k, v]) => (
             <div key={k} className="grid grid-cols-[6.5rem_1fr] items-end gap-3">
               <dt className="text-[14px] text-muted">{k}</dt>
-              <dd className="border-b border-dotted border-[#b9c6bf] pb-0.5 text-[16px] font-semibold text-ink">{v}</dd>
+              <dd className="border-b border-dotted border-[#B6C0CD] pb-0.5 text-[16px] font-semibold text-ink">{v}</dd>
             </div>
           ))}
         </dl>

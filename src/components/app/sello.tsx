@@ -22,7 +22,7 @@ const TONES = {
   violeta: "#5A3E9E", // tinta oficial de la escuela
   verde: "#23613C",
   rojo: "#A8342F",
-  gris: "#56635D",
+  gris: "#566173",
 } as const;
 
 /** Sello de goma de la escuela: el elemento memorable de la interfaz. */
