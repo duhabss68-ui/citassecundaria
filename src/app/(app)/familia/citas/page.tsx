@@ -9,7 +9,6 @@ import { EmptyState } from "@/components/app/empty-state";
 import { PageHeader } from "@/components/app/page-header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CalendarArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Mis citas" };
 
@@ -29,7 +28,7 @@ export default async function GuardianAppointments({ searchParams }: { searchPar
 
   return (
     <>
-      <PageHeader tone="mint" art={<CalendarArt className="w-20" day="✓" />} title="Mis citas" description="Consulta el estado de tus reuniones, sus acuerdos y comprobantes."
+      <PageHeader title="Mis citas" description="Consulta el estado de tus reuniones, sus acuerdos y comprobantes."
         actions={<Button asChild><Link href="/familia/agendar"><CalendarPlus /> Agendar</Link></Button>} />
       <div className="mb-5 inline-flex rounded-xl bg-sky-soft p-1" role="tablist">
         {[["Próximas", "/familia/citas", !history], ["Historial", "/familia/citas?vista=historial", history]].map(([label, href, active]) => (

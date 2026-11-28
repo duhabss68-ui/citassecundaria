@@ -12,7 +12,6 @@ import { Card } from "@/components/ui/card";
 import { REASONS } from "@/lib/constants";
 import { formatDayFull, formatRange, relativeFromNow } from "@/lib/datetime";
 import { QuickResponse } from "./quick-response";
-import { BellArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Solicitudes" };
 
@@ -25,7 +24,7 @@ export default async function RequestsPage() {
 
   return (
     <>
-      <PageHeader tone="rose" art={<BellArt className="w-20" />} title="Solicitudes" description="Acepta, rechaza o propone otro horario. Las familias reciben tu respuesta al instante." />
+      <PageHeader title="Solicitudes" description="Acepta, rechaza o propone otro horario. Las familias reciben tu respuesta al instante." />
       {rows.length === 0 ? <EmptyState icon={Inbox} title="No hay solicitudes pendientes" description="Te avisaremos cuando una familia solicite una cita." /> : (
         <div className="grid gap-4 xl:grid-cols-2">
           {rows.map((a) => (

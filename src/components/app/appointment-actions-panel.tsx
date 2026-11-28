@@ -49,7 +49,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
   return (
     <div className="flex flex-col gap-2">
       {awaitingMe && (
-        <div className="mb-1 rounded-2xl border-2 border-ink bg-sun-soft p-3 text-[15px] font-bold text-ink">
+        <div className="mb-1 rounded-2xl border border-line bg-sun-soft p-3 text-[15px] font-bold text-ink">
           {a.status === "rescheduled" ? "Se propuso un nuevo horario. ¿Puedes asistir?" : role === "teacher" ? "Esta solicitud espera tu respuesta." : "Te invitaron a esta reunión. Confirma tu asistencia."}
         </div>
       )}
@@ -100,7 +100,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
       )}
 
       {canMarkAttendance && (
-        <div className="mt-1 rounded-2xl border-2 border-ink p-3">
+        <div className="mt-1 rounded-2xl border border-line p-3">
           <p className="mb-2 text-sm font-semibold">Registro de asistencia</p>
           <div className="grid grid-cols-2 gap-2">
             <Button variant={a.status === "attended" ? "success" : "outline"} disabled={pending} onClick={() => run(() => markAttendance(a.id, true), false)}>

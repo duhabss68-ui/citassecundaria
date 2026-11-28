@@ -42,7 +42,7 @@ export default async function GuardianAppointmentDetail({ params }: { params: Pr
             <CardContent className="pt-5 sm:pt-6">
               <div className="mb-5 flex items-center gap-4">
                 <Avatar name={a.teacher?.profile?.full_name ?? tName} src={publicStorageUrl("avatars", a.teacher?.profile?.avatar_path)} size={56} />
-                <div className="min-w-0 flex-1"><p className="font-display text-[22px] font-semibold text-ink">{tName}</p><StatusBadge status={a.status} /></div>
+                <div className="min-w-0 flex-1"><p className="text-[22px] font-semibold text-ink">{tName}</p><StatusBadge status={a.status} /></div>
               </div>
               <dl className="grid gap-4 sm:grid-cols-2">
                 {[
@@ -70,10 +70,10 @@ export default async function GuardianAppointmentDetail({ params }: { params: Pr
               <CardHeader><CardTitle className="flex items-center gap-2"><Handshake className="size-5 text-mint-dark" /> Acuerdos y compromisos</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {(notes as AppointmentNote[]).map((n) => (
-                  <div key={n.id} className="flex gap-3 rounded-xl border-2 border-ink p-4">
+                  <div key={n.id} className="flex gap-3 rounded-xl border border-line p-4">
                     {n.kind === "commitment" ? (n.completed_at ? <CheckCircle2 className="mt-0.5 size-5 text-mint-dark" /> : <ListChecks className="mt-0.5 size-5 text-tangerine" />) : <Handshake className="mt-0.5 size-5 text-ink" />}
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{n.kind === "commitment" ? "Compromiso" : "Acuerdo"}
+                      <p className="text-xs font-semibold text-muted">{n.kind === "commitment" ? "Compromiso" : "Acuerdo"}
                         {n.due_on && ` · fecha límite ${formatDate(n.due_on + "T18:00:00Z")}`}{n.completed_at && " · cumplido"}</p>
                       <p className="mt-1">{n.body}</p>
                     </div>

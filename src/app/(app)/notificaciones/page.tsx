@@ -11,7 +11,6 @@ import { relativeFromNow } from "@/lib/datetime";
 import type { Notification } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { MarkReadOnView } from "./mark-read";
-import { BellArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Notificaciones" };
 
@@ -23,7 +22,7 @@ const ICON: Record<string, { icon: typeof Bell; tone: string }> = {
   appointment_cancelled: { icon: CalendarX2, tone: "bg-sky-soft text-ink/80" },
   appointment_rescheduled: { icon: CalendarClock, tone: "bg-tangerine-soft text-ink" },
   appointment_reminder: { icon: AlarmClock, tone: "bg-sky-soft text-ink" },
-  announcement: { icon: Megaphone, tone: "border-2 border-ink bg-sun text-ink" },
+  announcement: { icon: Megaphone, tone: "border border-line bg-sun text-ink" },
   account_status: { icon: ShieldCheck, tone: "bg-mint-soft text-mint-dark" },
   link_status: { icon: ShieldCheck, tone: "bg-mint-soft text-mint-dark" },
 };
@@ -37,10 +36,10 @@ export default async function NotificationsPage() {
 
   return (
     <>
-      <PageHeader tone="sun" art={<BellArt className="w-20" />} title="Notificaciones" description="Confirmaciones, cambios, recordatorios y avisos de la escuela."
+      <PageHeader title="Notificaciones" description="Confirmaciones, cambios, recordatorios y avisos de la escuela."
         actions={unread.length > 0 && <ActionButton variant="outline" action={() => markNotificationsRead()}>Marcar todas como leídas</ActionButton>} />
       {rows.length === 0 ? <EmptyState icon={Bell} title="Sin notificaciones" description="Aquí verás cada novedad sobre tus citas." /> : (
-        <ul className="divide-y divide-mist overflow-hidden rounded-[22px] border-[2.5px] border-ink bg-surface shadow-[0_5px_0_var(--ink)]">
+        <ul className="divide-y divide-mist overflow-hidden rounded-xl border border-line bg-surface">
           {rows.map((n) => {
             const meta = ICON[n.kind] ?? { icon: Bell, tone: "bg-sky-soft text-ink/80" };
             const content = (
@@ -51,7 +50,7 @@ export default async function NotificationsPage() {
                   <p className="mt-0.5 text-sm text-ink/80">{n.body}</p>
                   <p className="mt-1 text-xs text-muted">{relativeFromNow(n.created_at)}</p>
                 </div>
-                {!n.read_at && <span className="mt-2 size-3 shrink-0 rounded-full border-2 border-ink bg-rose" aria-label="No leída" />}
+                {!n.read_at && <span className="mt-2 size-3 shrink-0 rounded-full border border-line bg-rose" aria-label="No leída" />}
               </div>
             );
             return <li key={n.id}>{n.link ? <Link href={n.link}>{content}</Link> : content}</li>;

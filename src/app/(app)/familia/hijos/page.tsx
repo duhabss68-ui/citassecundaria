@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { RELATIONSHIPS } from "@/lib/constants";
 import { LinkForm } from "./link-form";
 import { withdrawLink } from "../actions";
-import { KeyArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Mis hijos" };
 
@@ -36,7 +35,7 @@ export default async function ChildrenPage() {
 
   return (
     <>
-      <PageHeader tone="rose" art={<KeyArt className="w-20" />} title="Mis hijos" description="Vincula a tus hijos para consultar a sus docentes y agendar citas. La escuela valida cada vínculo para proteger a los estudiantes." />
+      <PageHeader title="Mis hijos" description="Vincula a tus hijos para consultar a sus docentes y agendar citas. La escuela valida cada vínculo para proteger a los estudiantes." />
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
           {links.length === 0 && (
@@ -62,7 +61,7 @@ export default async function ChildrenPage() {
                   {l.review_note && <p className="mt-1 text-sm text-[#c2255c]">{l.review_note}</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2">
-                  <span className={`inline-flex items-center gap-1 rounded-full border-2 border-ink px-2.5 py-1 font-display text-[13px] font-semibold ${s.tone}`}><s.icon className="size-3.5" />{s.label}</span>
+                  <span className={`inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[13px] font-semibold ${s.tone}`}><s.icon className="size-3.5" />{s.label}</span>
                   {l.status === "pending" && <ActionButton size="sm" variant="ghost" action={withdrawLink.bind(null, l.id)} confirm="¿Retirar esta solicitud?">Retirar</ActionButton>}
                 </div>
               </Card>

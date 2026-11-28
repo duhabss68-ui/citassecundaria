@@ -8,10 +8,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next, error } = await searchParams;
   return (
     <>
-      <h1 className="font-display text-[32px] font-bold leading-tight text-ink">Bienvenido de nuevo</h1>
+      <h1 className="text-[32px] font-bold leading-tight text-ink">Bienvenido de nuevo</h1>
       <p className="mt-1.5 text-[16px] font-semibold text-ink/75">Ingresa con el correo que registraste en la escuela.</p>
       {error && (
-        <p role="alert" className="mt-5 rounded-xl bg-sun-soft px-4 py-3 text-sm text-ink border-2 border-ink">
+        <p role="alert" className="mt-5 rounded-xl bg-sun-soft px-4 py-3 text-sm text-ink border border-line">
           {error === "link" ? "El enlace no es válido o ya expiró. Solicita uno nuevo." : "Ocurrió un problema. Inténtalo de nuevo."}
         </p>
       )}

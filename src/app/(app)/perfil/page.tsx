@@ -10,7 +10,6 @@ import { ROLE_LABEL } from "@/lib/constants";
 import { ProfileForm, AvatarForm, AssignmentForm } from "./forms";
 import { removeAvatar } from "./actions";
 import { removeAssignment } from "../docente/actions";
-import { Conecti } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Mi perfil" };
 
@@ -37,7 +36,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader tone="sky" art={<Conecti className="w-20" />} title="Mi perfil" description="Tus datos de contacto y preferencias de notificación." />
+      <PageHeader title="Mi perfil" description="Tus datos de contacto y preferencias de notificación." />
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <Card className="h-fit p-6 text-center">
           <Avatar name={profile.full_name} src={publicStorageUrl("avatars", profile.avatar_path)} size={96} className="mx-auto" />
@@ -64,7 +63,7 @@ export default async function ProfilePage() {
               <CardContent className="space-y-4">
                 <ul className="flex flex-wrap gap-2">
                   {assignments.map((a) => (
-                    <li key={a.id} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white py-1 pl-3 pr-1 text-sm">
+                    <li key={a.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-3 pr-1 text-sm">
                       <span className="size-2 rounded-full" style={{ background: a.subject?.color }} />
                       <span className="font-medium">{a.group?.grade?.level}° {a.group?.name}</span> · {a.subject?.name}
                       {a.is_tutor && <Star className="size-3.5 text-tangerine" aria-label="Tutor" />}

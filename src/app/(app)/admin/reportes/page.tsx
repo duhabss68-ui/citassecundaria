@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/form";
 import { addDays, schoolDate } from "@/lib/datetime";
-import { NotebookArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Reportes" };
 
@@ -15,7 +14,7 @@ export default async function ReportsPage() {
   const today = schoolDate();
   return (
     <>
-      <PageHeader tone="sky" art={<NotebookArt className="w-20" />} title="Reportes y exportaciones" description="Descarga información institucional en Excel o PDF." />
+      <PageHeader title="Reportes y exportaciones" description="Descarga información institucional en Excel o PDF." />
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader><CardTitle className="flex items-center gap-2"><CalendarDays className="size-5 text-ink" /> Citas por periodo</CardTitle>
@@ -53,7 +52,7 @@ export default async function ReportsPage() {
             <CardDescription>Cartel imprimible para que las familias entren a la plataforma desde su celular.</CardDescription></CardHeader>
           <CardContent className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/qr" alt="Código QR de acceso a la plataforma" className="size-28 rounded-xl border-2 border-ink bg-white p-2" />
+            <img src="/qr" alt="Código QR de acceso a la plataforma" className="size-28 rounded-xl border border-line bg-white p-2" />
             <div className="flex flex-col gap-2">
               <Button asChild variant="outline" size="sm"><a href="/qr?formato=png" download="severo-conecta-qr.png">Descargar PNG</a></Button>
               <Button asChild variant="outline" size="sm"><a href="/api/reportes/cartel-qr" target="_blank" rel="noopener">Cartel PDF</a></Button>

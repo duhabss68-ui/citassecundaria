@@ -36,7 +36,7 @@ export function LoginForm({ next, demo }: { next: string; demo: boolean }) {
       </p>
 
       {demo && (
-        <div className="mt-8 rounded-2xl border border-dashed border-ink bg-sun-soft p-4">
+        <div className="mt-8 rounded-2xl border border-dashed border-line bg-sun-soft p-4">
           <p className="text-sm font-semibold text-ink">Modo demostración</p>
           <p className="mb-3 text-xs text-ink">Explora la plataforma con datos ficticios.</p>
           <div className="grid grid-cols-3 gap-2">

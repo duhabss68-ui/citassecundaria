@@ -48,12 +48,12 @@ export function SettingsTabs({ school, policy, cycles, logoUrl }: {
                   <Field label="Teléfono" htmlFor="sc-phone" optional><Input id="sc-phone" name="phone" defaultValue={school.phone ?? ""} /></Field>
                   <Field label="Correo" htmlFor="sc-email" optional error={errors.email}><Input id="sc-email" name="email" type="email" defaultValue={school.email ?? ""} /></Field>
                 </div>
-                <fieldset className="rounded-2xl border-2 border-ink p-4">
+                <fieldset className="rounded-2xl border border-line p-4">
                   <legend className="flex items-center gap-2 px-1 text-sm font-semibold"><Palette className="size-4" /> Colores institucionales</legend>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {([["primary_color", "Color principal", primary, setPrimary], ["accent_color", "Color de acento", accent, setAccent]] as const).map(([name, label, value, set]) => (
                       <label key={name} className="flex items-center gap-3 text-sm font-medium">
-                        <input type="color" name={name} value={value} onChange={(e) => set(e.target.value)} className="size-12 cursor-pointer rounded-xl border-2 border-ink p-1" />
+                        <input type="color" name={name} value={value} onChange={(e) => set(e.target.value)} className="size-12 cursor-pointer rounded-xl border border-line p-1" />
                         <span>{label}<span className="block font-mono text-xs text-muted">{value.toUpperCase()}</span></span>
                       </label>
                     ))}
@@ -116,7 +116,7 @@ export function SettingsTabs({ school, policy, cycles, logoUrl }: {
           <CardHeader><CardTitle>Ciclos escolares</CardTitle><CardDescription>El historial de citas de ciclos anteriores se conserva y puede consultarse.</CardDescription></CardHeader>
           <CardContent className="space-y-2">
             {cycles.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-ink p-3.5">
+              <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3.5">
                 <div className="min-w-0 flex-1"><p className="font-semibold">Ciclo {c.name}</p><p className="text-sm text-muted">{formatDate(c.starts_on + "T18:00:00Z")} — {formatDate(c.ends_on + "T18:00:00Z")}</p></div>
                 {c.is_current ? <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink"><CheckCircle2 className="size-4" /> Vigente</span> : (
                   <ActionButton size="sm" variant="outline" action={activateCycle.bind(null, c.id, true)}

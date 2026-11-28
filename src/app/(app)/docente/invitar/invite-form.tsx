@@ -52,7 +52,7 @@ export function InviteForm({ students }: { students: { id: string; name: string;
             {filtered.map((s) => (
               <li key={s.id}>
                 <button type="button" role="option" aria-selected={studentId === s.id} onClick={() => { if (s.id !== studentId) { setGuardians(null); setGuardianId(""); setStudentId(s.id); } }}
-                  className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left", studentId === s.id ? "bg-sky-soft text-ink border-2 border-ink" : "hover:bg-ice")}>
+                  className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left", studentId === s.id ? "bg-sky-soft text-ink border border-line" : "hover:bg-ice")}>
                   <span className="font-medium">{s.name}</span><span className="text-sm text-muted">{s.group}</span>
                 </button>
               </li>

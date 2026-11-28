@@ -9,7 +9,6 @@ import { Avatar } from "@/components/app/avatar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StaffDialog } from "./staff-dialog";
-import { SchoolArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Docentes" };
 
@@ -28,8 +27,8 @@ export default async function TeachersAdmin({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader tone="sky" art={<SchoolArt className="w-24" />} title="Personal docente y directivo" description="Registra, activa o desactiva cuentas y consulta horarios." actions={<StaffDialog />} />
-      <form className="mb-4 max-w-sm"><input name="q" defaultValue={q} placeholder="Buscar por nombre…" aria-label="Buscar" className="h-11 w-full rounded-xl border-2 border-ink bg-surface px-4 text-sm focus:border-ink focus:outline-none focus:ring-4 focus:ring-brand/10" /></form>
+      <PageHeader title="Personal docente y directivo" description="Registra, activa o desactiva cuentas y consulta horarios." actions={<StaffDialog />} />
+      <form className="mb-4 max-w-sm"><input name="q" defaultValue={q} placeholder="Buscar por nombre…" aria-label="Buscar" className="h-11 w-full rounded-xl border border-line bg-surface px-4 text-sm focus:border-line focus:outline-none focus:ring-4 focus:ring-brand/10" /></form>
       {rows.length === 0 ? <EmptyState icon={Users} title="Sin personal registrado" description="Agrega a los docentes para que configuren su horario." /> : (
         <Card className="divide-y divide-mist overflow-hidden">
           {rows.map((s) => {

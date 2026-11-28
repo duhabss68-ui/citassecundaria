@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/form";
 import { addDays, schoolDate } from "@/lib/datetime";
-import { SchoolArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Panel institucional" };
 
@@ -34,7 +33,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader tone="tangerine" art={<SchoolArt className="w-24" />} title="Panel institucional" eyebrow={cycle ? `Ciclo ${cycle.name}` : undefined}
+      <PageHeader title="Panel institucional" eyebrow={cycle ? `Ciclo ${cycle.name}` : undefined}
         description="Participación de las familias en el seguimiento académico."
         actions={<>
           <Button asChild variant="outline"><a href={`/api/reportes/citas?${qs}`}><FileSpreadsheet /> Excel</a></Button>
@@ -42,13 +41,13 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
         </>} />
 
       {(pendingLinks ?? 0) > 0 && (
-        <Link href="/admin/verificaciones" className="mb-6 flex items-center gap-3 rounded-[22px] border-[2.5px] border-ink bg-sun p-4 text-[15px] font-semibold shadow-[0_4px_0_var(--ink)] hover:-translate-y-0.5">
+        <Link href="/admin/verificaciones" className="mb-6 flex items-center gap-3 rounded-xl border border-line bg-sun p-4 text-[15px] font-semibold">
           <ShieldCheck className="size-5 text-tangerine" /><span className="flex-1"><span className="font-semibold">{pendingLinks} solicitud(es) de vinculación</span> esperan verificación.</span>
           <span className="font-semibold text-ink">Revisar →</span>
         </Link>
       )}
 
-      <form className="mb-6 grid gap-2 rounded-2xl border-[2.5px] border-ink bg-surface p-3 shadow-[0_5px_0_var(--ink)] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]" aria-label="Filtros">
+      <form className="mb-6 grid gap-2 rounded-2xl border border-line bg-surface p-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]" aria-label="Filtros">
         <label className="text-xs font-medium text-muted">Desde<Input type="date" name="desde" defaultValue={from} className="mt-1 h-10" /></label>
         <label className="text-xs font-medium text-muted">Hasta<Input type="date" name="hasta" defaultValue={to} className="mt-1 h-10" /></label>
         <label className="text-xs font-medium text-muted">Grado
@@ -71,12 +70,12 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
             <StatCard label="Canceladas" value={k.cancelled ?? 0} icon={XCircle} tone="slate" />
             <StatCard label="Inasistencias" value={k.no_show ?? 0} icon={UserX} tone="amber" />
             <StatCard label="Familias participantes" value={k.families ?? 0} icon={Users} tone="brand" />
-            <Link href="/admin/estudiantes?sin_reunion=1" className="block rounded-2xl transition-transform hover:-translate-y-0.5">
+            <Link href="/admin/estudiantes?sin_reunion=1" className="block rounded-2xl transition-transform">
               <StatCard label="Estudiantes sin reuniones" value={k.students_without_meetings ?? 0} icon={Info} tone="rose" hint={`de ${k.enrolled_students ?? 0} inscritos · ver lista`} />
             </Link>
           </div>
 
-          <p className="flex gap-2.5 rounded-2xl bg-sky-soft p-4 text-sm text-ink border-2 border-ink">
+          <p className="flex gap-2.5 rounded-2xl bg-sky-soft p-4 text-sm text-ink border border-line">
             <Info className="mt-0.5 size-4 shrink-0" />
             <span><strong>Nota de interpretación:</strong> la ausencia de citas registradas no significa necesariamente que exista falta de acompañamiento familiar. Muchas familias se comunican por otros medios (reuniones generales, juntas de padres, llamadas). Usa estos datos como orientación, no como juicio.</span>
           </p>

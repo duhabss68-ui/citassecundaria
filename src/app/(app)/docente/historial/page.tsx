@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { STATUS_META } from "@/lib/constants";
 import { formatDate } from "@/lib/datetime";
 import type { AppointmentStatus } from "@/lib/types";
-import { NotebookArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Historial y acuerdos" };
 
@@ -38,7 +37,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader tone="sun" art={<NotebookArt className="w-20" />} title="Historial y acuerdos" description="Reuniones realizadas y seguimiento de compromisos, por ciclo escolar." />
+      <PageHeader title="Historial y acuerdos" description="Reuniones realizadas y seguimiento de compromisos, por ciclo escolar." />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <section>
           <form className="mb-4 grid gap-2 sm:grid-cols-[1fr_180px_160px_auto]">

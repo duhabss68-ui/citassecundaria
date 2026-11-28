@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarPlus, CalendarDays, Megaphone, ArrowRight, Handshake } from "lucide-react";
+import { CalendarPlus, CalendarDays, Megaphone, ArrowRight, Handshake, ShieldCheck, KeyRound } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { APPOINTMENT_SELECT, type AppointmentRow } from "@/lib/queries";
 import { AppointmentCard } from "@/components/app/appointment-card";
 import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
-import { CalendarArt, Conecti, KeyArt, ShieldArt, Star } from "@/components/art/illustrations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate } from "@/lib/datetime";
 
@@ -34,33 +33,25 @@ export default async function GuardianHome() {
 
   return (
     <div className="space-y-8">
-      <section className="band relative flex flex-col gap-6 bg-sun px-5 py-7 sm:flex-row sm:items-center sm:px-9 sm:py-9 animate-fade-in">
-        <Star className="absolute right-6 top-5 w-7 animate-twinkle" color="#fff" />
-        <div className="relative flex-1">
-          <p className="chip-tilt mb-3 bg-white text-ink">¡Hola, {firstName}!</p>
-          <h1 className="max-w-xl font-display text-[34px] font-bold leading-[1] text-ink sm:text-[48px] text-balance">
-            {rows.length ? <>Tienes <span className="tag-word">{rows.length}</span> {rows.length === 1 ? "reunión próxima" : "reuniones próximas"}</> : <>¿Quieres platicar con algún <span className="tag-word">maestro</span>?</>}
+      <section className="flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[17px] text-muted">Hola, {firstName}.</p>
+          <h1 className="mt-1 max-w-[22ch] text-[32px] font-bold leading-tight text-ink sm:text-[40px]">
+            {rows.length ? `Tienes ${rows.length} ${rows.length === 1 ? "reunión próxima" : "reuniones próximas"}.` : "No tienes reuniones próximas."}
           </h1>
-          <p className="mt-3 max-w-lg text-[17px] font-semibold text-ink/85">Agenda una cita en pocos pasos y recibe la confirmación aquí mismo.</p>
-          {profile.status === "active" && approved > 0 && (
-            <Button asChild size="xl" className="mt-5"><Link href="/familia/agendar"><CalendarPlus /> Agendar una cita</Link></Button>
-          )}
         </div>
-        <div className="relative hidden shrink-0 items-end sm:flex">
-          <CalendarArt className="w-28 -rotate-6" day={String(new Date().getDate())} />
-          <Conecti mood="feliz" className="-ml-4 w-28 animate-float" />
-        </div>
+        {profile.status === "active" && approved > 0 && (
+          <Button asChild size="lg"><Link href="/familia/agendar"><CalendarPlus /> Pedir una cita</Link></Button>
+        )}
       </section>
 
       {profile.status !== "active" || approved === 0 ? (
-        <Card className="bg-sky-soft">
+        <Card className="border-brand-200 bg-brand-50">
           <CardContent className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:pt-6">
-            <span className="grid size-16 shrink-0 -rotate-6 place-items-center rounded-full border-[2.5px] border-ink bg-white shadow-[0_4px_0_var(--ink)]">
-              {pendingLinks ? <ShieldArt className="w-10" /> : <KeyArt className="w-11" />}
-            </span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white text-brand">{pendingLinks ? <ShieldCheck className="size-6" /> : <KeyRound className="size-6" />}</span>
             <div className="flex-1">
-              <p className="font-display text-[20px] font-semibold text-ink">{pendingLinks ? "La escuela está revisando tu solicitud" : "Vincula a tus hijos para comenzar"}</p>
-              <p className="text-[15px] font-semibold text-ink/80">{pendingLinks
+              <p className="text-[19px] font-bold text-ink">{pendingLinks ? "La escuela está revisando tu solicitud" : "Vincula a tus hijos para comenzar"}</p>
+              <p className="text-[16px] text-muted">{pendingLinks
                 ? "Te avisaremos en cuanto la dirección confirme tu relación con el estudiante. Normalmente toma de 1 a 2 días hábiles."
                 : "Sólo necesitas el código de vinculación de tu hijo, que te entrega la escuela."}</p>
             </div>
@@ -71,7 +62,7 @@ export default async function GuardianHome() {
 
       {awaiting.length > 0 && (
         <section>
-          <h2 className="mb-3 font-display text-[22px] font-semibold text-ink">Requieren tu respuesta</h2>
+          <h2 className="mb-3 text-[22px] font-semibold text-ink">Requieren tu respuesta</h2>
           <div className="space-y-3">
             {awaiting.map((a) => <AppointmentCard key={a.id} a={a} href={`/familia/citas/${a.id}`} perspective="guardian"
               highlight={a.status === "rescheduled" ? "El docente propuso un nuevo horario" : "Invitación del docente"} />)}
@@ -82,7 +73,7 @@ export default async function GuardianHome() {
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-[22px] font-semibold text-ink">Próximas reuniones</h2>
+            <h2 className="text-[22px] font-semibold text-ink">Próximas reuniones</h2>
             <Link href="/familia/citas" className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:underline">Ver todas <ArrowRight className="size-4" /></Link>
           </div>
           {rows.length ? (
@@ -112,7 +103,7 @@ export default async function GuardianHome() {
               <CardContent className="space-y-3">
                 {agreements!.map((n) => (
                   <div key={n.id} className="rounded-xl bg-ice p-3 text-sm">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">{n.kind === "commitment" ? "Compromiso" : "Acuerdo"}{n.due_on ? ` · para el ${formatDate(n.due_on + "T18:00:00Z")}` : ""}</p>
+                    <p className="text-xs font-semibold text-muted">{n.kind === "commitment" ? "Compromiso" : "Acuerdo"}{n.due_on ? ` · para el ${formatDate(n.due_on + "T18:00:00Z")}` : ""}</p>
                     <p className="mt-0.5">{n.body}</p>
                   </div>
                 ))}

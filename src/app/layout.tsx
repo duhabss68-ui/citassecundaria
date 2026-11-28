@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import { getSchool } from "@/lib/auth";
 import { ServiceWorkerRegister } from "@/components/app/sw-register";
+import { InkFilter } from "@/components/app/sello";
 
 export const metadata: Metadata = {
   title: { default: "Severo Conecta", template: "%s · Severo Conecta" },
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFD23F",
+  themeColor: "#1E4D3E",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -28,14 +29,15 @@ const HEX = /^#[0-9a-f]{6}$/i;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const school = await getSchool().catch(() => null);
-  const brand = school && HEX.test(school.primary_color) ? school.primary_color : "#1B2A4A";
-  const accent = school && HEX.test(school.accent_color) ? school.accent_color : "#FFD23F";
+  const brand = school && HEX.test(school.primary_color) ? school.primary_color : "#1E4D3E";
+  const accent = school && HEX.test(school.accent_color) ? school.accent_color : "#5A3E9E";
 
   return (
     <html lang="es-MX" style={{ "--brand": brand, "--accent": accent } as React.CSSProperties}>
       <body className="min-h-dvh font-sans">
+        <InkFilter />
         {children}
-        <Toaster position="top-center" closeButton toastOptions={{ className: "!rounded-[18px] !border-[2.5px] !border-[#1B2A4A] !bg-white !font-sans !text-[15px] !font-bold !text-[#1B2A4A] !shadow-[0_5px_0_#1B2A4A]" }} />
+        <Toaster position="top-center" closeButton toastOptions={{ className: "!rounded-xl !border !border-[#d5ddd8] !font-sans !text-[15px] !text-[#1a2421]" }} />
         <ServiceWorkerRegister />
       </body>
     </html>

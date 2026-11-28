@@ -9,7 +9,7 @@ export interface NavItem { href: string; label: string; icon: IconName; mobile?:
 export const NAV: Record<AppRole, NavItem[]> = {
   guardian: [
     { href: "/familia", label: "Inicio", icon: "home", mobile: true },
-    { href: "/familia/agendar", label: "Agendar cita", icon: "calendarPlus", mobile: true },
+    { href: "/familia/agendar", label: "Agendar", icon: "calendarPlus", mobile: true },
     { href: "/familia/citas", label: "Mis citas", icon: "calendar", mobile: true },
     { href: "/familia/hijos", label: "Mis hijos", icon: "graduation", mobile: true },
     { href: "/familia/docentes", label: "Docentes", icon: "contact" },

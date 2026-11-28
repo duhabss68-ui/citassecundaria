@@ -44,7 +44,7 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
               <div className="mb-5 flex flex-wrap items-center gap-4">
                 <Avatar name={guardian} size={56} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[22px] font-semibold text-ink">{guardian}</p>
+                  <p className="text-[22px] font-semibold text-ink">{guardian}</p>
                   <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                     {contact?.phone && <a href={`tel:${contact.phone}`} className="inline-flex items-center gap-1 hover:text-ink"><Phone className="size-3.5" />{contact.phone}</a>}
                     {contact?.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1 hover:text-ink"><Mail className="size-3.5" />{contact.email}</a>}
@@ -83,7 +83,7 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
               <CardHeader><CardTitle className="flex items-center gap-2"><History className="size-4" /> Reuniones anteriores</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 {(previous ?? []).length ? previous!.map((p) => (
-                  <a key={p.id} href={`/docente/citas/${p.id}`} className="flex items-center justify-between rounded-xl border-2 border-ink p-3 text-sm hover:bg-ice">
+                  <a key={p.id} href={`/docente/citas/${p.id}`} className="flex items-center justify-between rounded-xl border border-line p-3 text-sm hover:bg-ice">
                     <span><span className="font-medium">{formatDate(p.starts_at)}</span><span className="block text-muted">{REASONS[p.reason_category as keyof typeof REASONS].label}</span></span>
                     <StatusBadge status={p.status} short />
                   </a>

@@ -37,7 +37,7 @@ export function AvatarForm() {
     <ActionForm action={uploadAvatar} resetOnSuccess>
       {({ pending }) => (
         <>
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-ink/30 p-3 text-sm font-medium text-muted hover:bg-ice">
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line p-3 text-sm font-medium text-muted hover:bg-ice">
             <Camera className="size-4" /> Elegir fotografía (opcional)
             <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => e.currentTarget.form?.requestSubmit()} />
           </label>

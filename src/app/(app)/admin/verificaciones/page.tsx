@@ -11,7 +11,6 @@ import { RELATIONSHIPS } from "@/lib/constants";
 import { relativeFromNow } from "@/lib/datetime";
 import { ReviewButtons } from "./review-buttons";
 import { setAccountStatus } from "../actions";
-import { ShieldArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Verificaciones" };
 
@@ -33,7 +32,7 @@ export default async function VerificationsPage() {
 
   return (
     <>
-      <PageHeader tone="mint" art={<ShieldArt className="w-20" />} title="Verificaciones" description="Confirma que cada persona es madre, padre o tutor del estudiante antes de darle acceso. Aprobar un vínculo verifica también la cuenta." />
+      <PageHeader title="Verificaciones" description="Confirma que cada persona es madre, padre o tutor del estudiante antes de darle acceso. Aprobar un vínculo verifica también la cuenta." />
       {rows.length === 0 ? <EmptyState icon={ShieldCheck} title="No hay solicitudes pendientes" description="Todas las vinculaciones están al día." /> : (
         <div className="space-y-3">
           {rows.map((r) => {

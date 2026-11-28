@@ -5,37 +5,37 @@ export const STATUS_META: Record<AppointmentStatus, {
 }> = {
   pending: {
     label: "Pendiente de confirmación", short: "Pendiente",
-    tone: "bg-sun-soft text-ink", dot: "bg-sun", calendar: "#FFD23F", calendarText: "#1B2A4A",
+    tone: "bg-amber-soft text-amber", dot: "bg-amber", calendar: "#F3E3B5", calendarText: "#5C430A",
     description: "En espera de respuesta.",
   },
   confirmed: {
     label: "Confirmada", short: "Confirmada",
-    tone: "bg-mint-soft text-ink", dot: "bg-mint", calendar: "#22C29A", calendarText: "#1B2A4A",
+    tone: "bg-mint-soft text-mint-dark", dot: "bg-mint", calendar: "#2F7D4F", calendarText: "#FFFFFF",
     description: "La reunión está agendada.",
   },
   rescheduled: {
     label: "Reprogramada", short: "Reprogramada",
-    tone: "bg-sky-soft text-ink", dot: "bg-sky", calendar: "#1FB2EE", calendarText: "#1B2A4A",
+    tone: "bg-violet-soft text-accent", dot: "bg-accent", calendar: "#5A3E9E", calendarText: "#FFFFFF",
     description: "Cambió de horario; falta la confirmación de la otra parte.",
   },
   cancelled: {
     label: "Cancelada", short: "Cancelada",
-    tone: "bg-mist text-ink", dot: "bg-[#8a97ae]", calendar: "#D9E6F2", calendarText: "#1B2A4A",
+    tone: "bg-mist text-muted", dot: "bg-[#8d9a93]", calendar: "#E4EAE6", calendarText: "#56635D",
     description: "La reunión no se realizará.",
   },
   rejected: {
     label: "Rechazada", short: "Rechazada",
-    tone: "bg-rose-soft text-ink", dot: "bg-rose", calendar: "#F04E7E", calendarText: "#1B2A4A",
+    tone: "bg-rose-soft text-rose", dot: "bg-rose", calendar: "#A8342F", calendarText: "#FFFFFF",
     description: "El docente no pudo aceptar la solicitud.",
   },
   attended: {
     label: "Atendida", short: "Atendida",
-    tone: "bg-ink text-white", dot: "bg-ink", calendar: "#1B2A4A", calendarText: "#FFFFFF",
+    tone: "bg-brand-50 text-brand-800", dot: "bg-brand", calendar: "#1E4D3E", calendarText: "#FFFFFF",
     description: "La reunión se realizó.",
   },
   no_show: {
     label: "Padre de familia no asistió", short: "No asistió",
-    tone: "bg-tangerine-soft text-ink", dot: "bg-tangerine", calendar: "#FF8A3D", calendarText: "#1B2A4A",
+    tone: "bg-tangerine-soft text-tangerine", dot: "bg-tangerine", calendar: "#9A5A1C", calendarText: "#FFFFFF",
     description: "La familia no se presentó.",
   },
 };
@@ -54,8 +54,8 @@ export const REASONS: Record<ReasonCategory, { label: string; hint: string }> = 
 };
 
 export const CALENDAR_KIND: Record<CalendarEventKind, { label: string; tone: string }> = {
-  holiday: { label: "Día festivo / vacaciones", tone: "bg-rose-soft text-ink" },
-  suspension: { label: "Suspensión de labores", tone: "bg-sun-soft text-ink" },
+  holiday: { label: "Día festivo / vacaciones", tone: "bg-rose-soft text-rose" },
+  suspension: { label: "Suspensión de labores", tone: "bg-amber-soft text-amber" },
   activity: { label: "Actividad escolar", tone: "bg-sky-soft text-ink" },
 };
 

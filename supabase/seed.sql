@@ -8,7 +8,7 @@
 insert into public.schools (id, slug, name, short_name, cct, primary_color, accent_color, timezone)
 values ('00000000-0000-4000-a000-000000000001', 'fsm',
         'Escuela Secundaria Francisco Severo Maldonado', 'Severo Maldonado',
-        null, '#1B2A4A', '#FFD23F', 'America/Mexico_City')
+        null, '#1E4D3E', '#5A3E9E', 'America/Mexico_City')
 on conflict (id) do nothing;
 
 insert into public.school_policies (school_id)

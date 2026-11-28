@@ -30,11 +30,11 @@ export function NotificationBell({ userId, initialUnread }: { userId: string; in
   }, [userId, router]);
 
   return (
-    <Link href="/notificaciones" className="relative grid size-11 place-items-center rounded-full border-2 border-ink bg-white text-ink shadow-[0_3px_0_var(--ink)] transition-transform hover:-translate-y-0.5"
+    <Link href="/notificaciones" className="relative grid size-11 place-items-center rounded-lg text-ink hover:bg-brand-50"
       aria-label={unread ? `Notificaciones: ${unread} sin leer` : "Notificaciones"}>
       <Bell className="size-[22px]" aria-hidden />
       {unread > 0 && (
-        <span className="absolute -right-1.5 -top-1.5 grid min-w-[22px] place-items-center rounded-full border-2 border-ink bg-rose px-1 text-[11px] font-extrabold leading-[18px] text-white">
+        <span className="absolute right-1 top-1 grid min-w-[20px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[20px] text-white ring-2 ring-white">
           {unread > 99 ? "99+" : unread}
         </span>
       )}

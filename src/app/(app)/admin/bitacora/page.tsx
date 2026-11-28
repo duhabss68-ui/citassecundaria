@@ -27,7 +27,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       {(data ?? []).length === 0 ? <EmptyState icon={History} title="Sin registros" /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
-            <thead><tr className="border-b border-ink/25 text-left text-xs text-muted">{["Fecha", "Responsable", "Acción", "Registro"].map((h) => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
+            <thead><tr className="border-b border-line text-left text-xs text-muted">{["Fecha", "Responsable", "Acción", "Registro"].map((h) => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-mist">
               {data!.map((r) => (
                 <tr key={r.id}>

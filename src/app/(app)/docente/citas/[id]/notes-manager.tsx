@@ -42,14 +42,14 @@ export function NotesManager({ appointmentId, notes }: { appointmentId: string; 
             {notes.map((n) => {
               const K = KINDS[n.kind];
               return (
-                <li key={n.id} className={cn("flex gap-3 rounded-xl border p-3.5", n.kind === "private" ? "border-ink/30 bg-ice" : "border-ink/25")}>
+                <li key={n.id} className={cn("flex gap-3 rounded-xl border p-3.5", n.kind === "private" ? "border-line bg-ice" : "border-line")}>
                   {n.kind === "commitment" ? (
                     <button onClick={() => run(() => toggleCommitment(n.id, !n.completed_at))} aria-label={n.completed_at ? "Marcar como pendiente" : "Marcar como cumplido"} className="mt-0.5">
                       {n.completed_at ? <CheckCircle2 className="size-5 text-mint-dark" /> : <Circle className="size-5 text-tangerine" />}
                     </button>
                   ) : <K.icon className="mt-0.5 size-5 text-muted" />}
                   <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                    <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
                       {K.label}
                       {n.kind !== "private" && (n.shared_with_guardian
                         ? <span className="inline-flex items-center gap-1 normal-case text-ink"><Eye className="size-3" /> Compartido</span>
@@ -74,7 +74,7 @@ export function NotesManager({ appointmentId, notes }: { appointmentId: string; 
               return (
                 <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
                   className={cn("flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold sm:flex-row sm:justify-center sm:text-sm",
-                    kind === k ? "border-ink bg-white text-ink shadow-sm" : "border-transparent text-muted hover:bg-white")}>
+                    kind === k ? "border-line bg-white text-ink shadow-sm" : "border-transparent text-muted hover:bg-white")}>
                   <K.icon className="size-4" /> {K.label}
                 </button>
               );

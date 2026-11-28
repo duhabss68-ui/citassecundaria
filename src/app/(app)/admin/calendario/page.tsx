@@ -11,7 +11,6 @@ import { formatDayFull, hhmm, schoolDate } from "@/lib/datetime";
 import type { CalendarEventKind } from "@/lib/types";
 import { deleteCalendarEvent } from "../actions";
 import { CalendarEventForm } from "./event-form";
-import { CalendarArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Calendario escolar" };
 
@@ -21,7 +20,7 @@ export default async function SchoolCalendar() {
   const { data } = await supabase.from("school_calendar_events").select("*").gte("ends_on", schoolDate()).order("starts_on");
   return (
     <>
-      <PageHeader tone="rose" art={<CalendarArt className="w-20" />} title="Calendario escolar" description="Días festivos, suspensiones y actividades. Si bloquean la atención, ningún docente podrá recibir citas en esas fechas u horas." />
+      <PageHeader title="Calendario escolar" description="Días festivos, suspensiones y actividades. Si bloquean la atención, ningún docente podrá recibir citas en esas fechas u horas." />
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
           {(data ?? []).length === 0 ? <EmptyState icon={CalendarOff} title="Sin eventos próximos" /> : data!.map((e) => {

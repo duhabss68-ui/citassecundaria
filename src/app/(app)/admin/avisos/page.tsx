@@ -10,7 +10,6 @@ import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/datetime";
 import { deleteAnnouncement } from "../actions";
 import { AnnouncementForm } from "./form";
-import { MegaphoneArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Avisos" };
 const AUD = { all: "Toda la comunidad", guardians: "Familias", teachers: "Docentes" } as const;
@@ -21,7 +20,7 @@ export default async function AdminAnnouncements() {
   const { data } = await supabase.from("announcements").select("*").order("published_at", { ascending: false }).limit(50);
   return (
     <>
-      <PageHeader tone="tangerine" art={<MegaphoneArt className="w-20" />} title="Avisos escolares" description="Publica comunicados. Se notifican al instante en la plataforma y por correo." />
+      <PageHeader title="Avisos escolares" description="Publica comunicados. Se notifican al instante en la plataforma y por correo." />
       <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
         <section className="space-y-3">
           {(data ?? []).length === 0 ? <EmptyState icon={Megaphone} title="Sin avisos publicados" /> : data!.map((a) => (

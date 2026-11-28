@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/form";
 import { Avatar } from "@/components/app/avatar";
-import { Conecti, MascotSays, Sparkle, Star } from "@/components/art/illustrations";
+import { Sello } from "@/components/app/sello";
 import { DateGrid } from "@/components/booking/date-grid";
 import { TimeGrid } from "@/components/booking/time-grid";
 import { useAvailability } from "@/components/booking/use-availability";
@@ -79,12 +79,10 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
   if (result && slot && teacher && student) {
     return (
       <Card className="mx-auto max-w-xl overflow-hidden animate-pop">
-        <div className="relative border-b-[2.5px] border-ink bg-sun px-6 py-7 text-center" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.35) 2px, transparent 2.2px)", backgroundSize: "20px 20px" }}>
-          <Star className="absolute left-6 top-5 w-7 animate-twinkle" color="#fff" />
-          <Sparkle className="absolute right-6 top-8 w-6 animate-twinkle" />
-          <Conecti mood="wow" className="mx-auto w-24 animate-float" />
-          <h2 className="mt-2 font-display text-[30px] font-bold text-ink">¡Lo lograste!</h2>
-          <p className="mt-1 text-[16px] font-semibold text-ink/85">Tu solicitud llegó a {teacher.teacher_name}. Te avisaremos cuando la confirme.</p>
+        <div className="relative border-b border-line bg-brand-50 px-6 pb-8 pt-7 text-center">
+          <h2 className="text-[26px] font-bold text-ink">Solicitud enviada</h2>
+          <p className="mx-auto mt-1 max-w-[40ch] text-[16px] text-muted">{teacher.teacher_name} la revisará. Te avisaremos aquí y por correo cuando la confirme.</p>
+          <Sello tone="gris" rotate={-6} animate detail={result.folio} className="mt-5">Recibida</Sello>
         </div>
         <dl className="divide-y divide-mist px-6 py-2 text-[15px]">
           {[
@@ -99,7 +97,7 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
             <div key={String(k)} className="flex justify-between gap-4 py-3"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>
           ))}
         </dl>
-        <div className="grid gap-2 border-t border-ink/25 p-6 sm:grid-cols-2">
+        <div className="grid gap-2 border-t border-line p-6 sm:grid-cols-2">
           <Button asChild variant="outline"><a href={`/api/comprobante/${result.id}`} target="_blank" rel="noopener"><FileDown /> Comprobante PDF</a></Button>
           <Button variant="outline" onClick={() => downloadIcs(`cita-${result.folio}.ics`, buildIcs({
             folio: result.folio, title: `Reunión con ${teacher.teacher_name}`, description: `Folio ${result.folio}. Estudiante: ${student.name}.`,
@@ -120,8 +118,8 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
           <ol className="flex items-center gap-1.5 sm:gap-2">
             {STEPS.map((label, i) => (
               <li key={label} className="flex flex-1 items-center gap-2">
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-full border-[2.5px] font-display text-[16px] font-bold transition-colors",
-                  i < step ? "border-ink bg-mint text-ink" : i === step ? "border-ink bg-ink text-sun shadow-[0_3px_0_#FFD23F]" : "border-ink/30 bg-white text-ink/45")}
+                <span className={cn("grid size-10 shrink-0 place-items-center rounded-full border text-[16px] font-bold transition-colors",
+                  i < step ? "border-line bg-mint text-ink" : i === step ? "border-line bg-brand text-white" : "border-line bg-white text-ink/45")}
                   aria-current={i === step ? "step" : undefined}>
                   {i < step ? <Check className="size-4" /> : i + 1}
                 </span>
@@ -135,7 +133,7 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
         <div key={step} className="animate-fade-in">
           {step === 0 && (
             <section aria-labelledby="s0">
-              <h2 id="s0" className="sr-only">Estudiante</h2><MascotSays className="mb-6">¿Para cuál de tus hijos es la cita?</MascotSays>
+              <h2 id="s0" className="mb-5 text-[24px] font-bold text-ink">¿Para cuál de tus hijos es la cita?</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {students.map((s) => (
                   <button key={s.id} type="button" onClick={() => { setStudentId(s.id); setTeacherId(null); setDate(null); setSlot(null); go(1); }}
@@ -154,8 +152,8 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
 
           {step === 1 && (
             <section aria-labelledby="s1">
-              <h2 id="s1" className="sr-only">Docente</h2>
-              <MascotSays className="mb-6">¿Con quién quieres platicar? <span className="block font-sans text-[15px] font-semibold text-ink/75">Estos son los maestros de {student?.name}.</span></MascotSays>
+              <h2 id="s1" className="text-[24px] font-bold text-ink">¿Con quién quieres hablar?</h2>
+              <p className="mb-5 text-[16px] text-muted">Estos son los maestros de {student?.name}.</p>
               {teachers.length > 5 && (
                 <div className="relative mb-4">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-ink/50" />
@@ -166,14 +164,14 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
                 {filteredTeachers.map((t) => (
                   <button key={`${t.teacher_id}-${t.subject_name}`} type="button" disabled={!t.accepts_requests}
                     onClick={() => { setTeacherId(t.teacher_id); setDate(null); setSlot(null); go(2); }}
-                    className={cn("sticker flex items-center gap-4 p-4 text-left transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60", teacherId === t.teacher_id && "bg-sun-soft")}>
+                    className={cn("sticker flex items-center gap-4 p-4 text-left transition-transform enabled: disabled:opacity-60", teacherId === t.teacher_id && "bg-sun-soft")}>
                     <Avatar name={t.teacher_name} src={t.avatar_path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${t.avatar_path}` : null} size={48} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold">{t.teacher_name}</span>
                       <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
                         <span className="size-2 rounded-full" style={{ background: t.subject_color }} aria-hidden />{t.subject_name}
                       </span>
-                      {t.is_tutor && <span className="mt-1 inline-flex items-center gap-1 text-xs font-extrabold text-ink [&_svg]:fill-sun"><StarIcon className="size-3" /> Tutor(a) del grupo</span>}
+                      {t.is_tutor && <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-ink [&_svg]:fill-sun"><StarIcon className="size-3" /> Tutor(a) del grupo</span>}
                       {!t.accepts_requests && <span className="mt-1 block text-xs font-medium text-[#c2255c]">No recibe solicitudes por ahora</span>}
                     </span>
                     <ChevronRight className="size-5 text-ink/50" />
@@ -188,17 +186,17 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
             <section aria-labelledby="s2">
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
-                  <h2 id="s2" className="font-display text-[22px] font-semibold text-ink">Elige una fecha</h2>
+                  <h2 id="s2" className="text-[22px] font-semibold text-ink">Elige una fecha</h2>
                   <p className="text-sm text-muted">Los días marcados tienen horarios disponibles.</p>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => reload()} aria-label="Actualizar disponibilidad"><RefreshCw className={cn(loading && "animate-spin")} /></Button>
               </div>
               {loading && byDate.size === 0 ? (
-                <div className="grid h-80 place-items-center rounded-2xl border-2 border-ink bg-surface text-muted"><Loader2 className="size-6 animate-spin" /></div>
+                <div className="grid h-80 place-items-center rounded-2xl border border-line bg-surface text-muted"><Loader2 className="size-6 animate-spin" /></div>
               ) : error ? (
                 <p className="rounded-2xl bg-rose-soft p-4 text-[#c2255c]">{error}</p>
               ) : byDate.size === 0 ? (
-                <div className="rounded-2xl border border-dashed border-ink/30 bg-surface p-8 text-center">
+                <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
                   <CalendarDays className="mx-auto mb-3 size-8 text-ink/50" />
                   <p className="font-semibold">Sin horarios disponibles por ahora</p>
                   <p className="mt-1 text-sm text-muted">El docente no tiene espacios libres en los próximos {maxAdvanceDays} días. Intenta con otro docente o vuelve más tarde.</p>
@@ -212,7 +210,7 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
           {step === 3 && date && (
             <section aria-labelledby="s3" className="space-y-6">
               <div>
-                <h2 id="s3" className="font-display text-[22px] font-semibold text-ink">{formatDayFull(`${date}T18:00:00Z`)}</h2>
+                <h2 id="s3" className="text-[22px] font-semibold text-ink">{formatDayFull(`${date}T18:00:00Z`)}</h2>
                 <p className="mb-4 text-sm text-muted">Elige el horario. Cada cita dura {teacher?.slot_minutes} minutos.</p>
                 {daySlots.length ? (
                   <TimeGrid slots={daySlots} selected={slot?.starts_at ?? null} onSelect={setSlot} />
@@ -226,10 +224,10 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
                 <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Motivo">
                   {(Object.keys(REASONS) as ReasonCategory[]).map((k) => (
                     <button key={k} type="button" role="radio" aria-checked={reason === k} onClick={() => setReason(k)}
-                      className={cn("rounded-2xl border-[2.5px] border-ink p-3 text-left shadow-[0_3px_0_var(--ink)] transition-all hover:-translate-y-0.5",
+                      className={cn("rounded-2xl border border-line p-3 text-left transition-all",
                         reason === k ? "bg-sky-light" : "bg-white")}>
                       <span className="flex items-center gap-2 text-[15px] font-semibold">
-                        <span className={cn("grid size-6 place-items-center rounded-full border-[2.5px] border-ink", reason === k ? "bg-ink" : "bg-white")}>
+                        <span className={cn("grid size-6 place-items-center rounded-full border border-line", reason === k ? "bg-ink" : "bg-white")}>
                           {reason === k && <Check className="size-3.5 text-sun" strokeWidth={4} />}
                         </span>
                         {REASONS[k].label}
@@ -250,7 +248,7 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
             <section aria-labelledby="s4">
               <h2 id="s4" className="mb-4 text-lg font-semibold">Revisa y confirma tu solicitud</h2>
               {!slotStillAvailable && (
-                <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-rose-soft p-4 text-sm text-[#c2255c] border-2 border-ink">
+                <p role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-rose-soft p-4 text-sm text-[#c2255c] border border-line">
                   <AlertCircle className="mt-0.5 size-4 shrink-0" /> Otra familia acaba de reservar este horario. <button className="font-semibold underline" onClick={() => { setSlot(null); go(3); }}>Elige otro</button>.
                 </p>
               )}
@@ -270,7 +268,7 @@ export function BookingWizard({ options, maxAdvanceDays, guidelines, initialStud
                   </div>
                 ))}
               </Card>
-              {guidelines && <p className="mt-4 flex gap-2 rounded-xl bg-sky-soft p-4 text-sm text-ink border-2 border-ink"><Info className="mt-0.5 size-4 shrink-0" />{guidelines}</p>}
+              {guidelines && <p className="mt-4 flex gap-2 rounded-xl bg-sky-soft p-4 text-sm text-ink border border-line"><Info className="mt-0.5 size-4 shrink-0" />{guidelines}</p>}
             </section>
           )}
         </div>

@@ -11,7 +11,6 @@ import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/form";
 import { regenerateLinkCode, setStudentActive } from "../actions";
 import { StudentDialog, ImportStudents } from "./student-forms";
-import { KeyArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Estudiantes" };
 
@@ -29,7 +28,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
     return (
       <>
         <PageHeader back={{ href: "/admin", label: "Panel" }} title="Estudiantes cuyas familias no han registrado reuniones" description={`${rows.length} estudiantes en el ciclo vigente.`} />
-        <p className="mb-5 flex gap-2.5 rounded-2xl bg-sky-soft p-4 text-sm text-ink border-2 border-ink"><Info className="mt-0.5 size-4 shrink-0" />
+        <p className="mb-5 flex gap-2.5 rounded-2xl bg-sky-soft p-4 text-sm text-ink border border-line"><Info className="mt-0.5 size-4 shrink-0" />
           La ausencia de citas registradas no significa necesariamente falta de acompañamiento familiar. Úsalo para identificar familias a las que conviene invitar, no para sancionar.</p>
         <Card className="divide-y divide-mist">
           {rows.map((r) => (
@@ -54,7 +53,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader tone="sun" art={<KeyArt className="w-20" />} title="Estudiantes" description="Matrícula del ciclo vigente y códigos de vinculación para las familias."
+      <PageHeader title="Estudiantes" description="Matrícula del ciclo vigente y códigos de vinculación para las familias."
         actions={<>
           <Button asChild variant="outline"><a href="/api/reportes/codigos"><FileSpreadsheet /> Códigos (Excel)</a></Button>
           <ImportStudents />
@@ -68,7 +67,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
       {rows.length === 0 ? <EmptyState icon={GraduationCap} title="Sin estudiantes" description="Regístralos uno por uno o importa la lista desde Excel." /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
-            <thead><tr className="border-b border-ink/25 text-left text-xs text-muted">
+            <thead><tr className="border-b border-line text-left text-xs text-muted">
               <th className="p-3 font-medium">Estudiante</th><th className="p-3 font-medium">Grupo</th><th className="p-3 font-medium">Código de vinculación</th>
               <th className="p-3 font-medium">Tutores</th><th className="p-3 font-medium sr-only">Acciones</th></tr></thead>
             <tbody className="divide-y divide-mist">

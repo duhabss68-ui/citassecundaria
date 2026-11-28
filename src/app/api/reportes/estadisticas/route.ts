@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 
   const { doc, regular, bold } = await newDoc("Reporte de participación familiar");
   const page = doc.addPage([612, 792]);
-  const brand = hexToRgb(school?.primary_color ?? "#1B2A4A");
+  const brand = hexToRgb(school?.primary_color ?? "#1E4D3E");
   const muted = rgb(0.39, 0.45, 0.55);
   const k = s.kpi;
 

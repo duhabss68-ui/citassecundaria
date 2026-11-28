@@ -12,7 +12,7 @@ export function RegisterForm() {
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
-      <div className="mt-8 rounded-2xl bg-mint-soft p-6 text-center border-2 border-ink animate-pop">
+      <div className="mt-8 rounded-2xl bg-mint-soft p-6 text-center border border-line animate-pop">
         <MailCheck className="mx-auto size-10 text-mint-dark" />
         <h2 className="mt-3 text-lg font-semibold text-ink">¡Revisa tu correo!</h2>
         <p className="mt-1 text-sm text-ink">Te enviamos un enlace para confirmar tu cuenta. Si no lo ves, revisa la carpeta de correo no deseado.</p>

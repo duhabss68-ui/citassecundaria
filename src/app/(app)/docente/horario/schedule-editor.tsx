@@ -94,7 +94,7 @@ export function ScheduleEditor(props: Props) {
         {needsSetup ? (
           <Card className="p-8 text-center">
             <Clock className="mx-auto mb-3 size-10 text-ink" />
-            <p className="font-display text-[22px] font-semibold text-ink">Empieza registrando tu jornada laboral</p>
+            <p className="text-[22px] font-semibold text-ink">Empieza registrando tu jornada laboral</p>
             <p className="mx-auto mt-1 max-w-md text-muted">Indica tu hora de entrada y salida de cada día en la pestaña «Jornada», o importa tu horario desde Excel.</p>
           </Card>
         ) : (
@@ -107,16 +107,16 @@ export function ScheduleEditor(props: Props) {
                 { label: "Atención autorizada", value: `${totals.office.toFixed(1)} h`, icon: Sparkles, tone: "bg-mint" },
                 { label: "Citas posibles / semana", value: totals.slots, icon: CalendarRange, tone: "bg-tangerine-light" },
               ].map(({ label, value, icon: I, tone }) => (
-                <div key={label} className="rounded-[20px] border-[2.5px] border-ink bg-white p-3.5 shadow-[0_5px_0_var(--ink)]">
-                  <span className={cn("mb-2 grid size-9 -rotate-6 place-items-center rounded-xl border-2 border-ink text-ink", tone)}><I className="size-4" /></span>
-                  <p className="font-display text-[26px] font-bold tabular-nums text-ink">{value}</p>
+                <div key={label} className="rounded-xl border border-line bg-white p-3.5">
+                  <span className={cn("mb-2 grid size-9 place-items-center rounded-xl border border-line text-ink", tone)}><I className="size-4" /></span>
+                  <p className="text-[26px] font-bold tabular-nums text-ink">{value}</p>
                   <p className="text-xs text-muted">{label}</p>
                 </div>
               ))}
             </div>
 
             {totals.office === 0 && totals.free > 0 && (
-              <div className="flex gap-3 rounded-2xl bg-mint-soft p-4 text-sm text-ink border-2 border-ink">
+              <div className="flex gap-3 rounded-2xl bg-mint-soft p-4 text-sm text-ink border border-line">
                 <Sparkles className="mt-0.5 size-5 shrink-0 text-mint-dark" />
                 <p><span className="font-semibold">Tienes {totals.free.toFixed(1)} horas libres.</span> Toca un espacio marcado como «Libre» y elige «Habilitar atención» para que las familias puedan solicitar citas en él. Las horas libres no se ofrecen automáticamente.</p>
               </div>
@@ -124,10 +124,10 @@ export function ScheduleEditor(props: Props) {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-muted" aria-label="Simbología">
-                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-brand-200 border-2 border-ink" /> Clase</li>
-                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-mist border-2 border-ink" /> Administrativa</li>
-                <li className="flex items-center gap-1.5"><span className="size-3 rounded border border-dashed border-ink bg-sun-soft" /> Libre (sin autorizar)</li>
-                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-mint border-2 border-ink" /> Atención a familias</li>
+                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-brand-200 border border-line" /> Clase</li>
+                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-mist border border-line" /> Administrativa</li>
+                <li className="flex items-center gap-1.5"><span className="size-3 rounded border border-dashed border-line bg-sun-soft" /> Libre (sin autorizar)</li>
+                <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-mint border border-line" /> Atención a familias</li>
                 <li className="flex items-center gap-1.5"><span className="size-3 rounded bg-[repeating-linear-gradient(45deg,#e2e8f0_0_3px,#f8fafc_3px_6px)]" /> Fuera de jornada</li>
               </ul>
               <Button size="sm" onClick={() => setDialog({ type: "block", block: { weekday: mobileDay, starts_at: "08:00", ends_at: "08:50", kind: "class" } })}>
@@ -139,7 +139,7 @@ export function ScheduleEditor(props: Props) {
             <div className="flex gap-1.5 overflow-x-auto scrollbar-none sm:hidden" role="tablist" aria-label="Día">
               {days.map((d) => (
                 <button key={d.value} role="tab" aria-selected={mobileDay === d.value} onClick={() => setMobileDay(d.value)}
-                  className={cn("h-10 flex-1 rounded-xl px-3 text-sm font-semibold", mobileDay === d.value ? "bg-brand text-white" : "bg-surface border-2 border-ink")}>
+                  className={cn("h-10 flex-1 rounded-xl px-3 text-sm font-semibold", mobileDay === d.value ? "bg-brand text-white" : "bg-surface border border-line")}>
                   {d.short}
                 </button>
               ))}
@@ -148,7 +148,7 @@ export function ScheduleEditor(props: Props) {
             <Card className="overflow-hidden p-0">
               <div className="flex">
                 {/* Eje de horas */}
-                <div className="w-12 shrink-0 border-r border-ink/25 bg-ice/60 pt-10 sm:w-14">
+                <div className="w-12 shrink-0 border-r border-line bg-ice/60 pt-10 sm:w-14">
                   <div className="relative" style={{ height: (range.end - range.start) * PX }}>
                     {hours.map((h) => (
                       <span key={h} className="absolute right-2 -translate-y-1/2 text-[11px] font-medium tabular-nums text-muted" style={{ top: (h - range.start) * PX }}>
@@ -171,12 +171,12 @@ export function ScheduleEditor(props: Props) {
                       return pieces.filter((p) => p.end - p.start >= 10);
                     });
                     return (
-                      <div key={d.value} className={cn("min-w-0 border-r border-ink/25 last:border-r-0", mobileDay !== d.value && "max-sm:hidden")}>
-                        <div className="sticky top-0 flex h-10 items-center justify-center border-b border-ink/25 bg-ice/60 text-sm font-semibold">
+                      <div key={d.value} className={cn("min-w-0 border-r border-line last:border-r-0", mobileDay !== d.value && "max-sm:hidden")}>
+                        <div className="sticky top-0 flex h-10 items-center justify-center border-b border-line bg-ice/60 text-sm font-semibold">
                           <span className="hidden md:inline">{d.label}</span><span className="md:hidden">{d.short}</span>
                         </div>
                         <div className="relative" style={{ height: (range.end - range.start) * PX, background: "repeating-linear-gradient(45deg,#f1f5f9 0 6px,#f8fafc 6px 12px)" }}>
-                          {hours.map((h) => <div key={h} className="absolute inset-x-0 border-t border-ink/30/70" style={{ top: (h - range.start) * PX }} aria-hidden />)}
+                          {hours.map((h) => <div key={h} className="absolute inset-x-0 border-t border-line/70" style={{ top: (h - range.start) * PX }} aria-hidden />)}
                           {wd && (
                             <div className="absolute inset-x-0 bg-white" style={{ top: (toMinutes(wd.starts_at) - range.start) * PX, height: (toMinutes(wd.ends_at) - toMinutes(wd.starts_at)) * PX }}>
                               {hours.map((h) => <div key={h} className="absolute inset-x-0 border-t border-mist" style={{ top: (h - toMinutes(wd.starts_at)) * PX }} aria-hidden />)}
@@ -184,7 +184,7 @@ export function ScheduleEditor(props: Props) {
                           )}
                           {dayFree.map((f) => (
                             <button key={`f${f.start}`} type="button" onClick={() => setDialog({ type: "free", weekday: d.value, window: f })}
-                              className="group absolute inset-x-1 flex flex-col items-start overflow-hidden rounded-lg border border-dashed border-ink bg-sun-soft px-2 py-1 text-left text-ink transition-colors hover:border-ink hover:bg-sun-soft"
+                              className="group absolute inset-x-1 flex flex-col items-start overflow-hidden rounded-lg border border-dashed border-line bg-sun-soft px-2 py-1 text-left text-ink transition-colors hover:border-line hover:bg-sun-soft"
                               style={{ top: (f.start - range.start) * PX + 1, height: (f.end - f.start) * PX - 2 }}
                               aria-label={`${d.label}: hora libre de ${fromMinutes(f.start)} a ${fromMinutes(f.end)}. Toca para habilitar atención.`}>
                               <span className="text-[11px] font-semibold">Libre · {fromMinutes(f.start)}–{fromMinutes(f.end)}</span>
@@ -197,8 +197,8 @@ export function ScheduleEditor(props: Props) {
                             const color = b.kind === "class" ? subjectColor(b.subject_id) : "#64748B";
                             return (
                               <button key={b.id} type="button" onClick={() => setDialog({ type: "block", block: { ...b, starts_at: hhmm(b.starts_at), ends_at: hhmm(b.ends_at) } })}
-                                className="absolute inset-x-1 overflow-hidden rounded-xl border-2 border-ink px-2 py-1 text-left text-[11px] font-bold leading-tight transition-transform hover:scale-[1.02]"
-                                style={{ top: top + 1, height: h - 2, background: `color-mix(in oklab, ${color} 28%, white)`, color: "#1B2A4A" }}>
+                                className="absolute inset-x-1 overflow-hidden rounded-xl border border-line px-2 py-1 text-left text-[11px] font-bold leading-tight transition-transform hover:scale-[1.02]"
+                                style={{ top: top + 1, height: h - 2, background: `color-mix(in oklab, ${color} 28%, white)`, color: "#1A2421" }}>
                                 <span className="block truncate font-semibold">{b.kind === "class" ? (groupLabel(b.group_id) ?? "Clase") : "Administrativa"}</span>
                                 {h > 30 && <span className="block truncate opacity-80">{b.kind === "class" ? subjectName(b.subject_id) ?? b.label : b.label}</span>}
                                 {h > 44 && <span className="block opacity-70 tabular-nums">{hhmm(b.starts_at)}–{hhmm(b.ends_at)}</span>}
@@ -211,7 +211,7 @@ export function ScheduleEditor(props: Props) {
                             return (
                               <button key={o.id} type="button" onClick={() => setDialog({ type: "office", office: o })}
                                 className={cn("absolute inset-x-1 overflow-hidden rounded-lg px-2 py-1 text-left text-[11px] leading-tight shadow-sm ring-1 transition-transform hover:scale-[1.02]",
-                                  o.is_active ? "bg-mint text-ink border-2 border-ink" : "bg-sky-soft text-ink/50 border-2 border-ink/40 line-through")}
+                                  o.is_active ? "bg-mint text-white border border-line" : "bg-sky-soft text-ink/50 border border-line/40 line-through")}
                                 style={{ top: top + 1, height: h - 2 }}>
                                 <span className="block truncate font-semibold">{o.is_active ? "Atención a familias" : "Atención pausada"}</span>
                                 {h > 30 && <span className="block tabular-nums opacity-90">{hhmm(o.starts_at)}–{hhmm(o.ends_at)}</span>}
@@ -263,7 +263,7 @@ export function ScheduleEditor(props: Props) {
           </CardHeader>
           <CardContent>
             {props.scheduleFileUrl && (
-              <a href={props.scheduleFileUrl} target="_blank" rel="noopener" className="mb-5 flex items-center gap-3 rounded-xl border-2 border-ink p-3 hover:bg-ice">
+              <a href={props.scheduleFileUrl} target="_blank" rel="noopener" className="mb-5 flex items-center gap-3 rounded-xl border border-line p-3 hover:bg-ice">
                 <FileText className="size-8 text-[#c2255c]" /><span className="min-w-0 flex-1 truncate text-sm font-medium">{props.scheduleFileName}</span><span className="text-sm font-semibold text-ink">Ver</span>
               </a>
             )}
@@ -293,7 +293,7 @@ export function ScheduleEditor(props: Props) {
                       {SLOT_DURATIONS.map((m) => (
                         <label key={m} className="cursor-pointer">
                           <input type="radio" name="slot_minutes" value={m} defaultChecked={teacher.slot_minutes === m} className="peer sr-only" />
-                          <span className="flex h-14 flex-col items-center justify-center rounded-xl border-2 border-ink text-sm transition-all peer-checked:border-ink peer-checked:bg-sky-soft peer-checked:text-ink peer-checked:ring-2 peer-checked:ring-brand-100 peer-focus-visible:ring-4">
+                          <span className="flex h-14 flex-col items-center justify-center rounded-xl border border-line text-sm transition-all peer-checked:border-line peer-checked:bg-sky-soft peer-checked:text-ink peer-checked:ring-2 peer-checked:ring-brand-100 peer-focus-visible:ring-4">
                             <span className="text-lg font-bold">{m}</span><span className="text-xs">minutos</span>
                           </span>
                         </label>
@@ -392,7 +392,7 @@ function WorkdayEditor({ workdays, pending, onSave }: {
       </CardHeader>
       <CardContent className="space-y-3">
         {rows.map((r, i) => (
-          <div key={r.weekday} className={cn("grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border-2 border-ink p-3 sm:grid-cols-[140px_1fr_1fr]", !r.enabled && "bg-ice")}>
+          <div key={r.weekday} className={cn("grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border border-line p-3 sm:grid-cols-[140px_1fr_1fr]", !r.enabled && "bg-ice")}>
             <label className="flex items-center gap-3 font-medium">
               <Switch checked={r.enabled} onCheckedChange={(v) => update(i, { enabled: v })} aria-label={`Laboro el ${WEEKDAYS[i].label}`} />
               {WEEKDAYS[i].label}
@@ -426,7 +426,7 @@ function BlockForm({ block, groups, subjects, pending, onSave, onDelete }: {
       <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Tipo">
         {([["class", "Frente a grupo", Users], ["admin", "Administrativa", Briefcase]] as const).map(([k, l, I]) => (
           <button key={k} type="button" role="radio" aria-checked={b.kind === k} onClick={() => setB({ ...b, kind: k })}
-            className={cn("flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-semibold", b.kind === k ? "border-ink bg-sky-soft text-ink" : "border-ink/25")}>
+            className={cn("flex h-12 items-center justify-center gap-2 rounded-xl border text-sm font-semibold", b.kind === k ? "border-line bg-sky-soft text-ink" : "border-line")}>
             <I className="size-4" /> {l}
           </button>
         ))}

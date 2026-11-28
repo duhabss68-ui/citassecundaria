@@ -1,189 +1,208 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fredoka";
-@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
 
 /*
- * Sistema de diseño · Severo Conecta — estilo «Interfaz brillante»
- * Stickers con contorno azul marino, sombras sólidas desplazadas hacia
- * abajo, colores eléctricos e ilustraciones hechas a mano. Alegre pero
- * ordenado: texto siempre azul marino sobre colores vivos.
+ * Sistema de diseño · Severo Conecta — «Citatorio»
+ * La identidad viene del papeleo escolar mexicano: el citatorio, el talón
+ * con folio y el sello de tinta violeta de la escuela. Superficies de papel
+ * planas, líneas de gis y verde pizarrón. Un solo elemento memorable: el
+ * sello. Todo lo demás, sobrio y muy legible (Atkinson Hyperlegible Next,
+ * diseñada para personas con baja visión).
  * --brand y --accent son institucionales (se inyectan por escuela).
  */
 :root {
-  --brand: #1b2a4a;
-  --accent: #ffd23f;
+  --brand: #1e4d3e;   /* verde pizarrón */
+  --accent: #5a3e9e;  /* tinta de sello */
 
-  --ink: #1b2a4a;
-  --background: #f3f9ff;
+  --ink: #1a2421;
+  --background: #f4f6f3;
   --surface: #ffffff;
-  --foreground: #1b2a4a;
-  --muted: #55627d;
-  --border: #d9e6f2;
-  --ring: #1fb2ee;
-  --radius: 22px;
+  --foreground: #1a2421;
+  --muted: #56635d;
+  --line: #d5ddd8;
+  --border: #d5ddd8;
+  --ring: #5a3e9e;
+  --radius: 10px;
 }
 
 @theme inline {
-  --font-sans: "Nunito Variable", "Segoe UI", Arial, sans-serif;
-  --font-display: "Fredoka Variable", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", Arial, sans-serif;
+  --font-display: "Atkinson Hyperlegible Next Variable", "Segoe UI", Arial, sans-serif;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-line: var(--line);
   --color-ring: var(--ring);
   --color-ink: var(--ink);
 
-  /* Institucionales */
   --color-brand: var(--brand);
-  --color-brand-50: color-mix(in oklab, var(--brand) 7%, white);
-  --color-brand-100: color-mix(in oklab, var(--brand) 13%, white);
-  --color-brand-200: color-mix(in oklab, var(--brand) 25%, white);
+  --color-brand-50: color-mix(in oklab, var(--brand) 6%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 12%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 24%, white);
   --color-brand-300: color-mix(in oklab, var(--brand) 40%, white);
-  --color-brand-500: color-mix(in oklab, var(--brand) 80%, white);
+  --color-brand-500: color-mix(in oklab, var(--brand) 82%, white);
   --color-brand-600: var(--brand);
-  --color-brand-700: color-mix(in oklab, var(--brand) 88%, black);
-  --color-brand-800: color-mix(in oklab, var(--brand) 75%, black);
-  --color-brand-900: color-mix(in oklab, var(--brand) 60%, black);
+  --color-brand-700: color-mix(in oklab, var(--brand) 85%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 70%, black);
+  --color-brand-900: color-mix(in oklab, var(--brand) 55%, black);
   --color-accent: var(--accent);
-  --color-accent-50: color-mix(in oklab, var(--accent) 22%, white);
-  --color-accent-100: color-mix(in oklab, var(--accent) 45%, white);
-  --color-accent-700: var(--ink);
+  --color-accent-50: color-mix(in oklab, var(--accent) 7%, white);
+  --color-accent-100: color-mix(in oklab, var(--accent) 14%, white);
+  --color-accent-700: color-mix(in oklab, var(--accent) 80%, black);
 
-  /* Paleta eléctrica (fija) */
-  --color-sun: #ffd23f;
-  --color-sun-soft: #fff3c4;
-  --color-sky: #1fb2ee;
-  --color-sky-light: #8fdcfb;
-  --color-sky-soft: #d9f4ff;
-  --color-rose: #f04e7e;
-  --color-rose-light: #ffb3c8;
-  --color-rose-soft: #ffe0ea;
-  --color-mint: #22c29a;
-  --color-mint-dark: #0f8f70;
-  --color-mint-light: #9debd3;
-  --color-mint-soft: #d9f7ee;
-  --color-tangerine: #ff8a3d;
-  --color-tangerine-light: #ffc09a;
-  --color-tangerine-soft: #ffe8d6;
-  --color-mist: #d9e6f2;
-  --color-ice: #f3f9ff;
+  /* Tonos de apoyo (nombres heredados; valores sobrios) */
+  --color-sun: color-mix(in oklab, var(--brand) 10%, white);       /* realce: verde muy claro */
+  --color-sun-soft: color-mix(in oklab, var(--brand) 5%, white);
+  --color-sky: #dbe6ef;
+  --color-sky-light: #e7eef4;
+  --color-sky-soft: #f1f5f8;
+  --color-rose: #a8342f;
+  --color-rose-light: #f3d9d6;
+  --color-rose-soft: #faeceb;
+  --color-mint: #2f7d4f;
+  --color-mint-dark: #23613c;
+  --color-mint-light: #d5eadc;
+  --color-mint-soft: #ecf5ef;
+  --color-tangerine: #9a5a1c;
+  --color-tangerine-light: #f2e2cf;
+  --color-tangerine-soft: #f9f1e7;
+  --color-amber: #8a6410;
+  --color-amber-soft: #faf2dc;
+  --color-violet-soft: color-mix(in oklab, var(--accent) 8%, white);
+  --color-mist: #e4eae6;
+  --color-ice: #f4f6f3;
 
-  --radius-xl: 16px;
+  --radius-xl: 8px;
   --radius-2xl: var(--radius);
-  --radius-3xl: 30px;
+  --radius-3xl: 14px;
 
-  --shadow-soft: 0 5px 0 var(--ink);
-  --shadow-lift: 0 8px 0 var(--ink);
-  --shadow-sticker: 0 6px 0 var(--ink);
-  --shadow-press: 0 1px 0 var(--ink);
-
-  --animate-fade-in: fade-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  --animate-float: float 4s ease-in-out infinite;
-  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.22s ease-out both;
+  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 
   @keyframes fade-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes pop {
-    from { opacity: 0; transform: scale(0.92); }
+    from { opacity: 0; transform: scale(0.98); }
     to { opacity: 1; transform: none; }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-8px) rotate(2deg); }
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.8); }
+  /* El sello «cae» sobre el papel: único movimiento orquestado del sitio. */
+  @keyframes stamp {
+    0% { opacity: 0; transform: rotate(var(--stamp-rotate, -8deg)) scale(1.6); }
+    60% { opacity: 1; transform: rotate(var(--stamp-rotate, -8deg)) scale(0.96); }
+    100% { opacity: 1; transform: rotate(var(--stamp-rotate, -8deg)) scale(1); }
   }
 }
 
 @layer base {
-  * { border-color: var(--border); }
+  * { border-color: var(--line); }
   html { -webkit-text-size-adjust: 100%; }
   body {
     color: var(--foreground);
-    background: var(--background) radial-gradient(#d9e8f6 1.3px, transparent 1.4px) 0 0 / 22px 22px;
+    background: var(--background);
     font-size: 17px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  h1, h2, h3 { letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
   :focus-visible {
     outline: 3px solid var(--ring);
-    outline-offset: 3px;
-    border-radius: 12px;
+    outline-offset: 2px;
+    border-radius: 6px;
   }
-  ::selection { background: #ffd23f; color: #1b2a4a; }
-  input[type="date"]::-webkit-calendar-picker-indicator,
-  input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.7; cursor: pointer; }
+  ::selection { background: color-mix(in oklab, var(--accent) 22%, white); }
 }
 
 @layer components {
-  /* Superficie tipo sticker */
+  /* Hoja de papel: plana, línea de gis, sin sombra. */
   .sticker {
     background: var(--surface);
-    border: 2.5px solid var(--ink);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: 0 6px 0 var(--ink);
   }
-  .sticker-sm {
-    border: 2px solid var(--ink);
-    border-radius: 16px;
-    box-shadow: 0 4px 0 var(--ink);
-  }
-  /* Interacción de sticker: sube al pasar, se hunde al presionar */
-  .sticker-hover { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .sticker-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
-  .sticker-hover:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+  .sticker-sm { border: 1px solid var(--line); border-radius: 8px; }
+  .sticker-hover { transition: border-color 0.15s ease, background-color 0.15s ease; }
+  .sticker-hover:hover { border-color: color-mix(in oklab, var(--brand) 45%, white); }
 
-  /* Banda de encabezado con puntitos blancos */
+  /* Encabezado de sección: hoja con filete superior en verde pizarrón. */
   .band {
     position: relative;
-    overflow: hidden;
-    border: 3px solid var(--ink);
-    border-radius: 30px;
-    box-shadow: 0 7px 0 var(--ink);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2.2px);
-    background-size: 20px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: var(--radius);
   }
 
-  /* Palabra destacada en portada: etiqueta blanca rotada */
-  .tag-word {
-    display: inline-block;
-    background: #fff;
-    border: 3px solid var(--ink);
-    border-radius: 16px;
-    padding: 0 0.22em;
-    box-shadow: 0 5px 0 var(--ink);
-    transform: rotate(-2deg);
-  }
-
-  /* Etiqueta tipo calcomanía («¡Sigue aquí!») */
+  /* Heredados del diseño anterior: ahora neutros. */
+  .tag-word { display: inline; }
   .chip-tilt {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    padding: 0.15rem 0.7rem;
-    font-family: var(--font-display);
+    font-size: 0.9rem;
     font-weight: 600;
-    font-size: 0.85rem;
-    box-shadow: 0 3px 0 var(--ink);
-    transform: rotate(3deg);
+    color: var(--muted);
+    background: transparent !important;
   }
+  .notebook { background: var(--surface); }
 
-  /* Mesa de cuaderno (fondo cuadriculado) */
-  .notebook {
-    background-color: #f4fbff;
-    background-image:
-      linear-gradient(#d3ecfa 1px, transparent 1px),
-      linear-gradient(90deg, #d3ecfa 1px, transparent 1px);
-    background-size: 18px 18px;
+  /* ── Talón: papel con línea perforada (para citas y comprobantes) ── */
+  .talon {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .talon-stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0.25rem;
+    border-right: 2px dashed var(--line);
+    background: color-mix(in oklab, var(--brand) 5%, white);
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  /* muescas de la perforación */
+  .talon-stub::before, .talon-stub::after {
+    content: "";
+    position: absolute;
+    right: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--background);
+    border: 1px solid var(--line);
+  }
+  .talon-stub::before { top: -9px; clip-path: inset(50% 0 0 0); }
+  .talon-stub::after { bottom: -9px; clip-path: inset(0 0 50% 0); }
+
+  /* ── Sello de tinta ─────────────────────────────────────────────── */
+  .sello {
+    --stamp-rotate: -8deg;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    color: var(--stamp-color, var(--accent));
+    border: 3px double currentColor;
+    border-radius: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transform: rotate(var(--stamp-rotate));
+    filter: url(#tinta);
+    mix-blend-mode: multiply;
+    opacity: 0.92;
   }
 }
 
@@ -192,6 +211,7 @@
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .text-balance { text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,30 +222,30 @@
   }
 }
 
-/* ── FullCalendar con estilo sticker ─────────────────────────────── */
+/* ── FullCalendar ────────────────────────────────────────────────── */
 .fc {
-  --fc-border-color: #d9e6f2;
-  --fc-today-bg-color: #fff3c4;
-  --fc-event-border-color: #1b2a4a;
+  --fc-border-color: #d5ddd8;
+  --fc-today-bg-color: #edf3ef;
+  --fc-event-border-color: transparent;
   --fc-page-bg-color: #ffffff;
-  --fc-neutral-bg-color: #f3f9ff;
+  --fc-neutral-bg-color: #f4f6f3;
   --fc-button-bg-color: #ffffff;
-  --fc-button-text-color: #1b2a4a;
-  --fc-button-border-color: #1b2a4a;
-  --fc-button-hover-bg-color: #d9f4ff;
-  --fc-button-hover-border-color: #1b2a4a;
-  --fc-button-active-bg-color: #1b2a4a;
-  --fc-button-active-border-color: #1b2a4a;
-  --fc-now-indicator-color: #f04e7e;
+  --fc-button-text-color: #1a2421;
+  --fc-button-border-color: #d5ddd8;
+  --fc-button-hover-bg-color: #edf3ef;
+  --fc-button-hover-border-color: #b9c6bf;
+  --fc-button-active-bg-color: #1e4d3e;
+  --fc-button-active-border-color: #1e4d3e;
+  --fc-now-indicator-color: #5a3e9e;
   font-size: 0.9rem;
 }
-.fc .fc-button { border-width: 2px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; padding: 0.4rem 0.9rem; box-shadow: 0 3px 0 #1b2a4a !important; }
+.fc .fc-button { border-radius: 8px; font-weight: 600; padding: 0.4rem 0.85rem; box-shadow: none !important; }
 .fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
-.fc .fc-toolbar-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; text-transform: capitalize; }
-.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #1b2a4a; font-weight: 700; text-decoration: none; text-transform: capitalize; }
-.fc .fc-event { border-width: 2px; border-radius: 10px; padding: 1px 4px; cursor: pointer; font-weight: 700; }
+.fc .fc-toolbar-title { font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #1a2421; font-weight: 600; text-decoration: none; text-transform: capitalize; }
+.fc .fc-event { border-radius: 6px; padding: 1px 4px; cursor: pointer; font-weight: 600; }
 .fc .fc-timegrid-slot { height: 2.2rem; }
-.fc .fc-scrollgrid { border-radius: 16px; overflow: hidden; border: 2px solid #1b2a4a !important; }
+.fc .fc-scrollgrid { border-radius: 10px; overflow: hidden; }
 @media (max-width: 640px) {
   .fc .fc-toolbar { flex-direction: column; gap: 0.5rem; }
 }

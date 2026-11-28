@@ -9,7 +9,6 @@ import { Avatar } from "@/components/app/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { ChildTeacher } from "@/lib/types";
-import { FamilyArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Docentes" };
 
@@ -23,14 +22,14 @@ export default async function GuardianDirectory() {
 
   return (
     <>
-      <PageHeader tone="sky" art={<FamilyArt className="w-24" />} title="Docentes de mis hijos" description="Directorio de los docentes que atienden a tus hijos en el ciclo escolar vigente." />
+      <PageHeader title="Docentes de mis hijos" description="Directorio de los docentes que atienden a tus hijos en el ciclo escolar vigente." />
       {rows.length === 0 ? (
         <EmptyState icon={Contact} title="Sin docentes por mostrar" description="Aparecerán cuando la escuela apruebe el vínculo con tus hijos." />
       ) : (
         <div className="space-y-8">
           {[...byStudent.values()].map((list) => (
             <section key={list[0].student_id}>
-              <h2 className="mb-3 font-display text-[22px] font-semibold text-ink">{list[0].student_name} <span className="font-normal text-muted">· {list[0].group_label}</span></h2>
+              <h2 className="mb-3 text-[22px] font-semibold text-ink">{list[0].student_name} <span className="font-normal text-muted">· {list[0].group_label}</span></h2>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((t) => (
                   <Card key={t.teacher_id + t.subject_name} className="flex flex-col gap-4 p-4">
@@ -39,7 +38,7 @@ export default async function GuardianDirectory() {
                       <div className="min-w-0">
                         <p className="truncate font-semibold">{t.teacher_name}</p>
                         <p className="flex items-center gap-1.5 text-sm text-muted"><span className="size-2 rounded-full" style={{ background: t.subject_color }} />{t.subject_name}</p>
-                        {t.is_tutor && <p className="mt-0.5 flex items-center gap-1 text-xs font-extrabold text-ink [&_svg]:fill-sun"><Star className="size-3" /> Tutor(a) del grupo</p>}
+                        {t.is_tutor && <p className="mt-0.5 flex items-center gap-1 text-xs font-bold text-ink [&_svg]:fill-sun"><Star className="size-3" /> Tutor(a) del grupo</p>}
                       </div>
                     </div>
                     {t.accepts_requests ? (

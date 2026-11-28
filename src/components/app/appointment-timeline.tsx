@@ -11,12 +11,12 @@ const ROLE: Record<string, string> = { guardian: "Familia", teacher: "Docente", 
 
 export function AppointmentTimeline({ events }: { events: AppointmentEvent[] }) {
   return (
-    <ol className="relative space-y-5 border-l-[3px] border-dashed border-ink/30 pl-7">
+    <ol className="relative space-y-5 border-l-2 border-line pl-6">
       {events.map((e) => (
         <li key={e.id} className="relative">
-          <span className="absolute -left-[38px] top-0.5 size-5 rounded-full border-[2.5px] border-ink"
+          <span className="absolute -left-[31px] top-1 size-3.5 rounded-full ring-4 ring-surface"
             style={{ background: e.to_status ? STATUS_META[e.to_status].calendar : "#94A3B8" }} aria-hidden />
-          <p className="font-display text-[17px] font-semibold text-ink">{ACTION_LABEL[e.action] ?? e.action}</p>
+          <p className="font-bold text-ink">{ACTION_LABEL[e.action] ?? e.action}</p>
           <p className="text-xs text-muted">
             {e.actor_role ? `${ROLE[e.actor_role]} · ` : "Sistema · "}
             <time dateTime={e.created_at} title={formatDateTime(e.created_at)}>{relativeFromNow(e.created_at)}</time>
@@ -24,7 +24,7 @@ export function AppointmentTimeline({ events }: { events: AppointmentEvent[] }) 
           {e.action === "rescheduled" && e.to_starts_at && (
             <p className="mt-1 text-sm font-semibold text-ink/80">Nuevo horario: {formatDateTime(e.to_starts_at)}</p>
           )}
-          {e.note && <p className="mt-1.5 rounded-xl border-2 border-ink/15 bg-sun-soft px-3 py-2 text-sm font-semibold text-ink">“{e.note}”</p>}
+          {e.note && <p className="mt-1.5 rounded-lg bg-ice px-3 py-2 text-[15px] text-ink">“{e.note}”</p>}
         </li>
       ))}
     </ol>

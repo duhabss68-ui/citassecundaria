@@ -22,7 +22,7 @@ export function SubjectForm() {
     <ActionForm action={saveSubject} resetOnSuccess className="grid gap-2 rounded-xl bg-ice p-3 sm:grid-cols-[1fr_64px_auto]">
       {({ pending }) => (<>
         <Input name="name" placeholder="Nueva asignatura" aria-label="Asignatura" className="h-10" />
-        <input type="color" name="color" defaultValue="#2563EB" aria-label="Color" className="h-10 w-full cursor-pointer rounded-xl border-2 border-ink bg-white p-1" />
+        <input type="color" name="color" defaultValue="#2563EB" aria-label="Color" className="h-10 w-full cursor-pointer rounded-xl border border-line bg-white p-1" />
         <Button type="submit" loading={pending}>Agregar</Button>
       </>)}
     </ActionForm>
