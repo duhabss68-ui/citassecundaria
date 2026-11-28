@@ -44,10 +44,10 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
               <div className="mb-5 flex flex-wrap items-center gap-4">
                 <Avatar name={guardian} size={56} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-lg font-semibold">{guardian}</p>
+                  <p className="font-display text-[22px] font-semibold text-ink">{guardian}</p>
                   <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-                    {contact?.phone && <a href={`tel:${contact.phone}`} className="inline-flex items-center gap-1 hover:text-brand"><Phone className="size-3.5" />{contact.phone}</a>}
-                    {contact?.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1 hover:text-brand"><Mail className="size-3.5" />{contact.email}</a>}
+                    {contact?.phone && <a href={`tel:${contact.phone}`} className="inline-flex items-center gap-1 hover:text-ink"><Phone className="size-3.5" />{contact.phone}</a>}
+                    {contact?.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1 hover:text-ink"><Mail className="size-3.5" />{contact.email}</a>}
                   </div>
                 </div>
                 <StatusBadge status={a.status} />
@@ -62,13 +62,13 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
                   { icon: Hash, k: "Origen", v: a.initiated_by === "teacher" ? "Invitación del docente" : "Solicitud de la familia" },
                 ].map(({ icon: I, k, v }) => (
                   <div key={k} className="flex gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600"><I className="size-[18px]" /></span>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-soft text-ink/80"><I className="size-[18px]" /></span>
                     <div><dt className="text-xs font-medium text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
                   </div>
                 ))}
               </dl>
-              {a.reason_text && <p className="mt-5 rounded-xl bg-slate-50 p-4 text-[15px] text-slate-700">“{a.reason_text}”</p>}
-              {a.cancel_reason && <p className="mt-3 rounded-xl bg-slate-100 p-4 text-[15px]"><span className="font-semibold">Motivo de cancelación:</span> {a.cancel_reason}</p>}
+              {a.reason_text && <p className="mt-5 rounded-xl bg-ice p-4 text-[15px] text-ink/80">“{a.reason_text}”</p>}
+              {a.cancel_reason && <p className="mt-3 rounded-xl bg-sky-soft p-4 text-[15px]"><span className="font-semibold">Motivo de cancelación:</span> {a.cancel_reason}</p>}
             </CardContent>
           </Card>
 
@@ -83,7 +83,7 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
               <CardHeader><CardTitle className="flex items-center gap-2"><History className="size-4" /> Reuniones anteriores</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 {(previous ?? []).length ? previous!.map((p) => (
-                  <a key={p.id} href={`/docente/citas/${p.id}`} className="flex items-center justify-between rounded-xl border border-border p-3 text-sm hover:bg-slate-50">
+                  <a key={p.id} href={`/docente/citas/${p.id}`} className="flex items-center justify-between rounded-xl border-2 border-ink p-3 text-sm hover:bg-ice">
                     <span><span className="font-medium">{formatDate(p.starts_at)}</span><span className="block text-muted">{REASONS[p.reason_category as keyof typeof REASONS].label}</span></span>
                     <StatusBadge status={p.status} short />
                   </a>

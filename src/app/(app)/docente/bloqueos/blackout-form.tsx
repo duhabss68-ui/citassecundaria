@@ -16,7 +16,7 @@ export function BlackoutForm({ today }: { today: string }) {
             <Field label="Desde" htmlFor="from" error={errors.from}><Input id="from" name="from" type="date" min={today} defaultValue={today} required /></Field>
             <Field label="Hasta" htmlFor="to" error={errors.to}><Input id="to" name="to" type="date" min={today} /></Field>
           </div>
-          <label className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-sm font-medium">
+          <label className="flex items-center justify-between rounded-xl bg-ice p-3 text-sm font-medium">
             Todo el día <Switch checked={allDay} onCheckedChange={setAllDay} aria-label="Todo el día" />
           </label>
           {allDay ? <input type="hidden" name="allDay" value="on" /> : (

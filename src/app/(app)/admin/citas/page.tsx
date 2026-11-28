@@ -36,7 +36,7 @@ export default async function AdminAppointments({ searchParams }: { searchParams
   return (
     <>
       <PageHeader title="Supervisión de citas" description="Todas las citas de la institución. La dirección puede cancelar una cita con motivo; ambas partes son notificadas." />
-      <form className="mb-4 grid gap-2 rounded-2xl border border-border/70 bg-surface p-3 shadow-soft sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1fr_1fr_auto]">
+      <form className="mb-4 grid gap-2 rounded-2xl border-[2.5px] border-ink bg-surface p-3 shadow-[0_5px_0_var(--ink)] sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1fr_1fr_auto]">
         <Input type="date" name="desde" defaultValue={from} aria-label="Desde" className="h-10" />
         <Input type="date" name="hasta" defaultValue={to} aria-label="Hasta" className="h-10" />
         <Select name="estado" defaultValue={sp.estado ?? ""} aria-label="Estado" className="h-10"><option value="">Todos los estados</option>{(Object.keys(STATUS_META) as AppointmentStatus[]).map((s) => <option key={s} value={s}>{STATUS_META[s].short}</option>)}</Select>
@@ -47,9 +47,9 @@ export default async function AdminAppointments({ searchParams }: { searchParams
       {rows.length === 0 ? <EmptyState icon={CalendarDays} title="Sin citas en el periodo" /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[860px] text-sm">
-            <thead><tr className="border-b border-border text-left text-xs text-muted">
+            <thead><tr className="border-b border-ink/25 text-left text-xs text-muted">
               {["Fecha", "Docente", "Familia / estudiante", "Motivo", "Estado", ""].map((h) => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-y divide-mist">
               {rows.map((a) => (
                 <tr key={a.id}>
                   <td className="p-3"><p className="font-medium">{formatDate(a.starts_at)}</p><p className="text-xs text-muted">{formatRange(a.starts_at, a.ends_at)}</p><p className="font-mono text-[11px] text-muted">{a.folio}</p></td>

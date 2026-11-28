@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/form";
 import { regenerateLinkCode, setStudentActive } from "../actions";
 import { StudentDialog, ImportStudents } from "./student-forms";
+import { KeyArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Estudiantes" };
 
@@ -28,9 +29,9 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
     return (
       <>
         <PageHeader back={{ href: "/admin", label: "Panel" }} title="Estudiantes cuyas familias no han registrado reuniones" description={`${rows.length} estudiantes en el ciclo vigente.`} />
-        <p className="mb-5 flex gap-2.5 rounded-2xl bg-sky-50 p-4 text-sm text-sky-900 ring-1 ring-sky-100"><Info className="mt-0.5 size-4 shrink-0" />
+        <p className="mb-5 flex gap-2.5 rounded-2xl bg-sky-soft p-4 text-sm text-ink border-2 border-ink"><Info className="mt-0.5 size-4 shrink-0" />
           La ausencia de citas registradas no significa necesariamente falta de acompañamiento familiar. Úsalo para identificar familias a las que conviene invitar, no para sancionar.</p>
-        <Card className="divide-y divide-border">
+        <Card className="divide-y divide-mist">
           {rows.map((r) => (
             <div key={r.student_id} className="flex items-center justify-between gap-3 p-3.5 text-sm">
               <span className="font-medium">{r.full_name}</span>
@@ -53,7 +54,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title="Estudiantes" description="Matrícula del ciclo vigente y códigos de vinculación para las familias."
+      <PageHeader tone="sun" art={<KeyArt className="w-20" />} title="Estudiantes" description="Matrícula del ciclo vigente y códigos de vinculación para las familias."
         actions={<>
           <Button asChild variant="outline"><a href="/api/reportes/codigos"><FileSpreadsheet /> Códigos (Excel)</a></Button>
           <ImportStudents />
@@ -67,10 +68,10 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
       {rows.length === 0 ? <EmptyState icon={GraduationCap} title="Sin estudiantes" description="Regístralos uno por uno o importa la lista desde Excel." /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
-            <thead><tr className="border-b border-border text-left text-xs text-muted">
+            <thead><tr className="border-b border-ink/25 text-left text-xs text-muted">
               <th className="p-3 font-medium">Estudiante</th><th className="p-3 font-medium">Grupo</th><th className="p-3 font-medium">Código de vinculación</th>
               <th className="p-3 font-medium">Tutores</th><th className="p-3 font-medium sr-only">Acciones</th></tr></thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-y divide-mist">
               {rows.map((s) => {
                 const approved = s.guardians.filter((g) => g.status === "approved").length;
                 const pending = s.guardians.filter((g) => g.status === "pending").length;
@@ -78,8 +79,8 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
                   <tr key={s.id} className={s.is_active ? "" : "opacity-50"}>
                     <td className="p-3"><p className="font-medium">{s.full_name}</p>{s.enrollment_code && <p className="text-xs text-muted">Matrícula {s.enrollment_code}</p>}</td>
                     <td className="p-3">{groupOpts.find((g) => g.id === s.enrollments[0]?.group_id)?.label}</td>
-                    <td className="p-3"><span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2 py-1 font-mono text-xs font-semibold tracking-widest"><KeyRound className="size-3 text-muted" />{s.code?.code ?? "—"}</span></td>
-                    <td className="p-3">{approved} verificados{pending ? <Link href="/admin/verificaciones" className="ml-1 text-accent-700 underline">· {pending} pendiente(s)</Link> : ""}</td>
+                    <td className="p-3"><span className="inline-flex items-center gap-1.5 rounded-lg bg-sky-soft px-2 py-1 font-mono text-xs font-semibold tracking-widest"><KeyRound className="size-3 text-muted" />{s.code?.code ?? "—"}</span></td>
+                    <td className="p-3">{approved} verificados{pending ? <Link href="/admin/verificaciones" className="ml-1 text-ink underline">· {pending} pendiente(s)</Link> : ""}</td>
                     <td className="p-3">
                       <div className="flex justify-end gap-1">
                         <StudentDialog groups={groupOpts} student={{ id: s.id, full_name: s.full_name, enrollment_code: s.enrollment_code, group_id: s.enrollments[0]?.group_id }} />

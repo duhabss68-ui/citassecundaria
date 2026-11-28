@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { formatDayFull, formatTime, schoolDate } from "@/lib/datetime";
 import { BlackoutForm } from "./blackout-form";
 import { deleteBlackout } from "../actions";
+import { CalendarArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Bloqueos" };
 
@@ -20,7 +21,7 @@ export default async function BlackoutsPage() {
 
   return (
     <>
-      <PageHeader title="Bloqueos temporales" description="Bloquea fechas u horas en las que no podrás atender (cursos, comisiones, permisos). Esos espacios dejan de ofrecerse de inmediato." />
+      <PageHeader tone="rose" art={<CalendarArt className="w-20" day="✕" />} title="Bloqueos temporales" description="Bloquea fechas u horas en las que no podrás atender (cursos, comisiones, permisos). Esos espacios dejan de ofrecerse de inmediato." />
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
           {(data ?? []).length === 0 ? <EmptyState icon={Ban} title="Sin bloqueos activos" description="Tus horarios de atención se ofrecen con normalidad." /> :
@@ -29,7 +30,7 @@ export default async function BlackoutsPage() {
               const allDay = formatTime(b.starts_at) === "00:00";
               return (
                 <Card key={b.id} className="flex items-center gap-4 p-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600"><Ban className="size-5" /></span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-rose-soft text-[#c2255c]"><Ban className="size-5" /></span>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{sameDay ? formatDayFull(b.starts_at) : `${formatDayFull(b.starts_at)} — ${formatDayFull(b.ends_at)}`}</p>
                     <p className="text-sm text-muted">{allDay ? "Todo el día" : `${formatTime(b.starts_at)} – ${formatTime(b.ends_at)} h`}{b.reason ? ` · ${b.reason}` : ""}</p>

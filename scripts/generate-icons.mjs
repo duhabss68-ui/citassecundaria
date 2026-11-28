@@ -10,6 +10,6 @@ for (const [size, name] of [[192, "icon-192.png"], [512, "icon-512.png"], [180, 
 }
 // Maskable: ícono con margen de seguridad del 20 % sobre fondo sólido
 const inner = await sharp(svg).resize(360, 360).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: "#1E3A8A" } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: "#FFD23F" } })
   .composite([{ input: inner, gravity: "center" }]).png().toFile(out("icon-maskable-512.png"));
 console.log("Íconos generados en public/icons/");

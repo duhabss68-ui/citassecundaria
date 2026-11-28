@@ -50,7 +50,7 @@ export default async function TeacherDetailAdmin({ params }: { params: Promise<{
         <div className="space-y-6">
           <Card>
             <CardHeader className="flex-row items-center justify-between"><CardTitle>Horario semanal</CardTitle>
-              {fileUrl && <a href={fileUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"><FileText className="size-4" /> Horario original</a>}</CardHeader>
+              {fileUrl && <a href={fileUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:underline"><FileText className="size-4" /> Horario original</a>}</CardHeader>
             <CardContent>
               {(wd ?? []).length === 0 ? <p className="text-sm text-muted">El docente aún no registra su jornada.</p> : (
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -58,11 +58,11 @@ export default async function TeacherDetailAdmin({ params }: { params: Promise<{
                     const w = wd!.find((x) => x.weekday === d.value);
                     if (!w) return null;
                     const items = [
-                      ...(blocks ?? []).filter((b) => b.weekday === d.value).map((b) => ({ s: b.starts_at, e: b.ends_at, label: b.kind === "class" ? `${gl(b.group) || "Clase"} ${(b.subject as { name: string } | null)?.name ?? ""}` : `Administrativa${b.label ? ` · ${b.label}` : ""}`, tone: b.kind === "class" ? "bg-brand-50 text-brand-800" : "bg-slate-100 text-slate-700" })),
-                      ...(office ?? []).filter((o) => o.weekday === d.value).map((o) => ({ s: o.starts_at, e: o.ends_at, label: o.is_active ? "Atención a familias" : "Atención (pausada)", tone: o.is_active ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-400 line-through" })),
+                      ...(blocks ?? []).filter((b) => b.weekday === d.value).map((b) => ({ s: b.starts_at, e: b.ends_at, label: b.kind === "class" ? `${gl(b.group) || "Clase"} ${(b.subject as { name: string } | null)?.name ?? ""}` : `Administrativa${b.label ? ` · ${b.label}` : ""}`, tone: b.kind === "class" ? "bg-sky-soft text-ink" : "bg-sky-soft text-ink/80" })),
+                      ...(office ?? []).filter((o) => o.weekday === d.value).map((o) => ({ s: o.starts_at, e: o.ends_at, label: o.is_active ? "Atención a familias" : "Atención (pausada)", tone: o.is_active ? "bg-mint-soft text-ink" : "bg-ice text-ink/50 line-through" })),
                     ].sort((a, b) => a.s.localeCompare(b.s));
                     return (
-                      <div key={d.value} className="rounded-xl border border-border p-3">
+                      <div key={d.value} className="rounded-xl border-2 border-ink p-3">
                         <p className="mb-2 text-sm font-semibold">{d.label} <span className="font-normal text-muted">{hhmm(w.starts_at)}–{hhmm(w.ends_at)}</span></p>
                         <ul className="space-y-1">{items.map((i, k) => <li key={k} className={`rounded-lg px-2 py-1 text-xs ${i.tone}`}><span className="tabular-nums">{hhmm(i.s)}–{hhmm(i.e)}</span> · {i.label}</li>)}</ul>
                       </div>
@@ -73,7 +73,7 @@ export default async function TeacherDetailAdmin({ params }: { params: Promise<{
             </CardContent>
           </Card>
           <section>
-            <h2 className="mb-3 text-lg font-semibold">Próximas citas</h2>
+            <h2 className="mb-3 font-display text-[22px] font-semibold text-ink">Próximas citas</h2>
             <div className="space-y-3">{(upcoming ?? []).length ? (upcoming as AppointmentRow[]).map((a) => <AppointmentCard key={a.id} a={a} href={`/admin/citas?folio=${a.folio}`} perspective="teacher" />) : <p className="text-sm text-muted">Sin citas próximas.</p>}</div>
           </section>
         </div>
@@ -81,8 +81,8 @@ export default async function TeacherDetailAdmin({ params }: { params: Promise<{
           <Card className="p-5 text-center">
             <Avatar name={p.full_name} src={publicStorageUrl("avatars", p.avatar_path)} size={80} className="mx-auto" />
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl bg-slate-50 p-2.5"><dt className="text-xs text-muted">Duración de cita</dt><dd className="font-semibold">{t?.slot_minutes} min</dd></div>
-              <div className="rounded-xl bg-slate-50 p-2.5"><dt className="text-xs text-muted">Solicitudes</dt><dd className="font-semibold">{t?.accepts_requests ? "Recibe" : "Pausadas"}</dd></div>
+              <div className="rounded-xl bg-ice p-2.5"><dt className="text-xs text-muted">Duración de cita</dt><dd className="font-semibold">{t?.slot_minutes} min</dd></div>
+              <div className="rounded-xl bg-ice p-2.5"><dt className="text-xs text-muted">Solicitudes</dt><dd className="font-semibold">{t?.accepts_requests ? "Recibe" : "Pausadas"}</dd></div>
             </dl>
           </Card>
           <Card>
@@ -92,9 +92,9 @@ export default async function TeacherDetailAdmin({ params }: { params: Promise<{
                 {(assigns ?? []).map((a) => {
                   const s = a.subject as unknown as { name: string; color: string } | null;
                   return (
-                    <li key={a.id} className="flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm">
+                    <li key={a.id} className="flex items-center gap-2 rounded-lg border-2 border-ink px-3 py-1.5 text-sm">
                       <span className="size-2 rounded-full" style={{ background: s?.color }} /><span className="font-medium">{gl(a.group)}</span><span className="flex-1 truncate text-muted">{s?.name}</span>
-                      {a.is_tutor && <Star className="size-3.5 text-accent" aria-label="Tutor" />}
+                      {a.is_tutor && <Star className="size-3.5 text-tangerine" aria-label="Tutor" />}
                       <ActionButton variant="ghost" size="icon" className="size-7" action={removeTeacherAssignment.bind(null, a.id)} aria-label="Quitar"><Trash2 /></ActionButton>
                     </li>
                   );

@@ -19,6 +19,6 @@ export function InstallHint() {
   }, []);
   if (installed) return null;
   if (evt) return <Button size="sm" onClick={async () => { await evt.prompt(); setEvt(null); }}><Download /> Instalar</Button>;
-  if (ios) return <p className="max-w-40 text-xs text-muted">En Safari toca «Compartir» y luego «Agregar a inicio».</p>;
+  if (ios) return <p className="max-w-48 rounded-2xl border-2 border-ink bg-white px-3 py-2 text-[13px] font-bold text-ink">En Safari toca «Compartir» y luego «Agregar a inicio».</p>;
   return null;
 }

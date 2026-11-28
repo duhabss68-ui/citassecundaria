@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/app/page-header";
 import type { OfficeHour, ScheduleBlock, Teacher, Workday } from "@/lib/types";
 import { ScheduleEditor } from "./schedule-editor";
+import { ClockArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Mi horario" };
 
@@ -29,7 +30,7 @@ export default async function SchedulePage() {
 
   return (
     <>
-      <PageHeader title="Mi horario" eyebrow={cycle ? `Ciclo ${cycle.name}` : undefined}
+      <PageHeader tone="mint" art={<ClockArt className="w-20" />} title="Mi horario" eyebrow={cycle ? `Ciclo ${cycle.name}` : undefined}
         description="Registra tu jornada, clases y horas administrativas. El sistema identifica tus horas libres; tú decides cuáles habilitar para atender a familias." />
       <ScheduleEditor
         workdays={(workdays ?? []) as Workday[]}

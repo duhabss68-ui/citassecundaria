@@ -20,7 +20,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
   const { doc, regular, bold } = await newDoc(`Comprobante ${a.folio}`);
   const page = doc.addPage([420, 595]); // A5
-  const brand = hexToRgb(school?.primary_color ?? "#1E3A8A");
+  const brand = hexToRgb(school?.primary_color ?? "#1B2A4A");
   const muted = rgb(0.39, 0.45, 0.55);
   const W = 420;
 

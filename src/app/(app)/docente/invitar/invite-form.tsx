@@ -45,14 +45,14 @@ export function InviteForm({ students }: { students: { id: string; name: string;
         <CardContent className="space-y-3 pt-5 sm:pt-6">
           <p className="font-semibold">1. Estudiante</p>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-ink/50" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o grupo" className="pl-11" aria-label="Buscar estudiante" />
           </div>
           <ul className="max-h-96 space-y-1 overflow-y-auto" role="listbox" aria-label="Estudiantes">
             {filtered.map((s) => (
               <li key={s.id}>
                 <button type="button" role="option" aria-selected={studentId === s.id} onClick={() => { if (s.id !== studentId) { setGuardians(null); setGuardianId(""); setStudentId(s.id); } }}
-                  className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left", studentId === s.id ? "bg-brand-50 text-brand-700 ring-1 ring-brand-200" : "hover:bg-slate-50")}>
+                  className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left", studentId === s.id ? "bg-sky-soft text-ink border-2 border-ink" : "hover:bg-ice")}>
                   <span className="font-medium">{s.name}</span><span className="text-sm text-muted">{s.group}</span>
                 </button>
               </li>
@@ -65,7 +65,7 @@ export function InviteForm({ students }: { students: { id: string; name: string;
         <CardContent className="space-y-4 pt-5 sm:pt-6">
           <p className="font-semibold">2. Detalles de la invitación</p>
           {studentId && guardians && guardians.length === 0 && (
-            <p className="flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-800"><Users className="mt-0.5 size-4 shrink-0" /> Este estudiante aún no tiene tutores verificados en la plataforma. Solicita a la dirección que contacte a la familia.</p>
+            <p className="flex gap-2 rounded-xl bg-sun-soft p-3 text-sm text-ink"><Users className="mt-0.5 size-4 shrink-0" /> Este estudiante aún no tiene tutores verificados en la plataforma. Solicita a la dirección que contacte a la familia.</p>
           )}
           <Field label="Familiar" htmlFor="guardian">
             <Select id="guardian" value={guardianId} onChange={(e) => setGuardianId(e.target.value)} disabled={!guardians?.length}>

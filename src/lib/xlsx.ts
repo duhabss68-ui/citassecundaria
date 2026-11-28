@@ -2,7 +2,7 @@ import "server-only";
 import ExcelJS from "exceljs";
 
 /** Libro con estilo institucional: encabezado, filtros y columnas ajustadas. */
-export function styledSheet(title: string, columns: { header: string; key: string; width?: number }[], brand = "1E3A8A") {
+export function styledSheet(title: string, columns: { header: string; key: string; width?: number }[], brand = "1B2A4A") {
   const wb = new ExcelJS.Workbook();
   wb.creator = "Severo Conecta"; wb.created = new Date();
   const ws = wb.addWorksheet(title.slice(0, 31), { views: [{ state: "frozen", ySplit: 1 }] });

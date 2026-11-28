@@ -17,7 +17,7 @@ export function StaffDialog() {
       <DialogContent title="Registrar docente o directivo" description="Se creará la cuenta y se generará un enlace personal para que defina su contraseña.">
         {link ? (
           <div className="space-y-3">
-            <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Cuenta creada. Si el correo no llega, comparte este enlace de activación (válido por 24 h, de un solo uso):</p>
+            <p className="rounded-xl bg-mint-soft p-3 text-sm text-ink">Cuenta creada. Si el correo no llega, comparte este enlace de activación (válido por 24 h, de un solo uso):</p>
             <div className="flex gap-2"><Input readOnly value={link} className="font-mono text-xs" onFocus={(e) => e.target.select()} />
               <Button variant="outline" size="icon" aria-label="Copiar" onClick={() => { navigator.clipboard.writeText(link); toast.success("Enlace copiado."); }}><Copy /></Button></div>
             <Button block onClick={() => setLink(null)}>Registrar otra persona</Button>

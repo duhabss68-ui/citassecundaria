@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { STATUS_META } from "@/lib/constants";
 import { formatDate } from "@/lib/datetime";
 import type { AppointmentStatus } from "@/lib/types";
+import { NotebookArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Historial y acuerdos" };
 
@@ -37,7 +38,7 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Historial y acuerdos" description="Reuniones realizadas y seguimiento de compromisos, por ciclo escolar." />
+      <PageHeader tone="sun" art={<NotebookArt className="w-20" />} title="Historial y acuerdos" description="Reuniones realizadas y seguimiento de compromisos, por ciclo escolar." />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <section>
           <form className="mb-4 grid gap-2 sm:grid-cols-[1fr_180px_160px_auto]">
@@ -55,11 +56,11 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
             : <EmptyState icon={History} title="Sin reuniones" description="No hay reuniones pasadas con esos filtros." />}
         </section>
         <Card className="h-fit">
-          <CardHeader><CardTitle className="flex items-center gap-2"><ListChecks className="size-5 text-violet-600" /> Compromisos</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><ListChecks className="size-5 text-ink" /> Compromisos</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {(open ?? []).length ? open!.map((c) => (
-              <Link key={c.id} href={`/docente/citas/${c.appointment_id}`} className="flex gap-2.5 rounded-xl p-2.5 text-sm hover:bg-slate-50">
-                {c.completed_at ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <Circle className="mt-0.5 size-4 shrink-0 text-amber-500" />}
+              <Link key={c.id} href={`/docente/citas/${c.appointment_id}`} className="flex gap-2.5 rounded-xl p-2.5 text-sm hover:bg-ice">
+                {c.completed_at ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-mint-dark" /> : <Circle className="mt-0.5 size-4 shrink-0 text-tangerine" />}
                 <span className={c.completed_at ? "text-muted line-through" : ""}>{c.body}{c.due_on && <span className="block text-xs text-muted">Vence {formatDate(c.due_on + "T18:00:00Z")}</span>}</span>
               </Link>
             )) : <p className="text-sm text-muted">Aún no registras compromisos.</p>}

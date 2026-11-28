@@ -49,7 +49,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
   return (
     <div className="flex flex-col gap-2">
       {awaitingMe && (
-        <div className="mb-1 rounded-xl bg-accent-50 p-3 text-sm text-accent-700 ring-1 ring-accent-100">
+        <div className="mb-1 rounded-2xl border-2 border-ink bg-sun-soft p-3 text-[15px] font-bold text-ink">
           {a.status === "rescheduled" ? "Se propuso un nuevo horario. ¿Puedes asistir?" : role === "teacher" ? "Esta solicitud espera tu respuesta." : "Te invitaron a esta reunión. Confirma tu asistencia."}
         </div>
       )}
@@ -88,7 +88,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
 
       {active && future && (
         <Dialog open={open === "cancel"} onOpenChange={(o) => setOpen(o ? "cancel" : null)}>
-          <DialogTrigger asChild><Button variant="ghost" size="lg" block className="text-rose-600 hover:bg-rose-50"><Ban /> Cancelar cita</Button></DialogTrigger>
+          <DialogTrigger asChild><Button variant="ghost" size="lg" block className="text-[#c2255c] hover:bg-rose-soft"><Ban /> Cancelar cita</Button></DialogTrigger>
           <DialogContent title="Cancelar cita" description="Esta acción libera el horario para otras familias y no se puede deshacer.">
             <Field label="Motivo" htmlFor="cancel-msg" optional={role === "guardian"}>
               <Textarea id="cancel-msg" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={300} />
@@ -100,7 +100,7 @@ export function AppointmentActionsPanel({ appointment: a, role, counterpartName,
       )}
 
       {canMarkAttendance && (
-        <div className="mt-1 rounded-2xl border border-border p-3">
+        <div className="mt-1 rounded-2xl border-2 border-ink p-3">
           <p className="mb-2 text-sm font-semibold">Registro de asistencia</p>
           <div className="grid grid-cols-2 gap-2">
             <Button variant={a.status === "attended" ? "success" : "outline"} disabled={pending} onClick={() => run(() => markAttendance(a.id, true), false)}>
@@ -132,7 +132,7 @@ function GuardianReschedule({ a, maxAdvanceDays, pending, onSubmit }: {
   const [slot, setSlot] = useState<Slot | null>(null);
   const [msg, setMsg] = useState("");
   if (loading && !byDate.size) return <div className="grid h-40 place-items-center"><Loader2 className="size-6 animate-spin text-muted" /></div>;
-  if (!byDate.size) return <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">No hay otros horarios disponibles por ahora.</p>;
+  if (!byDate.size) return <p className="rounded-xl bg-sun-soft p-4 text-sm text-ink">No hay otros horarios disponibles por ahora.</p>;
   return (
     <div className="space-y-4">
       <DateGrid available={byDate} selected={date} maxDays={maxAdvanceDays} onSelect={(d) => { setDate(d); setSlot(null); }} />

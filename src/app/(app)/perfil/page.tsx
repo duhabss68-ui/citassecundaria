@@ -10,6 +10,7 @@ import { ROLE_LABEL } from "@/lib/constants";
 import { ProfileForm, AvatarForm, AssignmentForm } from "./forms";
 import { removeAvatar } from "./actions";
 import { removeAssignment } from "../docente/actions";
+import { Conecti } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Mi perfil" };
 
@@ -36,7 +37,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader title="Mi perfil" description="Tus datos de contacto y preferencias de notificación." />
+      <PageHeader tone="sky" art={<Conecti className="w-20" />} title="Mi perfil" description="Tus datos de contacto y preferencias de notificación." />
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <Card className="h-fit p-6 text-center">
           <Avatar name={profile.full_name} src={publicStorageUrl("avatars", profile.avatar_path)} size={96} className="mx-auto" />
@@ -57,16 +58,16 @@ export default async function ProfilePage() {
           {profile.role === "teacher" && (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><BookOpen className="size-5 text-brand" /> Asignaturas y grupos que atiendo</CardTitle>
+                <CardTitle className="flex items-center gap-2"><BookOpen className="size-5 text-ink" /> Asignaturas y grupos que atiendo</CardTitle>
                 <CardDescription>Determina qué familias pueden solicitarte citas. La dirección puede verificarlo.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <ul className="flex flex-wrap gap-2">
                   {assignments.map((a) => (
-                    <li key={a.id} className="inline-flex items-center gap-2 rounded-full border border-border bg-white py-1 pl-3 pr-1 text-sm">
+                    <li key={a.id} className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white py-1 pl-3 pr-1 text-sm">
                       <span className="size-2 rounded-full" style={{ background: a.subject?.color }} />
                       <span className="font-medium">{a.group?.grade?.level}° {a.group?.name}</span> · {a.subject?.name}
-                      {a.is_tutor && <Star className="size-3.5 text-accent" aria-label="Tutor" />}
+                      {a.is_tutor && <Star className="size-3.5 text-tangerine" aria-label="Tutor" />}
                       <ActionButton variant="ghost" size="icon" className="size-7" action={removeAssignment.bind(null, a.id)} confirm="¿Retirar este grupo?" aria-label="Retirar"><Trash2 /></ActionButton>
                     </li>
                   ))}
@@ -78,7 +79,7 @@ export default async function ProfilePage() {
           )}
           <Card>
             <CardHeader><CardTitle>Seguridad</CardTitle><CardDescription>Para cambiar tu contraseña te enviaremos un enlace seguro a tu correo.</CardDescription></CardHeader>
-            <CardContent><a href="/recuperar" className="text-sm font-semibold text-brand hover:underline">Cambiar contraseña</a></CardContent>
+            <CardContent><a href="/recuperar" className="text-sm font-semibold text-ink hover:underline">Cambiar contraseña</a></CardContent>
           </Card>
         </div>
       </div>

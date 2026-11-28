@@ -17,7 +17,7 @@ export function ProfileForm({ fullName, phone, notifyEmail, notifyWhatsapp }: { 
         <>
           <Field label="Nombre completo" htmlFor="full_name" error={errors.full_name}><Input id="full_name" name="full_name" defaultValue={fullName} required /></Field>
           <Field label="Teléfono celular" htmlFor="phone" optional error={errors.phone}><Input id="phone" name="phone" type="tel" defaultValue={phone} /></Field>
-          <div className="space-y-2 rounded-xl bg-slate-50 p-4">
+          <div className="space-y-2 rounded-xl bg-ice p-4">
             <label className="flex items-center justify-between gap-4 text-sm"><span><span className="block font-medium">Avisos por correo</span><span className="text-muted">Confirmaciones, cambios y recordatorios.</span></span>
               <Switch checked={email} onCheckedChange={setEmail} aria-label="Avisos por correo" /></label>
             {email && <input type="hidden" name="notify_email" value="on" />}
@@ -37,7 +37,7 @@ export function AvatarForm() {
     <ActionForm action={uploadAvatar} resetOnSuccess>
       {({ pending }) => (
         <>
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-sm font-medium text-muted hover:bg-slate-50">
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-ink/30 p-3 text-sm font-medium text-muted hover:bg-ice">
             <Camera className="size-4" /> Elegir fotografía (opcional)
             <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => e.currentTarget.form?.requestSubmit()} />
           </label>
@@ -50,7 +50,7 @@ export function AvatarForm() {
 
 export function AssignmentForm({ groups, subjects }: { groups: { id: string; label: string }[]; subjects: { id: string; name: string }[] }) {
   return (
-    <ActionForm action={addAssignment} className="grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
+    <ActionForm action={addAssignment} className="grid gap-3 rounded-xl bg-ice p-4 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
       {({ pending, errors }) => (
         <>
           <Field label="Grupo" htmlFor="group_id" error={errors.group_id}>

@@ -1,25 +1,30 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const TONES = {
+  brand: "bg-sky-soft", emerald: "bg-mint-soft", amber: "bg-sun-soft", rose: "bg-rose-soft",
+  sky: "bg-sky-soft", violet: "bg-tangerine-soft", slate: "bg-mist",
+} as const;
+const ICON_TONES = {
+  brand: "bg-sky", emerald: "bg-mint", amber: "bg-sun", rose: "bg-rose-light",
+  sky: "bg-sky-light", violet: "bg-tangerine", slate: "bg-white",
+} as const;
+
+/** Indicador tipo sticker: número grande en Fredoka, fondo pastel del tipo. */
 export function StatCard({ label, value, icon: Icon, hint, tone = "brand", className }: {
   label: string; value: React.ReactNode; icon: LucideIcon; hint?: string;
-  tone?: "brand" | "emerald" | "amber" | "rose" | "sky" | "violet" | "slate"; className?: string;
+  tone?: keyof typeof TONES; className?: string;
 }) {
-  const tones = {
-    brand: "bg-brand-50 text-brand", emerald: "bg-emerald-50 text-emerald-600", amber: "bg-amber-50 text-amber-600",
-    rose: "bg-rose-50 text-rose-600", sky: "bg-sky-50 text-sky-600", violet: "bg-violet-50 text-violet-600",
-    slate: "bg-slate-100 text-slate-600",
-  };
   return (
-    <div className={cn("rounded-2xl border border-border/70 bg-surface p-4 shadow-soft sm:p-5", className)}>
+    <div className={cn("rounded-[22px] border-[2.5px] border-ink p-4 shadow-[0_5px_0_var(--ink)] sm:p-5", TONES[tone], className)}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-medium text-muted">{label}</p>
-        <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", tones[tone])}>
-          <Icon className="size-[18px]" aria-hidden />
+        <p className="text-[14px] font-extrabold leading-tight text-ink/80">{label}</p>
+        <span className={cn("grid size-10 shrink-0 -rotate-6 place-items-center rounded-xl border-2 border-ink text-ink shadow-[0_3px_0_var(--ink)]", ICON_TONES[tone])}>
+          <Icon className="size-5" aria-hidden />
         </span>
       </div>
-      <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      <p className="mt-2 font-display text-[38px] font-bold leading-none tabular-nums text-ink">{value}</p>
+      {hint && <p className="mt-1.5 text-xs font-bold text-ink/65">{hint}</p>}
     </div>
   );
 }

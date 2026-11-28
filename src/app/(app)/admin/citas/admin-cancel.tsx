@@ -14,7 +14,7 @@ export function AdminCancel({ id }: { id: string }) {
   const router = useRouter();
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild><Button variant="ghost" size="sm" className="text-rose-600">Cancelar</Button></DialogTrigger>
+      <DialogTrigger asChild><Button variant="ghost" size="sm" className="text-[#c2255c]">Cancelar</Button></DialogTrigger>
       <DialogContent title="Cancelar cita" description="El docente y la familia recibirán el motivo.">
         <Textarea value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} aria-label="Motivo" />
         <Button className="mt-4" variant="danger" block loading={pending} disabled={reason.trim().length < 3}

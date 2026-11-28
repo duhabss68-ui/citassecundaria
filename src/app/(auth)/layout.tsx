@@ -1,48 +1,59 @@
 import Link from "next/link";
-import { CalendarCheck2, ShieldCheck, Smartphone } from "lucide-react";
 import { getSchool, publicStorageUrl } from "@/lib/auth";
+import { CalendarArt, Conecti, SchoolArt, Sparkle, Speech, Star, Bolt } from "@/components/art/illustrations";
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const school = await getSchool().catch(() => null);
   const logo = publicStorageUrl("branding", school?.logo_path);
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-brand text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <div aria-hidden className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 0, transparent 40%), radial-gradient(circle at 80% 70%, white 0, transparent 35%)" }} />
-        <div aria-hidden className="absolute -bottom-32 -right-32 size-[28rem] rounded-full border-[48px] border-white/5" />
-        <Link href="/" className="relative flex items-center gap-3">
-          {logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt="" className="size-12 rounded-2xl bg-white object-contain p-1" />
-          ) : (
-            <span className="grid size-12 place-items-center rounded-2xl bg-white/15 text-lg font-bold ring-1 ring-white/25">SC</span>
-          )}
-          <span>
-            <span className="block text-lg font-bold">Severo Conecta</span>
-            <span className="block text-sm text-white/75">{school?.name ?? "Escuela Secundaria Francisco Severo Maldonado"}</span>
+    <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
+      <aside className="relative hidden p-6 lg:block">
+        <div className="band flex h-full flex-col justify-between bg-sun p-10">
+          <Star className="absolute right-10 top-10 w-9 animate-twinkle" color="#fff" />
+          <Sparkle className="absolute bottom-44 right-12 w-8 animate-twinkle" color="#1FB2EE" />
+          <Bolt className="absolute right-[18%] top-[30%] w-8 rotate-12 animate-float" />
+          <Link href="/" className="relative flex items-center gap-3">
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logo} alt="" className="size-14 rounded-2xl border-[2.5px] border-ink bg-white object-contain p-1" />
+            ) : (
+              <span className="grid size-14 -rotate-6 place-items-center rounded-2xl border-[2.5px] border-ink bg-white font-display text-xl font-bold text-ink shadow-[0_4px_0_var(--ink)]">SC</span>
+            )}
+            <span>
+              <span className="block font-display text-[24px] font-bold text-ink">Severo Conecta</span>
+              <span className="block text-[14px] font-bold text-ink/75">{school?.name ?? "Escuela Secundaria Francisco Severo Maldonado"}</span>
+            </span>
+          </Link>
+          <div className="relative">
+            <h2 className="max-w-md font-display text-[52px] font-bold leading-[0.95] text-ink">
+              La escuela y tu familia, <span className="tag-word">más cerca.</span>
+            </h2>
+            <div className="sticker notebook mt-8 flex max-w-md items-end justify-between gap-4 p-5">
+              <SchoolArt className="w-44" />
+              <CalendarArt className="w-20" day="8" />
+            </div>
+          </div>
+          <div className="relative flex items-end gap-3">
+            <Conecti mood="feliz" className="w-24 animate-float" />
+            <Speech className="mb-10 max-w-xs">Agenda en minutos y recibe la confirmación en tu celular.</Speech>
+          </div>
+        </div>
+      </aside>
+
+      <main className="flex flex-col px-4 py-6 sm:px-10">
+        <Link href="/" className="mb-6 flex items-center gap-3 lg:hidden">
+          <span className="grid size-12 -rotate-6 place-items-center rounded-2xl border-[2.5px] border-ink bg-sun font-display text-lg font-bold text-ink shadow-[0_4px_0_var(--ink)]">SC</span>
+          <span className="leading-tight">
+            <span className="block font-display text-[20px] font-bold text-ink">Severo Conecta</span>
+            <span className="block text-[13px] font-bold text-ink/65">{school?.short_name ?? "Severo Maldonado"}</span>
           </span>
         </Link>
-        <div className="relative max-w-md">
-          <h2 className="text-4xl font-bold leading-tight tracking-tight text-balance">La escuela y las familias, más cerca que nunca.</h2>
-          <p className="mt-4 text-lg text-white/80">Agenda reuniones con los docentes de tus hijos en minutos, sin filas ni llamadas.</p>
-          <ul className="mt-10 space-y-4 text-[15px]">
-            {[
-              { icon: CalendarCheck2, t: "Sólo horarios que el docente autorizó" },
-              { icon: ShieldCheck, t: "Información protegida y verificada por la escuela" },
-              { icon: Smartphone, t: "Instálala en tu celular como una app" },
-            ].map(({ icon: I, t }) => (
-              <li key={t} className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-xl bg-white/10"><I className="size-5" /></span>{t}</li>
-            ))}
-          </ul>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
+          <div className="sticker p-6 animate-fade-in sm:p-8">{children}</div>
+          <p className="mt-6 text-center text-[13px] font-bold text-ink/65">
+            <Link href="/privacidad" className="underline decoration-sun decoration-[3px] underline-offset-4">Aviso de privacidad</Link>
+          </p>
         </div>
-        <p className="relative text-sm text-white/60">© {new Date().getFullYear()} {school?.short_name ?? "Severo Maldonado"} · <Link href="/privacidad" className="underline underline-offset-4">Aviso de privacidad</Link></p>
-      </aside>
-      <main className="flex flex-col px-5 py-8 sm:px-10">
-        <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
-          <span className="grid size-10 place-items-center rounded-xl bg-brand text-sm font-bold text-white">SC</span>
-          <span className="leading-tight"><span className="block font-bold">Severo Conecta</span><span className="block text-xs text-muted">{school?.short_name}</span></span>
-        </Link>
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center animate-fade-in">{children}</div>
       </main>
     </div>
   );

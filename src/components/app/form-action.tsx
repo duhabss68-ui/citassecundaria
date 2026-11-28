@@ -40,7 +40,7 @@ export function ActionForm<T = undefined>({ action, children, className, onSucce
   return (
     <form ref={ref} action={formAction} className={cn("flex flex-col gap-4", className)} noValidate>
       {state && !state.ok && state.fieldErrors && (
-        <div role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700 ring-1 ring-rose-200">{state.error}</div>
+        <div role="alert" className="rounded-xl bg-rose-soft px-4 py-3 text-sm text-[#c2255c] border-2 border-ink">{state.error}</div>
       )}
       {children({ pending, errors })}
     </form>

@@ -2,10 +2,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-xl border border-border bg-surface px-3.5 text-[15px] text-foreground shadow-xs transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:cursor-not-allowed disabled:bg-slate-50 aria-[invalid=true]:border-rose-400 aria-[invalid=true]:ring-rose-100";
+  "w-full rounded-2xl border-2 border-ink bg-white px-4 text-[17px] font-semibold text-ink transition-[box-shadow,border-color] placeholder:font-normal placeholder:text-[#8a97ae] focus:outline-none focus:shadow-[0_0_0_4px_#8FDCFB] disabled:cursor-not-allowed disabled:bg-ice disabled:opacity-70 aria-[invalid=true]:border-rose aria-[invalid=true]:bg-rose-soft";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={cn(fieldBase, "h-12", className)} {...props} />;
+  return <input className={cn(fieldBase, "h-13", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -16,8 +16,8 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
 export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative">
-      <select className={cn(fieldBase, "h-12 appearance-none pr-10", className)} {...props}>{children}</select>
-      <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-slate-400">
+      <select className={cn(fieldBase, "h-13 appearance-none pr-11 cursor-pointer", className)} {...props}>{children}</select>
+      <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute right-3.5 top-1/2 size-6 -translate-y-1/2 text-ink">
         <path fill="currentColor" d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
       </svg>
     </div>
@@ -25,7 +25,7 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("text-sm font-medium text-foreground", className)} {...props} />;
+  return <label className={cn("text-[15px] font-extrabold text-ink", className)} {...props} />;
 }
 
 interface FieldProps {
@@ -47,7 +47,7 @@ export function Field({ label, htmlFor, hint, error, optional, className, childr
       </Label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} role="alert" className="text-sm text-rose-600">{error}</p>
+        <p id={`${htmlFor}-error`} role="alert" className="text-sm font-bold text-[#c2255c]">{error}</p>
       ) : hint ? (
         <p id={`${htmlFor}-hint`} className="text-xs text-muted">{hint}</p>
       ) : null}
@@ -56,5 +56,5 @@ export function Field({ label, htmlFor, hint, error, optional, className, childr
 }
 
 export function Checkbox({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input type="checkbox" className={cn("size-5 shrink-0 cursor-pointer rounded-md border-border accent-[var(--brand)]", className)} {...props} />;
+  return <input type="checkbox" className={cn("size-6 shrink-0 cursor-pointer rounded-md accent-[#22C29A]", className)} {...props} />;
 }

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Aviso de privacidad" };
  */
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8"><h2 className="mb-2 text-lg font-semibold">{title}</h2><div className="space-y-3 text-[15px] leading-relaxed text-slate-700">{children}</div></section>
+    <section className="mt-8"><h2 className="mb-2 text-lg font-semibold">{title}</h2><div className="space-y-3 text-[15px] leading-relaxed text-ink/80">{children}</div></section>
   );
 }
 
@@ -30,8 +30,8 @@ export default async function PrivacyPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
-      <Link href="/" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-foreground"><ChevronLeft className="size-4" /> Volver</Link>
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Severo Conecta</p>
+      <Link href="/" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-ink"><ChevronLeft className="size-4" /> Volver</Link>
+      <p className="text-sm font-semibold uppercase tracking-wider text-ink">Severo Conecta</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">Aviso de privacidad integral</h1>
       <p className="mt-2 text-muted">Última actualización: noviembre de 2026</p>
 

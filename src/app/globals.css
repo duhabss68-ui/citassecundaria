@@ -1,27 +1,31 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/nunito";
 
 /*
- * Sistema de diseño · Severo Conecta
- * Los colores institucionales (--brand, --accent) se inyectan por escuela
- * desde el servidor; todas las variantes se derivan con color-mix para que
- * la personalización mantenga una paleta coherente y accesible.
+ * Sistema de diseño · Severo Conecta — estilo «Interfaz brillante»
+ * Stickers con contorno azul marino, sombras sólidas desplazadas hacia
+ * abajo, colores eléctricos e ilustraciones hechas a mano. Alegre pero
+ * ordenado: texto siempre azul marino sobre colores vivos.
+ * --brand y --accent son institucionales (se inyectan por escuela).
  */
 :root {
-  --brand: #1e3a8a;
-  --accent: #b45309;
+  --brand: #1b2a4a;
+  --accent: #ffd23f;
 
-  --background: #f5f7fb;
+  --ink: #1b2a4a;
+  --background: #f3f9ff;
   --surface: #ffffff;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --ring: color-mix(in oklab, var(--brand) 55%, white);
-  --radius: 1rem;
+  --foreground: #1b2a4a;
+  --muted: #55627d;
+  --border: #d9e6f2;
+  --ring: #1fb2ee;
+  --radius: 22px;
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Nunito Variable", "Segoe UI", Arial, sans-serif;
+  --font-display: "Fredoka Variable", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -29,40 +33,72 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-ink: var(--ink);
 
+  /* Institucionales */
   --color-brand: var(--brand);
-  --color-brand-50: color-mix(in oklab, var(--brand) 6%, white);
-  --color-brand-100: color-mix(in oklab, var(--brand) 12%, white);
-  --color-brand-200: color-mix(in oklab, var(--brand) 24%, white);
+  --color-brand-50: color-mix(in oklab, var(--brand) 7%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 13%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 25%, white);
   --color-brand-300: color-mix(in oklab, var(--brand) 40%, white);
   --color-brand-500: color-mix(in oklab, var(--brand) 80%, white);
   --color-brand-600: var(--brand);
-  --color-brand-700: color-mix(in oklab, var(--brand) 85%, black);
-  --color-brand-800: color-mix(in oklab, var(--brand) 70%, black);
-  --color-brand-900: color-mix(in oklab, var(--brand) 55%, black);
-
+  --color-brand-700: color-mix(in oklab, var(--brand) 88%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 75%, black);
+  --color-brand-900: color-mix(in oklab, var(--brand) 60%, black);
   --color-accent: var(--accent);
-  --color-accent-50: color-mix(in oklab, var(--accent) 8%, white);
-  --color-accent-100: color-mix(in oklab, var(--accent) 16%, white);
-  --color-accent-700: color-mix(in oklab, var(--accent) 85%, black);
+  --color-accent-50: color-mix(in oklab, var(--accent) 22%, white);
+  --color-accent-100: color-mix(in oklab, var(--accent) 45%, white);
+  --color-accent-700: var(--ink);
 
-  --radius-xl: calc(var(--radius) - 0.25rem);
+  /* Paleta eléctrica (fija) */
+  --color-sun: #ffd23f;
+  --color-sun-soft: #fff3c4;
+  --color-sky: #1fb2ee;
+  --color-sky-light: #8fdcfb;
+  --color-sky-soft: #d9f4ff;
+  --color-rose: #f04e7e;
+  --color-rose-light: #ffb3c8;
+  --color-rose-soft: #ffe0ea;
+  --color-mint: #22c29a;
+  --color-mint-dark: #0f8f70;
+  --color-mint-light: #9debd3;
+  --color-mint-soft: #d9f7ee;
+  --color-tangerine: #ff8a3d;
+  --color-tangerine-light: #ffc09a;
+  --color-tangerine-soft: #ffe8d6;
+  --color-mist: #d9e6f2;
+  --color-ice: #f3f9ff;
+
+  --radius-xl: 16px;
   --radius-2xl: var(--radius);
-  --radius-3xl: calc(var(--radius) + 0.5rem);
+  --radius-3xl: 30px;
 
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 12px 32px -8px rgb(15 23 42 / 0.16);
+  --shadow-soft: 0 5px 0 var(--ink);
+  --shadow-lift: 0 8px 0 var(--ink);
+  --shadow-sticker: 0 6px 0 var(--ink);
+  --shadow-press: 0 1px 0 var(--ink);
 
   --animate-fade-in: fade-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-pop: pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
 
   @keyframes fade-in {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes pop {
-    from { opacity: 0; transform: scale(0.96); }
+    from { opacity: 0; transform: scale(0.92); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
   }
 }
 
@@ -70,19 +106,85 @@
   * { border-color: var(--border); }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--background);
     color: var(--foreground);
-    font-feature-settings: "cv11", "ss01";
+    background: var(--background) radial-gradient(#d9e8f6 1.3px, transparent 1.4px) 0 0 / 22px 22px;
+    font-size: 17px;
     -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
   :focus-visible {
     outline: 3px solid var(--ring);
-    outline-offset: 2px;
-    border-radius: 0.5rem;
+    outline-offset: 3px;
+    border-radius: 12px;
   }
-  ::selection { background: color-mix(in oklab, var(--brand) 20%, white); }
+  ::selection { background: #ffd23f; color: #1b2a4a; }
   input[type="date"]::-webkit-calendar-picker-indicator,
-  input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+  input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.7; cursor: pointer; }
+}
+
+@layer components {
+  /* Superficie tipo sticker */
+  .sticker {
+    background: var(--surface);
+    border: 2.5px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 0 var(--ink);
+  }
+  .sticker-sm {
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  /* Interacción de sticker: sube al pasar, se hunde al presionar */
+  .sticker-hover { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .sticker-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
+  .sticker-hover:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+
+  /* Banda de encabezado con puntitos blancos */
+  .band {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 30px;
+    box-shadow: 0 7px 0 var(--ink);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 2px, transparent 2.2px);
+    background-size: 20px 20px;
+  }
+
+  /* Palabra destacada en portada: etiqueta blanca rotada */
+  .tag-word {
+    display: inline-block;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 0 0.22em;
+    box-shadow: 0 5px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+
+  /* Etiqueta tipo calcomanía («¡Sigue aquí!») */
+  .chip-tilt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 var(--ink);
+    transform: rotate(3deg);
+  }
+
+  /* Mesa de cuaderno (fondo cuadriculado) */
+  .notebook {
+    background-color: #f4fbff;
+    background-image:
+      linear-gradient(#d3ecfa 1px, transparent 1px),
+      linear-gradient(90deg, #d3ecfa 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
 }
 
 @layer utilities {
@@ -95,33 +197,35 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ── FullCalendar: integración con el sistema de diseño ───────────── */
+/* ── FullCalendar con estilo sticker ─────────────────────────────── */
 .fc {
-  --fc-border-color: var(--border);
-  --fc-today-bg-color: color-mix(in oklab, var(--brand) 6%, white);
-  --fc-event-border-color: transparent;
-  --fc-page-bg-color: var(--surface);
-  --fc-neutral-bg-color: #f8fafc;
-  --fc-button-bg-color: var(--surface);
-  --fc-button-text-color: var(--foreground);
-  --fc-button-border-color: var(--border);
-  --fc-button-hover-bg-color: #f1f5f9;
-  --fc-button-hover-border-color: var(--border);
-  --fc-button-active-bg-color: var(--brand);
-  --fc-button-active-border-color: var(--brand);
-  font-size: 0.875rem;
+  --fc-border-color: #d9e6f2;
+  --fc-today-bg-color: #fff3c4;
+  --fc-event-border-color: #1b2a4a;
+  --fc-page-bg-color: #ffffff;
+  --fc-neutral-bg-color: #f3f9ff;
+  --fc-button-bg-color: #ffffff;
+  --fc-button-text-color: #1b2a4a;
+  --fc-button-border-color: #1b2a4a;
+  --fc-button-hover-bg-color: #d9f4ff;
+  --fc-button-hover-border-color: #1b2a4a;
+  --fc-button-active-bg-color: #1b2a4a;
+  --fc-button-active-border-color: #1b2a4a;
+  --fc-now-indicator-color: #f04e7e;
+  font-size: 0.9rem;
 }
-.fc .fc-button { border-radius: 0.75rem; font-weight: 500; padding: 0.4rem 0.8rem; box-shadow: none !important; }
-.fc .fc-button-primary:not(:disabled).fc-button-active { color: white; }
-.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; text-transform: capitalize; }
-.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: var(--muted); text-decoration: none; text-transform: capitalize; }
-.fc .fc-event { border-radius: 0.5rem; padding: 1px 4px; cursor: pointer; }
+.fc .fc-button { border-width: 2px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; padding: 0.4rem 0.9rem; box-shadow: 0 3px 0 #1b2a4a !important; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
+.fc .fc-toolbar-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #1b2a4a; font-weight: 700; text-decoration: none; text-transform: capitalize; }
+.fc .fc-event { border-width: 2px; border-radius: 10px; padding: 1px 4px; cursor: pointer; font-weight: 700; }
 .fc .fc-timegrid-slot { height: 2.2rem; }
-.fc .fc-scrollgrid { border-radius: 0.75rem; overflow: hidden; }
+.fc .fc-scrollgrid { border-radius: 16px; overflow: hidden; border: 2px solid #1b2a4a !important; }
 @media (max-width: 640px) {
   .fc .fc-toolbar { flex-direction: column; gap: 0.5rem; }
 }

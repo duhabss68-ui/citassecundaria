@@ -8,8 +8,8 @@ import { requestPasswordReset } from "../actions";
 export default function RecoverPage() {
   return (
     <>
-      <h1 className="text-[1.75rem] font-bold tracking-tight">Recupera tu contraseña</h1>
-      <p className="mt-1.5 text-muted">Escribe tu correo y te enviaremos un enlace seguro para crear una nueva.</p>
+      <h1 className="font-display text-[32px] font-bold leading-tight text-ink">Recupera tu contraseña</h1>
+      <p className="mt-1.5 text-[16px] font-semibold text-ink/75">Escribe tu correo y te enviaremos un enlace seguro para crear una nueva.</p>
       <ActionForm action={requestPasswordReset} className="mt-8" resetOnSuccess>
         {({ pending, errors }) => (
           <>
@@ -20,7 +20,7 @@ export default function RecoverPage() {
           </>
         )}
       </ActionForm>
-      <p className="mt-6 text-center text-[15px]"><Link href="/ingresar" className="font-semibold text-brand hover:underline">Volver a ingresar</Link></p>
+      <p className="mt-6 text-center text-[15px]"><Link href="/ingresar" className="font-semibold text-ink hover:underline">Volver a ingresar</Link></p>
     </>
   );
 }

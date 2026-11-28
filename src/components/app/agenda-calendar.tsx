@@ -20,7 +20,7 @@ export function AgendaCalendar({ events, slotMin = "07:00:00", slotMax = "16:00:
   const mobile = useSyncExternalStore(subscribe, () => window.matchMedia(MQ).matches, () => false);
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-surface p-3 shadow-soft sm:p-4">
+    <div className="rounded-2xl border-[2.5px] border-ink bg-surface p-3 shadow-[0_5px_0_var(--ink)] sm:p-4">
       <FullCalendar
         key={mobile ? "m" : "d"}
         plugins={[dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}

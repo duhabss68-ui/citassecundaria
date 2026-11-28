@@ -33,7 +33,7 @@ export default async function CatalogPage() {
                 <p className="mb-2 text-sm font-semibold">{g.name}</p>
                 <div className="flex flex-wrap gap-2">
                   {(groups ?? []).filter((x) => x.grade_id === g.id).map((x) => (
-                    <span key={x.id} className="inline-flex items-center gap-2 rounded-xl border border-border bg-white py-1 pl-3 pr-1 text-sm">
+                    <span key={x.id} className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white py-1 pl-3 pr-1 text-sm">
                       <span className="font-semibold">{g.level}° {x.name}</span><span className="text-xs text-muted">{x.shift} · {n(x.id)} alumnos</span>
                       <ActionButton variant="ghost" size="icon" className="size-7" action={deleteGroup.bind(null, x.id)} confirm="¿Eliminar el grupo?" aria-label="Eliminar"><Trash2 /></ActionButton>
                     </span>
@@ -50,7 +50,7 @@ export default async function CatalogPage() {
           <CardContent className="space-y-4">
             <ul className="grid gap-2 sm:grid-cols-2">
               {(subjects ?? []).map((s) => (
-                <li key={s.id} className={`flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm ${s.is_active ? "" : "opacity-50"}`}>
+                <li key={s.id} className={`flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 text-sm ${s.is_active ? "" : "opacity-50"}`}>
                   <span className="size-3 rounded-full" style={{ background: s.color }} /><span className="flex-1">{s.name}</span>
                   <ActionButton variant="ghost" size="sm" action={toggleSubject.bind(null, s.id, !s.is_active)}>{s.is_active ? "Desactivar" : "Activar"}</ActionButton>
                 </li>

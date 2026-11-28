@@ -24,7 +24,7 @@ export function LoginForm({ next, demo }: { next: string; demo: boolean }) {
               <PasswordInput id="password" name="password" autoComplete="current-password" required aria-invalid={!!errors.password} />
             </Field>
             <div className="-mt-1 text-right">
-              <Link href="/recuperar" className="text-sm font-medium text-brand hover:underline">¿Olvidaste tu contraseña?</Link>
+              <Link href="/recuperar" className="text-sm font-medium text-ink hover:underline">¿Olvidaste tu contraseña?</Link>
             </div>
             <Button type="submit" size="lg" block loading={sending}>Ingresar</Button>
           </>
@@ -32,13 +32,13 @@ export function LoginForm({ next, demo }: { next: string; demo: boolean }) {
       </ActionForm>
       <p className="mt-6 text-center text-[15px] text-muted">
         ¿Eres madre, padre o tutor y aún no tienes cuenta?{" "}
-        <Link href="/registro" className="font-semibold text-brand hover:underline">Regístrate</Link>
+        <Link href="/registro" className="font-semibold text-ink hover:underline">Regístrate</Link>
       </p>
 
       {demo && (
-        <div className="mt-8 rounded-2xl border border-dashed border-amber-300 bg-amber-50/60 p-4">
-          <p className="text-sm font-semibold text-amber-900">Modo demostración</p>
-          <p className="mb-3 text-xs text-amber-800">Explora la plataforma con datos ficticios.</p>
+        <div className="mt-8 rounded-2xl border border-dashed border-ink bg-sun-soft p-4">
+          <p className="text-sm font-semibold text-ink">Modo demostración</p>
+          <p className="mb-3 text-xs text-ink">Explora la plataforma con datos ficticios.</p>
           <div className="grid grid-cols-3 gap-2">
             {([
               ["guardian", "Familia", Users],

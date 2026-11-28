@@ -48,18 +48,18 @@ export function SettingsTabs({ school, policy, cycles, logoUrl }: {
                   <Field label="Teléfono" htmlFor="sc-phone" optional><Input id="sc-phone" name="phone" defaultValue={school.phone ?? ""} /></Field>
                   <Field label="Correo" htmlFor="sc-email" optional error={errors.email}><Input id="sc-email" name="email" type="email" defaultValue={school.email ?? ""} /></Field>
                 </div>
-                <fieldset className="rounded-2xl border border-border p-4">
+                <fieldset className="rounded-2xl border-2 border-ink p-4">
                   <legend className="flex items-center gap-2 px-1 text-sm font-semibold"><Palette className="size-4" /> Colores institucionales</legend>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {([["primary_color", "Color principal", primary, setPrimary], ["accent_color", "Color de acento", accent, setAccent]] as const).map(([name, label, value, set]) => (
                       <label key={name} className="flex items-center gap-3 text-sm font-medium">
-                        <input type="color" name={name} value={value} onChange={(e) => set(e.target.value)} className="size-12 cursor-pointer rounded-xl border border-border p-1" />
+                        <input type="color" name={name} value={value} onChange={(e) => set(e.target.value)} className="size-12 cursor-pointer rounded-xl border-2 border-ink p-1" />
                         <span>{label}<span className="block font-mono text-xs text-muted">{value.toUpperCase()}</span></span>
                       </label>
                     ))}
                   </div>
-                  {ratio < 4.5 && <p className="mt-3 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800">El color principal tiene contraste {ratio.toFixed(1)}:1 con texto blanco. Para accesibilidad (WCAG AA) se recomienda al menos 4.5:1; elige un tono más oscuro.</p>}
-                  <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 p-3" aria-label="Vista previa">
+                  {ratio < 4.5 && <p className="mt-3 rounded-lg bg-sun-soft p-2.5 text-xs text-ink">El color principal tiene contraste {ratio.toFixed(1)}:1 con texto blanco. Para accesibilidad (WCAG AA) se recomienda al menos 4.5:1; elige un tono más oscuro.</p>}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-ice p-3" aria-label="Vista previa">
                     <span className="rounded-xl px-4 py-2 text-sm font-semibold text-white" style={{ background: primary }}>Botón principal</span>
                     <span className="rounded-xl px-4 py-2 text-sm font-semibold text-white" style={{ background: accent }}>Acento</span>
                     <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `color-mix(in oklab, ${primary} 10%, white)`, color: primary }}>Etiqueta</span>
@@ -73,7 +73,7 @@ export function SettingsTabs({ school, policy, cycles, logoUrl }: {
         <Card className="h-fit">
           <CardHeader><CardTitle>Logotipo</CardTitle><CardDescription>PNG, SVG o WEBP con fondo transparente, máximo 1 MB.</CardDescription></CardHeader>
           <CardContent>
-            <div className="mb-4 grid h-32 place-items-center rounded-2xl bg-slate-50">
+            <div className="mb-4 grid h-32 place-items-center rounded-2xl bg-ice">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {logoUrl ? <img src={logoUrl} alt="Logotipo actual" className="max-h-24 object-contain" /> : <span className="text-sm text-muted">Sin logotipo</span>}
             </div>
@@ -116,9 +116,9 @@ export function SettingsTabs({ school, policy, cycles, logoUrl }: {
           <CardHeader><CardTitle>Ciclos escolares</CardTitle><CardDescription>El historial de citas de ciclos anteriores se conserva y puede consultarse.</CardDescription></CardHeader>
           <CardContent className="space-y-2">
             {cycles.map((c) => (
-              <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-3.5">
+              <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border-2 border-ink p-3.5">
                 <div className="min-w-0 flex-1"><p className="font-semibold">Ciclo {c.name}</p><p className="text-sm text-muted">{formatDate(c.starts_on + "T18:00:00Z")} — {formatDate(c.ends_on + "T18:00:00Z")}</p></div>
-                {c.is_current ? <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700"><CheckCircle2 className="size-4" /> Vigente</span> : (
+                {c.is_current ? <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink"><CheckCircle2 className="size-4" /> Vigente</span> : (
                   <ActionButton size="sm" variant="outline" action={activateCycle.bind(null, c.id, true)}
                     confirm={`¿Activar el ciclo ${c.name}? Se copiarán grupos, asignaciones y jornadas del ciclo vigente; los docentes deberán revisar su horario.`}>Activar</ActionButton>
                 )}

@@ -19,7 +19,7 @@ export function QuickResponse({ id, guardianName }: { id: string; guardianName: 
     if (r.ok) { toast.success(r.message); setOpen(false); router.refresh(); } else toast.error(r.error);
   });
   return (
-    <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4">
+    <div className="mt-4 grid grid-cols-3 gap-2 border-t border-ink/25 pt-4">
       <Button variant="success" onClick={() => respond(true)} loading={pending && !open}><Check /> Aceptar</Button>
       <Button variant="danger-soft" onClick={() => setOpen(true)} disabled={pending}><X /> Rechazar</Button>
       <Button variant="outline" asChild><Link href={`/docente/citas/${id}`}>Otro horario</Link></Button>

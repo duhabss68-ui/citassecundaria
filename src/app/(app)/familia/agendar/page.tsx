@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
 import type { ChildTeacher, SchoolPolicies } from "@/lib/types";
 import { BookingWizard } from "./booking-wizard";
+import { CalendarArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Agendar cita" };
 
@@ -46,7 +47,7 @@ export default async function AgendarPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Agendar una cita" description="Sigue los pasos. Sólo verás los horarios que el docente habilitó para atender a familias." />
+      <PageHeader tone="sky" art={<CalendarArt className="w-20" />} title="Agendar una cita" description="Sigue los pasos. Sólo verás los horarios que el docente habilitó para atender a familias." />
       <BookingWizard
         options={options}
         maxAdvanceDays={policy?.max_advance_days ?? 30}

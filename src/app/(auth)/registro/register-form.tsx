@@ -12,10 +12,10 @@ export function RegisterForm() {
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
-      <div className="mt-8 rounded-2xl bg-emerald-50 p-6 text-center ring-1 ring-emerald-200 animate-pop">
-        <MailCheck className="mx-auto size-10 text-emerald-600" />
-        <h2 className="mt-3 text-lg font-semibold text-emerald-900">¡Revisa tu correo!</h2>
-        <p className="mt-1 text-sm text-emerald-800">Te enviamos un enlace para confirmar tu cuenta. Si no lo ves, revisa la carpeta de correo no deseado.</p>
+      <div className="mt-8 rounded-2xl bg-mint-soft p-6 text-center border-2 border-ink animate-pop">
+        <MailCheck className="mx-auto size-10 text-mint-dark" />
+        <h2 className="mt-3 text-lg font-semibold text-ink">¡Revisa tu correo!</h2>
+        <p className="mt-1 text-sm text-ink">Te enviamos un enlace para confirmar tu cuenta. Si no lo ves, revisa la carpeta de correo no deseado.</p>
       </div>
     );
   }
@@ -38,12 +38,12 @@ export function RegisterForm() {
           <Field label="Contraseña" htmlFor="password" hint="Mínimo 8 caracteres, con letras y números." error={errors.password}>
             <PasswordInput id="password" name="password" autoComplete="new-password" required aria-invalid={!!errors.password} />
           </Field>
-          <label className="flex items-start gap-3 rounded-xl bg-slate-50 p-3.5 text-sm">
+          <label className="flex items-start gap-3 rounded-xl bg-ice p-3.5 text-sm">
             <Checkbox name="privacy" required aria-invalid={!!errors.privacy} className="mt-0.5" />
             <span>
-              He leído y acepto el <Link href="/privacidad" target="_blank" className="font-semibold text-brand underline-offset-4 hover:underline">aviso de privacidad</Link>.
+              He leído y acepto el <Link href="/privacidad" target="_blank" className="font-semibold text-ink underline-offset-4 hover:underline">aviso de privacidad</Link>.
               Entiendo que la escuela verificará mi relación con el estudiante.
-              {errors.privacy && <span role="alert" className="mt-1 block text-rose-600">{errors.privacy}</span>}
+              {errors.privacy && <span role="alert" className="mt-1 block text-[#c2255c]">{errors.privacy}</span>}
             </span>
           </label>
           <Button type="submit" size="lg" block loading={pending}>Crear cuenta</Button>

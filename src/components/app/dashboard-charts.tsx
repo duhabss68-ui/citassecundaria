@@ -6,11 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { REASONS } from "@/lib/constants";
 import type { ReasonCategory } from "@/lib/types";
 
-/* Paleta categórica validada (CVD ΔE ≥ 12.6). Contraste < 3:1 en 2 tonos:
-   por eso cada gráfica incluye su tabla de datos accesible. */
-const SERIES = { total: "#257de0", no_show: "#f47230", attended: "#00b894" };
-const GRID = "#e2e8f0";
-const AXIS = { fontSize: 12, fill: "#64748b" };
+/* Paleta de la marca validada (CVD ΔE ≥ 12.1). Contraste < 3:1 con el fondo:
+   por eso las marcas llevan contorno azul marino y cada gráfica su tabla. */
+const SERIES = { total: "#1FB2EE", no_show: "#FF8A3D", attended: "#22C29A" };
+const GRID = "#D9E6F2";
+const AXIS = { fontSize: 13, fill: "#1B2A4A", fontWeight: 700 };
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
 interface Monthly { month: string; total: number; attended: number; no_show: number; cancelled: number }
@@ -19,7 +19,7 @@ interface ByGroup { group_id: string; label: string; students: number; students_
 function TooltipBox({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-border bg-white px-3 py-2 text-sm shadow-lift">
+    <div className="rounded-2xl border-[2.5px] border-ink bg-white px-3 py-2 text-sm shadow-[0_4px_0_var(--ink)]">
       <p className="mb-1 text-xs font-medium text-muted">{label}</p>
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2">
@@ -34,11 +34,11 @@ function TooltipBox({ active, payload, label }: { active?: boolean; payload?: { 
 function DataTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
     <details className="mt-3 text-sm">
-      <summary className="cursor-pointer select-none font-medium text-brand">Ver datos en tabla</summary>
+      <summary className="inline-flex cursor-pointer select-none rounded-full border-2 border-ink bg-white px-3 py-1 font-display font-semibold text-ink shadow-[0_3px_0_var(--ink)]">Ver datos en tabla</summary>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full text-left">
-          <thead><tr className="border-b border-border text-xs text-muted">{head.map((h) => <th key={h} className="py-1.5 pr-4 font-medium">{h}</th>)}</tr></thead>
-          <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-border/60">{r.map((c, j) => <td key={j} className="py-1.5 pr-4 tabular-nums">{c}</td>)}</tr>)}</tbody>
+          <thead><tr className="border-b border-ink/25 text-xs text-muted">{head.map((h) => <th key={h} className="py-1.5 pr-4 font-medium">{h}</th>)}</tr></thead>
+          <tbody>{rows.map((r, i) => <tr key={i} className="border-b border-ink/25/60">{r.map((c, j) => <td key={j} className="py-1.5 pr-4 tabular-nums">{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </details>
@@ -59,10 +59,10 @@ export function MonthlyChart({ data }: { data: Monthly[] }) {
                 <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
                 <Tooltip content={<TooltipBox />} cursor={{ stroke: "#94a3b8", strokeWidth: 1 }} />
-                <Legend iconType="plainline" wrapperStyle={{ fontSize: 13 }} />
-                <Line type="monotone" dataKey="total" name="Solicitadas" stroke={SERIES.total} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, fill: "#fff" }} activeDot={{ r: 5 }} />
-                <Line type="monotone" dataKey="attended" name="Atendidas" stroke={SERIES.attended} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, fill: "#fff" }} activeDot={{ r: 5 }} />
-                <Line type="monotone" dataKey="no_show" name="Inasistencias" stroke={SERIES.no_show} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, fill: "#fff" }} activeDot={{ r: 5 }} />
+                <Legend iconType="plainline" wrapperStyle={{ fontSize: 14, fontWeight: 700 }} formatter={(v: string) => <span style={{ color: "#1B2A4A" }}>{v}</span>} />
+                <Line type="monotone" dataKey="total" name="Solicitadas" stroke={SERIES.total} strokeWidth={3} dot={{ r: 5, strokeWidth: 2.5, stroke: "#1B2A4A", fill: SERIES.total }} activeDot={{ r: 7, stroke: "#1B2A4A", strokeWidth: 2.5 }} />
+                <Line type="monotone" dataKey="attended" name="Atendidas" stroke={SERIES.attended} strokeWidth={3} dot={{ r: 5, strokeWidth: 2.5, stroke: "#1B2A4A", fill: SERIES.attended }} activeDot={{ r: 7, stroke: "#1B2A4A", strokeWidth: 2.5 }} />
+                <Line type="monotone" dataKey="no_show" name="Inasistencias" stroke={SERIES.no_show} strokeWidth={3} dot={{ r: 5, strokeWidth: 2.5, stroke: "#1B2A4A", fill: SERIES.no_show }} activeDot={{ r: 7, stroke: "#1B2A4A", strokeWidth: 2.5 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -84,10 +84,10 @@ export function ReasonsChart({ data }: { data: { reason: ReasonCategory; total: 
             <ResponsiveContainer>
               <BarChart data={rows} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }} barCategoryGap={8}>
                 <XAxis type="number" hide allowDecimals={false} />
-                <YAxis type="category" dataKey="name" width={190} tick={{ ...AXIS, fill: "#334155" }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" width={190} tick={AXIS} axisLine={false} tickLine={false} />
                 <Tooltip content={<TooltipBox />} cursor={{ fill: "#f1f5f9" }} />
-                <Bar dataKey="total" name="Citas" fill={SERIES.total} radius={[0, 4, 4, 0]} maxBarSize={22}>
-                  <LabelList dataKey="total" position="right" style={{ fontSize: 12, fill: "#334155", fontWeight: 600 }} />
+                <Bar dataKey="total" name="Citas" fill={SERIES.total} stroke="#1B2A4A" strokeWidth={2} radius={[0, 8, 8, 0]} maxBarSize={24}>
+                  <LabelList dataKey="total" position="right" style={{ fontSize: 14, fill: "#1B2A4A", fontWeight: 800 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -119,7 +119,7 @@ export function GroupsChart({ data }: { data: ByGroup[] }) {
                 <XAxis dataKey="name" tick={AXIS} axisLine={false} tickLine={false} />
                 <YAxis domain={[0, 100]} unit="%" tick={AXIS} axisLine={false} tickLine={false} />
                 <Tooltip content={<TooltipBox />} cursor={{ fill: "#f1f5f9" }} />
-                <Bar dataKey="pct" name="% participación" fill={SERIES.total} radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="pct" name="% participación" fill={SERIES.attended} stroke="#1B2A4A" strokeWidth={2} radius={[8, 8, 0, 0]} maxBarSize={38} />
               </BarChart>
             </ResponsiveContainer>
           </div>

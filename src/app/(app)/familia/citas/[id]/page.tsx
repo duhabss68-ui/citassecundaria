@@ -42,7 +42,7 @@ export default async function GuardianAppointmentDetail({ params }: { params: Pr
             <CardContent className="pt-5 sm:pt-6">
               <div className="mb-5 flex items-center gap-4">
                 <Avatar name={a.teacher?.profile?.full_name ?? tName} src={publicStorageUrl("avatars", a.teacher?.profile?.avatar_path)} size={56} />
-                <div className="min-w-0 flex-1"><p className="text-lg font-semibold">{tName}</p><StatusBadge status={a.status} /></div>
+                <div className="min-w-0 flex-1"><p className="font-display text-[22px] font-semibold text-ink">{tName}</p><StatusBadge status={a.status} /></div>
               </div>
               <dl className="grid gap-4 sm:grid-cols-2">
                 {[
@@ -54,24 +54,24 @@ export default async function GuardianAppointmentDetail({ params }: { params: Pr
                   { icon: Hash, k: "Folio", v: a.folio },
                 ].map(({ icon: I, k, v }) => (
                   <div key={k} className="flex gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600"><I className="size-[18px]" /></span>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-soft text-ink/80"><I className="size-[18px]" /></span>
                     <div><dt className="text-xs font-medium text-muted">{k}</dt><dd className="font-medium">{v}</dd></div>
                   </div>
                 ))}
               </dl>
-              {a.reason_text && <p className="mt-5 rounded-xl bg-slate-50 p-4 text-[15px] text-slate-700">“{a.reason_text}”</p>}
-              {a.last_message && <p className="mt-3 rounded-xl bg-brand-50 p-4 text-[15px] text-brand-800"><span className="font-semibold">Mensaje del docente:</span> {a.last_message}</p>}
-              {a.cancel_reason && <p className="mt-3 rounded-xl bg-slate-100 p-4 text-[15px]"><span className="font-semibold">Motivo de cancelación:</span> {a.cancel_reason}</p>}
+              {a.reason_text && <p className="mt-5 rounded-xl bg-ice p-4 text-[15px] text-ink/80">“{a.reason_text}”</p>}
+              {a.last_message && <p className="mt-3 rounded-xl bg-sky-soft p-4 text-[15px] text-ink"><span className="font-semibold">Mensaje del docente:</span> {a.last_message}</p>}
+              {a.cancel_reason && <p className="mt-3 rounded-xl bg-sky-soft p-4 text-[15px]"><span className="font-semibold">Motivo de cancelación:</span> {a.cancel_reason}</p>}
             </CardContent>
           </Card>
 
           {(notes ?? []).length > 0 && (
             <Card>
-              <CardHeader><CardTitle className="flex items-center gap-2"><Handshake className="size-5 text-emerald-600" /> Acuerdos y compromisos</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="flex items-center gap-2"><Handshake className="size-5 text-mint-dark" /> Acuerdos y compromisos</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 {(notes as AppointmentNote[]).map((n) => (
-                  <div key={n.id} className="flex gap-3 rounded-xl border border-border p-4">
-                    {n.kind === "commitment" ? (n.completed_at ? <CheckCircle2 className="mt-0.5 size-5 text-emerald-600" /> : <ListChecks className="mt-0.5 size-5 text-amber-600" />) : <Handshake className="mt-0.5 size-5 text-brand" />}
+                  <div key={n.id} className="flex gap-3 rounded-xl border-2 border-ink p-4">
+                    {n.kind === "commitment" ? (n.completed_at ? <CheckCircle2 className="mt-0.5 size-5 text-mint-dark" /> : <ListChecks className="mt-0.5 size-5 text-tangerine" />) : <Handshake className="mt-0.5 size-5 text-ink" />}
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{n.kind === "commitment" ? "Compromiso" : "Acuerdo"}
                         {n.due_on && ` · fecha límite ${formatDate(n.due_on + "T18:00:00Z")}`}{n.completed_at && " · cumplido"}</p>

@@ -42,23 +42,23 @@ export function NotesManager({ appointmentId, notes }: { appointmentId: string; 
             {notes.map((n) => {
               const K = KINDS[n.kind];
               return (
-                <li key={n.id} className={cn("flex gap-3 rounded-xl border p-3.5", n.kind === "private" ? "border-slate-200 bg-slate-50" : "border-border")}>
+                <li key={n.id} className={cn("flex gap-3 rounded-xl border p-3.5", n.kind === "private" ? "border-ink/30 bg-ice" : "border-ink/25")}>
                   {n.kind === "commitment" ? (
                     <button onClick={() => run(() => toggleCommitment(n.id, !n.completed_at))} aria-label={n.completed_at ? "Marcar como pendiente" : "Marcar como cumplido"} className="mt-0.5">
-                      {n.completed_at ? <CheckCircle2 className="size-5 text-emerald-600" /> : <Circle className="size-5 text-amber-500" />}
+                      {n.completed_at ? <CheckCircle2 className="size-5 text-mint-dark" /> : <Circle className="size-5 text-tangerine" />}
                     </button>
                   ) : <K.icon className="mt-0.5 size-5 text-muted" />}
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
                       {K.label}
                       {n.kind !== "private" && (n.shared_with_guardian
-                        ? <span className="inline-flex items-center gap-1 normal-case text-emerald-700"><Eye className="size-3" /> Compartido</span>
+                        ? <span className="inline-flex items-center gap-1 normal-case text-ink"><Eye className="size-3" /> Compartido</span>
                         : <span className="inline-flex items-center gap-1 normal-case"><EyeOff className="size-3" /> No compartido</span>)}
                       {n.due_on && <span className="normal-case">· vence {formatDate(n.due_on + "T18:00:00Z")}</span>}
                     </p>
                     <p className={cn("mt-1 whitespace-pre-line", n.completed_at && "text-muted line-through")}>{n.body}</p>
                   </div>
-                  <button onClick={() => confirm("¿Eliminar este registro?") && run(() => deleteNote(n.id))} className="self-start rounded-lg p-1.5 text-muted hover:bg-rose-50 hover:text-rose-600" aria-label="Eliminar">
+                  <button onClick={() => confirm("¿Eliminar este registro?") && run(() => deleteNote(n.id))} className="self-start rounded-lg p-1.5 text-muted hover:bg-rose-soft hover:text-[#c2255c]" aria-label="Eliminar">
                     <Trash2 className="size-4" />
                   </button>
                 </li>
@@ -67,14 +67,14 @@ export function NotesManager({ appointmentId, notes }: { appointmentId: string; 
           </ul>
         )}
 
-        <div className="rounded-2xl bg-slate-50 p-4">
+        <div className="rounded-2xl bg-ice p-4">
           <div className="mb-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Tipo de registro">
             {(Object.keys(KINDS) as NoteKind[]).map((k) => {
               const K = KINDS[k];
               return (
                 <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
                   className={cn("flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-xs font-semibold sm:flex-row sm:justify-center sm:text-sm",
-                    kind === k ? "border-brand bg-white text-brand-700 shadow-sm" : "border-transparent text-muted hover:bg-white")}>
+                    kind === k ? "border-ink bg-white text-ink shadow-sm" : "border-transparent text-muted hover:bg-white")}>
                   <K.icon className="size-4" /> {K.label}
                 </button>
               );

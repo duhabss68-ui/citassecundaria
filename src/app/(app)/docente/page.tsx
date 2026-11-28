@@ -9,6 +9,7 @@ import { StatCard } from "@/components/app/stat-card";
 import { StatusBadge } from "@/components/app/status-badge";
 import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
+import { ClockArt, Conecti, Sparkle } from "@/components/art/illustrations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { REASONS } from "@/lib/constants";
 import { addDays, formatDayFull, formatTime, schoolDate, schoolDateTimeToIso } from "@/lib/datetime";
@@ -37,15 +38,20 @@ export default async function TeacherHome() {
 
   return (
     <div className="space-y-8">
-      <header className="animate-fade-in">
-        <p className="text-sm font-medium text-brand">{formatDayFull(new Date())}</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-[1.75rem]">Buen día, {profile.full_name.split(" ")[0]}</h1>
+      <header className="band relative flex items-center gap-5 bg-mint-light px-5 py-6 sm:px-8 sm:py-7 animate-fade-in">
+        <Sparkle className="absolute right-6 top-5 w-6 animate-twinkle" color="#fff" />
+        <div className="min-w-0 flex-1">
+          <p className="chip-tilt mb-2 bg-white text-ink">{formatDayFull(new Date())}</p>
+          <h1 className="font-display text-[32px] font-bold leading-[1] text-ink sm:text-[44px]">¡Buen día, <span className="tag-word">{profile.full_name.split(" ")[0]}</span>!</h1>
+          <p className="mt-2 text-[16px] font-semibold text-ink/80">{agenda.length ? `Hoy tienes ${agenda.length} ${agenda.length === 1 ? "reunión" : "reuniones"}.` : "Hoy no tienes reuniones agendadas."}{pending.length ? ` ${pending.length} solicitud(es) esperan tu respuesta.` : ""}</p>
+        </div>
+        <div className="hidden shrink-0 items-end sm:flex"><ClockArt className="w-24 -rotate-6" /><Conecti className="-ml-3 w-24 animate-float" /></div>
       </header>
 
       {!officeCount && (
-        <Card className="overflow-hidden border-emerald-200">
-          <CardContent className="flex flex-col gap-4 bg-gradient-to-r from-emerald-50 to-white pt-5 sm:flex-row sm:items-center sm:pt-6">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-700"><Sparkles className="size-6" /></span>
+        <Card className="overflow-hidden border-ink">
+          <CardContent className="flex flex-col gap-4 bg-sun-soft pt-5 sm:flex-row sm:items-center sm:pt-6">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint-light text-ink"><Sparkles className="size-6" /></span>
             <div className="flex-1">
               <p className="font-semibold">Configura tu horario de atención</p>
               <p className="text-sm text-muted">Registra tu jornada y clases, y habilita los espacios libres en los que puedes recibir a las familias.</p>
@@ -66,7 +72,7 @@ export default async function TeacherHome() {
         <Card>
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle>Agenda de hoy</CardTitle>
-            <Link href="/docente/agenda" className="text-sm font-semibold text-brand hover:underline">Ver agenda completa</Link>
+            <Link href="/docente/agenda" className="text-sm font-semibold text-ink hover:underline">Ver agenda completa</Link>
           </CardHeader>
           <CardContent>
             {agenda.length ? (
@@ -75,13 +81,13 @@ export default async function TeacherHome() {
                   const isNow = new Date(a.starts_at) <= new Date() && new Date(a.ends_at) > new Date();
                   return (
                     <li key={a.id}>
-                      <Link href={`/docente/citas/${a.id}`} className={`flex gap-4 rounded-xl border p-3.5 transition-colors hover:bg-slate-50 ${isNow ? "border-brand ring-2 ring-brand-100" : "border-border"}`}>
+                      <Link href={`/docente/citas/${a.id}`} className={`flex gap-4 rounded-xl border p-3.5 transition-colors hover:bg-ice ${isNow ? "border-ink ring-4 ring-sun" : "border-ink/25"}`}>
                         <div className="w-14 shrink-0 text-center">
                           <p className="text-lg font-bold tabular-nums">{formatTime(a.starts_at)}</p>
                           <p className="text-xs text-muted tabular-nums">{formatTime(a.ends_at)}</p>
                         </div>
-                        <div className="min-w-0 flex-1 border-l border-border pl-4">
-                          <div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{a.guardian?.full_name}</p><StatusBadge status={a.status} short />{isNow && <span className="text-xs font-bold text-brand">AHORA</span>}</div>
+                        <div className="min-w-0 flex-1 border-l border-ink/25 pl-4">
+                          <div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{a.guardian?.full_name}</p><StatusBadge status={a.status} short />{isNow && <span className="text-xs font-bold text-ink">AHORA</span>}</div>
                           <p className="text-sm text-muted">{a.student?.full_name} · {REASONS[a.reason_category].label}</p>
                           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3" />{a.location}</p>
                         </div>
@@ -96,8 +102,8 @@ export default async function TeacherHome() {
 
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Solicitudes nuevas</h2>
-            {pending.length > 0 && <Link href="/docente/solicitudes" className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">Responder <ArrowRight className="size-4" /></Link>}
+            <h2 className="font-display text-[22px] font-semibold text-ink">Solicitudes nuevas</h2>
+            {pending.length > 0 && <Link href="/docente/solicitudes" className="inline-flex items-center gap-1 text-sm font-semibold text-ink hover:underline">Responder <ArrowRight className="size-4" /></Link>}
           </div>
           {pending.length ? (
             <div className="space-y-3">{pending.map((a) => <AppointmentCard key={a.id} a={a} href={`/docente/citas/${a.id}`} perspective="teacher" />)}</div>

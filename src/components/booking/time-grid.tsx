@@ -11,8 +11,8 @@ export function TimeGrid({ slots, selected, onSelect }: { slots: Slot[]; selecte
         return (
           <button key={s.starts_at} type="button" role="radio" aria-checked={active} onClick={() => onSelect(s)}
             className={cn(
-              "h-12 rounded-xl border text-[15px] font-semibold tabular-nums transition-all animate-pop",
-              active ? "border-brand bg-brand text-white shadow-md shadow-brand/25" : "border-border bg-surface hover:border-brand-300 hover:bg-brand-50",
+              "h-13 rounded-full border-[2.5px] border-ink font-display text-[17px] font-semibold tabular-nums shadow-[0_3px_0_var(--ink)] transition-all animate-pop hover:-translate-y-0.5",
+              active ? "bg-ink text-sun" : "bg-white text-ink hover:bg-sky-soft",
             )}>
             {formatTime(s.starts_at)}
           </button>

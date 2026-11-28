@@ -10,7 +10,7 @@ export async function GET() {
   const { data: school } = await g.supabase.from("schools").select("name, primary_color").eq("id", g.profile.school_id).single();
   const { doc, regular, bold } = await newDoc("Cartel Severo Conecta");
   const page = doc.addPage([612, 792]);
-  const brand = hexToRgb(school?.primary_color ?? "#1E3A8A");
+  const brand = hexToRgb(school?.primary_color ?? "#1B2A4A");
   page.drawRectangle({ x: 0, y: 0, width: 612, height: 792, color: rgb(1, 1, 1) });
   page.drawRectangle({ x: 0, y: 612, width: 612, height: 180, color: brand });
   const center = (s: string, y: number, font = bold, size = 28, color = rgb(1, 1, 1)) => text(page, s, (612 - font.widthOfTextAtSize(s, size)) / 2, y, font, size, color);

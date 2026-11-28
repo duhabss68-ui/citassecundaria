@@ -44,6 +44,13 @@ export function schoolDateTimeToIso(date: string, time: string): string {
   return new Date(guess.getTime() - offset).toISOString();
 }
 
+/** Partes de fecha para mostrar en «calendarito»: { weekday: "mar", day: "1", month: "dic" }. */
+export function dateParts(d: string | Date) {
+  const parts = new Intl.DateTimeFormat(LOCALE, { timeZone: SCHOOL_TZ, weekday: "short", day: "numeric", month: "short" }).formatToParts(new Date(d));
+  const get = (t: string) => (parts.find((p) => p.type === t)?.value ?? "").replace(/\./g, "");
+  return { weekday: get("weekday"), day: get("day"), month: get("month") };
+}
+
 export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

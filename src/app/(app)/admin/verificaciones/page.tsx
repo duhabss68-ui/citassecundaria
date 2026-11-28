@@ -11,6 +11,7 @@ import { RELATIONSHIPS } from "@/lib/constants";
 import { relativeFromNow } from "@/lib/datetime";
 import { ReviewButtons } from "./review-buttons";
 import { setAccountStatus } from "../actions";
+import { ShieldArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Verificaciones" };
 
@@ -32,7 +33,7 @@ export default async function VerificationsPage() {
 
   return (
     <>
-      <PageHeader title="Verificaciones" description="Confirma que cada persona es madre, padre o tutor del estudiante antes de darle acceso. Aprobar un vínculo verifica también la cuenta." />
+      <PageHeader tone="mint" art={<ShieldArt className="w-20" />} title="Verificaciones" description="Confirma que cada persona es madre, padre o tutor del estudiante antes de darle acceso. Aprobar un vínculo verifica también la cuenta." />
       {rows.length === 0 ? <EmptyState icon={ShieldCheck} title="No hay solicitudes pendientes" description="Todas las vinculaciones están al día." /> : (
         <div className="space-y-3">
           {rows.map((r) => {
@@ -49,7 +50,7 @@ export default async function VerificationsPage() {
                     </p>
                   </div>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 text-sm">
+                <div className="rounded-xl bg-ice p-3 text-sm">
                   <p><span className="text-muted">{RELATIONSHIPS.find((x) => x.value === r.relationship)?.label} de </span><span className="font-semibold">{r.student?.full_name}</span></p>
                   <p className="text-xs text-muted">{g ? `${g.grade?.level}° ${g.name}` : "Sin grupo"}{r.student?.enrollment_code ? ` · Matrícula ${r.student.enrollment_code}` : ""}</p>
                   <p className="mt-1 flex items-center gap-1 text-xs text-muted"><Clock className="size-3" />Solicitado {relativeFromNow(r.requested_at)} · validado con código institucional</p>
@@ -65,12 +66,12 @@ export default async function VerificationsPage() {
         <section className="mt-10">
           <h2 className="mb-1 text-lg font-semibold">Cuentas sin solicitud de vinculación</h2>
           <p className="mb-3 text-sm text-muted">Familias registradas que aún no capturan el código de su hijo. No pueden agendar hasta vincularse.</p>
-          <Card className="divide-y divide-border">
+          <Card className="divide-y divide-mist">
             {pendingAccounts.map((p) => (
               <div key={p.id} className="flex items-center gap-3 p-3.5">
                 <Avatar name={p.full_name} size={36} />
                 <div className="min-w-0 flex-1"><p className="font-medium">{p.full_name}</p><p className="text-sm text-muted">{(p.private as unknown as { email: string } | null)?.email} · {relativeFromNow(p.created_at)}</p></div>
-                <ActionButton size="sm" variant="ghost" className="text-rose-600" action={setAccountStatus.bind(null, p.id, "suspended")} confirm="¿Desactivar esta cuenta?">Desactivar</ActionButton>
+                <ActionButton size="sm" variant="ghost" className="text-[#c2255c]" action={setAccountStatus.bind(null, p.id, "suspended")} confirm="¿Desactivar esta cuenta?">Desactivar</ActionButton>
               </div>
             ))}
           </Card>

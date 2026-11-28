@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/form";
 import { addDays, schoolDate } from "@/lib/datetime";
+import { NotebookArt } from "@/components/art/illustrations";
 
 export const metadata: Metadata = { title: "Reportes" };
 
@@ -14,10 +15,10 @@ export default async function ReportsPage() {
   const today = schoolDate();
   return (
     <>
-      <PageHeader title="Reportes y exportaciones" description="Descarga información institucional en Excel o PDF." />
+      <PageHeader tone="sky" art={<NotebookArt className="w-20" />} title="Reportes y exportaciones" description="Descarga información institucional en Excel o PDF." />
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><CalendarDays className="size-5 text-brand" /> Citas por periodo</CardTitle>
+          <CardHeader><CardTitle className="flex items-center gap-2"><CalendarDays className="size-5 text-ink" /> Citas por periodo</CardTitle>
             <CardDescription>Listado completo con estado, docente, estudiante, motivo y folio.</CardDescription></CardHeader>
           <CardContent>
             <form className="space-y-3" action="/api/reportes/citas" method="get">
@@ -30,7 +31,7 @@ export default async function ReportsPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><FileDown className="size-5 text-rose-600" /> Estadísticas de participación</CardTitle>
+          <CardHeader><CardTitle className="flex items-center gap-2"><FileDown className="size-5 text-[#c2255c]" /> Estadísticas de participación</CardTitle>
             <CardDescription>Reporte PDF con indicadores, motivos y participación por grupo.</CardDescription></CardHeader>
           <CardContent>
             <form className="space-y-3" action="/api/reportes/estadisticas" method="get" target="_blank">
@@ -43,16 +44,16 @@ export default async function ReportsPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><KeyRound className="size-5 text-amber-600" /> Códigos de vinculación</CardTitle>
+          <CardHeader><CardTitle className="flex items-center gap-2"><KeyRound className="size-5 text-tangerine" /> Códigos de vinculación</CardTitle>
             <CardDescription>Excel por grupo para imprimir y entregar a cada familia (información confidencial).</CardDescription></CardHeader>
           <CardContent><Button asChild variant="outline"><a href="/api/reportes/codigos"><FileSpreadsheet /> Descargar códigos</a></Button></CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><QrCode className="size-5 text-violet-600" /> Código QR de acceso</CardTitle>
+          <CardHeader><CardTitle className="flex items-center gap-2"><QrCode className="size-5 text-ink" /> Código QR de acceso</CardTitle>
             <CardDescription>Cartel imprimible para que las familias entren a la plataforma desde su celular.</CardDescription></CardHeader>
           <CardContent className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/qr" alt="Código QR de acceso a la plataforma" className="size-28 rounded-xl border border-border bg-white p-2" />
+            <img src="/qr" alt="Código QR de acceso a la plataforma" className="size-28 rounded-xl border-2 border-ink bg-white p-2" />
             <div className="flex flex-col gap-2">
               <Button asChild variant="outline" size="sm"><a href="/qr?formato=png" download="severo-conecta-qr.png">Descargar PNG</a></Button>
               <Button asChild variant="outline" size="sm"><a href="/api/reportes/cartel-qr" target="_blank" rel="noopener">Cartel PDF</a></Button>

@@ -27,8 +27,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
       {(data ?? []).length === 0 ? <EmptyState icon={History} title="Sin registros" /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
-            <thead><tr className="border-b border-border text-left text-xs text-muted">{["Fecha", "Responsable", "Acción", "Registro"].map((h) => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-border">
+            <thead><tr className="border-b border-ink/25 text-left text-xs text-muted">{["Fecha", "Responsable", "Acción", "Registro"].map((h) => <th key={h} className="p-3 font-medium">{h}</th>)}</tr></thead>
+            <tbody className="divide-y divide-mist">
               {data!.map((r) => (
                 <tr key={r.id}>
                   <td className="p-3 tabular-nums">{formatDate(r.created_at)} {formatTime(r.created_at)}</td>
@@ -42,8 +42,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         </Card>
       )}
       <div className="mt-4 flex gap-2">
-        {page > 0 && <a className="text-sm font-semibold text-brand" href={`?p=${page - 1}`}>← Más recientes</a>}
-        {(data ?? []).length === 100 && <a className="ml-auto text-sm font-semibold text-brand" href={`?p=${page + 1}`}>Anteriores →</a>}
+        {page > 0 && <a className="text-sm font-semibold text-ink" href={`?p=${page - 1}`}>← Más recientes</a>}
+        {(data ?? []).length === 100 && <a className="ml-auto text-sm font-semibold text-ink" href={`?p=${page + 1}`}>Anteriores →</a>}
       </div>
     </>
   );

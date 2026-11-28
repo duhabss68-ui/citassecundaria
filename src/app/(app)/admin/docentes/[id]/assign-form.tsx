@@ -6,7 +6,7 @@ import { assignTeacher } from "../../actions";
 
 export function AssignTeacherForm({ teacherId, groups, subjects }: { teacherId: string; groups: { id: string; label: string }[]; subjects: { id: string; name: string }[] }) {
   return (
-    <ActionForm action={assignTeacher} className="gap-2 rounded-xl bg-slate-50 p-3">
+    <ActionForm action={assignTeacher} className="gap-2 rounded-xl bg-ice p-3">
       {({ pending }) => (
         <>
           <input type="hidden" name="teacher_id" value={teacherId} />
