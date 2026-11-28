@@ -27,7 +27,7 @@ export const NAV: Record<AppRole, NavItem[]> = {
   ],
   admin: [
     { href: "/admin", label: "Panel", icon: "chart", mobile: true },
-    { href: "/admin/verificaciones", label: "Verificaciones", icon: "shield", mobile: true, badge: "verifications" },
+    { href: "/admin/verificaciones", label: "Familias", icon: "shield", mobile: true, badge: "verifications" },
     { href: "/admin/citas", label: "Citas", icon: "calendar", mobile: true },
     { href: "/admin/docentes", label: "Docentes", icon: "users", mobile: true },
     { href: "/admin/estudiantes", label: "Estudiantes", icon: "graduation" },

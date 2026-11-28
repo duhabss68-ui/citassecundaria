@@ -40,7 +40,7 @@ export default async function PrivacyPage() {
       </Section>
 
       <Section title="2. Datos personales que se recaban">
-        <p><strong>De madres, padres y tutores:</strong> nombre completo, correo electrónico, número telefónico (opcional), parentesco con el estudiante y registro de las reuniones solicitadas.</p>
+        <p><strong>De madres, padres y tutores:</strong> nombre completo, número de celular (con el que se accede a la plataforma), correo electrónico (opcional), parentesco con el estudiante y registro de las reuniones solicitadas.</p>
         <p><strong>De estudiantes (menores de edad):</strong> nombre, grado y grupo, matrícula (opcional) y los acuerdos que el personal docente decida registrar sobre su seguimiento académico. No se recaba la CURP. La relación con el tutor se valida con un código institucional y la aprobación de la dirección.</p>
         <p><strong>Del personal docente:</strong> nombre, correo institucional, fotografía (opcional), horario laboral y asignaturas que imparte.</p>
         <p>No se recaban datos personales sensibles. Se solicita no incluir información de salud u otra información sensible en los campos de texto libre.</p>
@@ -56,7 +56,7 @@ export default async function PrivacyPage() {
       </Section>
 
       <Section title="5. Medidas de seguridad">
-        <p>Conexiones cifradas, contraseñas protegidas, control de acceso por rol, aislamiento de datos a nivel de base de datos (cada familia sólo accede a la información de sus propios hijos), registro de acciones administrativas y respaldos periódicos.</p>
+        <p>Conexiones cifradas, contraseñas y NIP protegidos (nunca se guardan en texto legible), bloqueo temporal tras intentos fallidos, control de acceso por rol, aislamiento de datos a nivel de base de datos (cada familia sólo accede a la información de sus propios hijos), registro de acciones administrativas y respaldos periódicos.</p>
       </Section>
 
       <Section title="6. Conservación">

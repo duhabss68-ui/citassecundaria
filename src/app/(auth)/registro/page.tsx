@@ -4,24 +4,20 @@ import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = { title: "Crear cuenta" };
 
-export default function RegisterPage() {
+export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
+  const { c } = await searchParams;
+  const code = String(c ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   return (
     <>
-      <h1 className="text-[32px] font-bold leading-tight text-ink">Crea tu cuenta de familia</h1>
-      <p className="mt-1.5 text-[16px] font-semibold text-ink/75">Sólo toma un minuto. Después vincularás a tus hijos con el código que te entrega la escuela.</p>
-      <ol className="mt-6 grid grid-cols-3 gap-2 text-center text-xs font-bold text-ink/75">
-        {["Crea tu cuenta", "Vincula a tus hijos", "Agenda citas"].map((s, i) => (
-          <li key={s} className="rounded-2xl border border-line bg-white px-2 py-2.5">
-            <span className={`mx-auto mb-1 grid size-6 place-items-center rounded-full text-[11px] font-bold ${i === 0 ? "border border-line bg-sun text-ink" : "border border-line/30 bg-white text-ink/50"}`}>{i + 1}</span>
-            {s}
-          </li>
-        ))}
-      </ol>
-      <RegisterForm />
-      <p className="mt-6 text-center text-[15px] text-muted">
-        ¿Ya tienes cuenta? <Link href="/ingresar" className="font-semibold text-ink hover:underline">Ingresa</Link>
+      <h1 className="text-[30px] font-bold leading-tight text-ink">Entra por primera vez</h1>
+      <p className="mt-1.5 text-[17px] text-ink/75">
+        Necesitas el papel con el código que te dio la escuela. Toma un minuto y no necesitas correo.
       </p>
-      <p className="mt-3 text-center text-xs text-muted">¿Eres docente? Tu cuenta la crea la dirección de la escuela.</p>
+      <RegisterForm initialCode={code} />
+      <p className="mt-7 text-center text-[16px] text-muted">
+        ¿Ya entraste antes? <Link href="/ingresar" className="font-semibold text-ink underline underline-offset-4">Entra con tu celular</Link>
+      </p>
+      <p className="mt-2 text-center text-[14px] text-muted">¿No tienes el papel? Pídelo en la dirección de la escuela.</p>
     </>
   );
 }

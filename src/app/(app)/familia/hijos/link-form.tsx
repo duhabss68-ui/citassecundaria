@@ -20,7 +20,7 @@ export function LinkForm() {
               {RELATIONSHIPS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
             </Select>
           </Field>
-          <Button type="submit" size="lg" block loading={pending}>Enviar solicitud</Button>
+          <Button type="submit" size="lg" block loading={pending}>Agregar</Button>
           <p className="text-xs text-muted">Por seguridad, después de 5 intentos fallidos deberás esperar una hora.</p>
         </>
       )}

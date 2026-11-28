@@ -47,7 +47,7 @@ export default async function TeacherAppointmentDetail({ params }: { params: Pro
                   <p className="text-[22px] font-semibold text-ink">{guardian}</p>
                   <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                     {contact?.phone && <a href={`tel:${contact.phone}`} className="inline-flex items-center gap-1 hover:text-ink"><Phone className="size-3.5" />{contact.phone}</a>}
-                    {contact?.email && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1 hover:text-ink"><Mail className="size-3.5" />{contact.email}</a>}
+                    {contact?.email && !contact.email.endsWith(".invalid") && <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1 hover:text-ink"><Mail className="size-3.5" />{contact.email}</a>}
                   </div>
                 </div>
                 <StatusBadge status={a.status} />

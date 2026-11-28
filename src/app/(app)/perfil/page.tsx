@@ -7,7 +7,8 @@ import { Avatar } from "@/components/app/avatar";
 import { ActionButton } from "@/components/app/action-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ROLE_LABEL } from "@/lib/constants";
-import { ProfileForm, AvatarForm, AssignmentForm } from "./forms";
+import { ProfileForm, AvatarForm, AssignmentForm, ChangePinForm } from "./forms";
+import { isFamilyEmail } from "@/lib/family-auth";
 import { removeAvatar } from "./actions";
 import { removeAssignment } from "../docente/actions";
 
@@ -17,6 +18,8 @@ export default async function ProfilePage() {
   const { profile, email, userId } = await requireSession();
   const supabase = await createClient();
   const { data: priv } = await supabase.from("profile_private").select("*").eq("id", userId).single();
+  const pinAccount = !!priv?.login_phone;
+  const loginLabel = pinAccount ? `Entras con el celular ${priv.login_phone}` : email;
 
   let assignments: { id: string; is_tutor: boolean; subject: { name: string; color: string } | null; group: { name: string; grade: { level: number } | null } | null }[] = [];
   let options: { groups: { id: string; label: string }[]; subjects: { id: string; name: string }[] } = { groups: [], subjects: [] };
@@ -41,7 +44,7 @@ export default async function ProfilePage() {
         <Card className="h-fit p-6 text-center">
           <Avatar name={profile.full_name} src={publicStorageUrl("avatars", profile.avatar_path)} size={96} className="mx-auto" />
           <p className="mt-3 text-lg font-semibold">{profile.full_name}</p>
-          <p className="text-sm text-muted">{ROLE_LABEL[profile.role]} · {email}</p>
+          <p className="text-sm text-muted">{ROLE_LABEL[profile.role]} · {loginLabel}</p>
           <div className="mt-5 space-y-2 text-left">
             <AvatarForm />
             {profile.avatar_path && <ActionButton variant="ghost" size="sm" block action={removeAvatar}>Quitar fotografía</ActionButton>}
@@ -51,7 +54,8 @@ export default async function ProfilePage() {
           <Card>
             <CardHeader><CardTitle>Datos personales y avisos</CardTitle></CardHeader>
             <CardContent>
-              <ProfileForm fullName={profile.full_name} phone={priv?.phone ?? ""} notifyEmail={priv?.notify_email ?? true} notifyWhatsapp={priv?.notify_whatsapp ?? false} />
+              <ProfileForm fullName={profile.full_name} phone={priv?.phone ?? ""} notifyEmail={priv?.notify_email ?? true} notifyWhatsapp={priv?.notify_whatsapp ?? false}
+                contactEmail={pinAccount ? (isFamilyEmail(priv.email) ? "" : priv.email) : undefined} />
             </CardContent>
           </Card>
           {profile.role === "teacher" && (
@@ -77,8 +81,17 @@ export default async function ProfilePage() {
             </Card>
           )}
           <Card>
-            <CardHeader><CardTitle>Seguridad</CardTitle><CardDescription>Para cambiar tu contraseña te enviaremos un enlace seguro a tu correo.</CardDescription></CardHeader>
-            <CardContent><a href="/recuperar" className="text-sm font-semibold text-ink hover:underline">Cambiar contraseña</a></CardContent>
+            {pinAccount ? (
+              <>
+                <CardHeader><CardTitle>Mi NIP</CardTitle><CardDescription>Con tu celular y este NIP entras a Severo Conecta. Si lo olvidas, la dirección te da uno nuevo.</CardDescription></CardHeader>
+                <CardContent><ChangePinForm /></CardContent>
+              </>
+            ) : (
+              <>
+                <CardHeader><CardTitle>Seguridad</CardTitle><CardDescription>Para cambiar tu contraseña te enviaremos un enlace seguro a tu correo.</CardDescription></CardHeader>
+                <CardContent><a href="/recuperar" className="text-sm font-semibold text-ink hover:underline">Cambiar contraseña</a></CardContent>
+              </>
+            )}
           </Card>
         </div>
       </div>

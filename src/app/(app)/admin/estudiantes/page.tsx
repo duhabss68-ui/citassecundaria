@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GraduationCap, KeyRound, RefreshCw, Info, FileSpreadsheet } from "lucide-react";
+import { GraduationCap, KeyRound, RefreshCw, Info, FileSpreadsheet, Printer } from "lucide-react";
 import { requireSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/app/page-header";
@@ -53,8 +53,9 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title="Estudiantes" description="Matrícula del ciclo vigente y códigos de vinculación para las familias."
+      <PageHeader title="Estudiantes" description="Matrícula del ciclo vigente. Imprime un talón por estudiante y entrégalo en mano a su familia: con él entran por primera vez."
         actions={<>
+          <Button asChild><a href={`/api/reportes/talones${grupo ? `?grupo=${grupo}` : ""}`} target="_blank" rel="noopener"><Printer /> Imprimir talones con QR</a></Button>
           <Button asChild variant="outline"><a href="/api/reportes/codigos"><FileSpreadsheet /> Códigos (Excel)</a></Button>
           <ImportStudents />
           <StudentDialog groups={groupOpts} />
@@ -79,7 +80,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
                     <td className="p-3"><p className="font-medium">{s.full_name}</p>{s.enrollment_code && <p className="text-xs text-muted">Matrícula {s.enrollment_code}</p>}</td>
                     <td className="p-3">{groupOpts.find((g) => g.id === s.enrollments[0]?.group_id)?.label}</td>
                     <td className="p-3"><span className="inline-flex items-center gap-1.5 rounded-lg bg-sky-soft px-2 py-1 font-mono text-xs font-semibold tracking-widest"><KeyRound className="size-3 text-muted" />{s.code?.code ?? "—"}</span></td>
-                    <td className="p-3">{approved} verificados{pending ? <Link href="/admin/verificaciones" className="ml-1 text-ink underline">· {pending} pendiente(s)</Link> : ""}</td>
+                    <td className="p-3">{approved ? `${approved} registrado${approved === 1 ? "" : "s"}` : "Nadie aún"}{pending ? <Link href="/admin/verificaciones" className="ml-1 text-ink underline">· {pending} por revisar</Link> : ""}</td>
                     <td className="p-3">
                       <div className="flex justify-end gap-1">
                         <StudentDialog groups={groupOpts} student={{ id: s.id, full_name: s.full_name, enrollment_code: s.enrollment_code, group_id: s.enrollments[0]?.group_id }} />

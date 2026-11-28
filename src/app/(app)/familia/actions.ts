@@ -18,7 +18,7 @@ export async function requestLink(_: ActionResult | null, fd: FormData): Promise
   if (error) return fromDbError(error);
   if (!data?.ok) return { ok: false, error: data?.message ?? "No fue posible vincular.", fieldErrors: { code: data?.message ?? "" } };
   revalidatePath("/familia", "layout");
-  return { ok: true, message: "Solicitud enviada. La escuela la revisará pronto." };
+  return { ok: true, message: "¡Listo! Ya puedes agendar citas con sus maestros." };
 }
 
 export async function withdrawLink(id: string): Promise<ActionResult> {

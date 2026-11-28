@@ -32,6 +32,8 @@ export const emailChannel: NotificationChannel = {
   async send(m): Promise<SendResult> {
     const { resendApiKey, emailFrom } = serverEnv();
     if (!resendApiKey) return { ok: true, skipped: true };
+    // Cuentas de familia con NIP sin correo real: nunca se envía.
+    if (m.to.toLowerCase().endsWith(".invalid")) return { ok: true, skipped: true };
     const { html, text } = renderEmail(m);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",

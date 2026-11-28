@@ -18,7 +18,7 @@ export async function GET() {
     { header: "Grupo", key: "group", width: 8 }, { header: "Estudiante", key: "name", width: 36 }, { header: "Matrícula", key: "matricula", width: 14 },
     { header: "Código de vinculación", key: "code", width: 22 }, { header: "Instrucciones", key: "help", width: 70 },
   ]);
-  for (const r of rows) ws.addRow({ ...r, help: "Regístrate en Severo Conecta, entra a «Mis hijos» y escribe este código." });
+  for (const r of rows) ws.addRow({ ...r, help: "Entra a Severo Conecta, toca «Primera vez» y escribe este código. Después entras con tu celular y tu NIP." });
   ws.getColumn("code").font = { name: "Consolas", bold: true, size: 12 };
   ws.headerFooter.oddHeader = `&LSevero Conecta · Ciclo ${cycle?.name ?? ""}&RCONFIDENCIAL`;
   return xlsxResponse(await wb.xlsx.writeBuffer(), `codigos_vinculacion_${cycle?.name ?? ""}.xlsx`);

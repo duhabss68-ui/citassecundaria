@@ -5,10 +5,11 @@ import { ActionForm } from "@/components/app/form-action";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { Switch } from "@/components/ui/misc";
-import { updateProfile, uploadAvatar } from "./actions";
+import { changePin, updateProfile, uploadAvatar } from "./actions";
+import { pinProps } from "../../(auth)/registro/register-form";
 import { addAssignment } from "../docente/actions";
 
-export function ProfileForm({ fullName, phone, notifyEmail, notifyWhatsapp }: { fullName: string; phone: string; notifyEmail: boolean; notifyWhatsapp: boolean }) {
+export function ProfileForm({ fullName, phone, notifyEmail, notifyWhatsapp, contactEmail }: { fullName: string; phone: string; notifyEmail: boolean; notifyWhatsapp: boolean; contactEmail?: string | null }) {
   const [email, setEmail] = useState(notifyEmail);
   const [wa, setWa] = useState(notifyWhatsapp);
   return (
@@ -17,6 +18,11 @@ export function ProfileForm({ fullName, phone, notifyEmail, notifyWhatsapp }: { 
         <>
           <Field label="Nombre completo" htmlFor="full_name" error={errors.full_name}><Input id="full_name" name="full_name" defaultValue={fullName} required /></Field>
           <Field label="Teléfono celular" htmlFor="phone" optional error={errors.phone}><Input id="phone" name="phone" type="tel" defaultValue={phone} /></Field>
+          {contactEmail !== undefined && (
+            <Field label="Correo para avisos" htmlFor="contact_email" optional hint="Si lo dejas vacío, sólo verás los avisos dentro de la app." error={errors.contact_email}>
+              <Input id="contact_email" name="contact_email" type="email" inputMode="email" defaultValue={contactEmail ?? ""} />
+            </Field>
+          )}
           <div className="space-y-2 rounded-xl bg-ice p-4">
             <label className="flex items-center justify-between gap-4 text-sm"><span><span className="block font-medium">Avisos por correo</span><span className="text-muted">Confirmaciones, cambios y recordatorios.</span></span>
               <Switch checked={email} onCheckedChange={setEmail} aria-label="Avisos por correo" /></label>
@@ -61,6 +67,25 @@ export function AssignmentForm({ groups, subjects }: { groups: { id: string; lab
           </Field>
           <label className="flex h-12 items-center gap-2 text-sm"><Checkbox name="is_tutor" /> Tutor(a)</label>
           <Button type="submit" loading={pending}>Agregar</Button>
+        </>
+      )}
+    </ActionForm>
+  );
+}
+
+export function ChangePinForm() {
+  return (
+    <ActionForm action={changePin} resetOnSuccess>
+      {({ pending, errors }) => (
+        <>
+          <Field label="NIP actual" htmlFor="current_pin" error={errors.current_pin}>
+            <Input id="current_pin" name="current_pin" required autoComplete="current-password" {...pinProps} />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="NIP nuevo" htmlFor="pin" error={errors.pin}><Input id="pin" name="pin" required autoComplete="new-password" {...pinProps} /></Field>
+            <Field label="Repítelo" htmlFor="pin_confirm" error={errors.pin_confirm}><Input id="pin_confirm" name="pin_confirm" required autoComplete="new-password" {...pinProps} /></Field>
+          </div>
+          <Button type="submit" loading={pending} className="self-start">Cambiar NIP</Button>
         </>
       )}
     </ActionForm>

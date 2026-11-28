@@ -35,14 +35,14 @@ export default async function ChildrenPage() {
 
   return (
     <>
-      <PageHeader title="Mis hijos" description="Vincula a tus hijos para consultar a sus docentes y agendar citas. La escuela valida cada vínculo para proteger a los estudiantes." />
+      <PageHeader title="Mis hijos" description="Si tienes más de un hijo en la escuela, agrega a cada uno con el código de su talón." />
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section className="space-y-3">
           {links.length === 0 && (
             <Card className="p-8 text-center">
               <GraduationCap className="mx-auto mb-3 size-10 text-ink/50" />
               <p className="font-semibold">Aún no has vinculado a ningún estudiante</p>
-              <p className="mt-1 text-sm text-muted">Usa el formulario para enviar tu primera solicitud.</p>
+              <p className="mt-1 text-sm text-muted">Escribe el código que viene en el talón que te dio la escuela.</p>
             </Card>
           )}
           {links.map((l) => {
@@ -71,7 +71,7 @@ export default async function ChildrenPage() {
         <aside>
           <Card className="lg:sticky lg:top-24">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><KeyRound className="size-5 text-ink" /> Vincular estudiante</CardTitle>
+              <CardTitle className="flex items-center gap-2"><KeyRound className="size-5 text-ink" /> Agregar otro hijo</CardTitle>
               <CardDescription>Escribe el código de 8 caracteres que te entregó la dirección o el tutor de grupo. Cada hijo tiene su propio código.</CardDescription>
             </CardHeader>
             <CardContent><LinkForm /></CardContent>

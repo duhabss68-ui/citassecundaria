@@ -41,10 +41,10 @@ export default async function Landing() {
               Eliges al docente, el día y la hora que dedica a atender familias. La escuela te confirma por aquí, sin filas ni llamadas.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="xl"><Link href="/registro">Crear mi cuenta</Link></Button>
-              <Button asChild size="xl" variant="outline"><Link href="/ingresar">Ya tengo cuenta</Link></Button>
+              <Button asChild size="xl"><Link href="/ingresar">Entrar con mi celular</Link></Button>
+              <Button asChild size="xl" variant="outline"><Link href="/registro">Es mi primera vez</Link></Button>
             </div>
-            <p className="mt-4 text-[15px] text-muted">Es gratuito. La dirección verifica cada cuenta antes de darle acceso.</p>
+            <p className="mt-4 text-[15px] text-muted">Es gratuito. Sólo necesitas el talón con QR que te entrega la escuela.</p>
           </div>
           <Citatorio school={schoolName} />
         </section>
@@ -54,8 +54,8 @@ export default async function Landing() {
             <h2 className="text-[28px] font-bold text-ink">Cómo pedir una cita</h2>
             <ol className="grid gap-8 sm:grid-cols-3">
               {[
-                ["Crea tu cuenta", "Con tu nombre, tu correo y una contraseña."],
-                ["Vincula a tu hijo", "Escribe el código de 8 letras que te entrega la escuela. La dirección lo aprueba."],
+                ["Escanea el talón", "Con la cámara de tu celular, escanea el QR del papel que te dio la escuela."],
+                ["Escribe tu celular y un NIP", "Tu nombre, tu número y 6 números que recuerdes. Sin correo ni contraseñas."],
                 ["Elige día y hora", "Ves sólo los horarios que el maestro reservó para familias. Te avisamos cuando confirme."],
               ].map(([t, d], i) => (
                 <li key={t} className="border-t-2 border-brand pt-4">

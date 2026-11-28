@@ -151,11 +151,15 @@ select tests.login('30000000-0000-4000-a000-000000000001');
 set role authenticated;
 select tests.assert((select public.request_student_link('XXXX0000') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
 select public.request_student_link('abcd-2345', 'madre');
--- Pendiente: aún no ve al estudiante ni puede agendar
-select tests.assert((select count(*) = 0 from public.students), 'Vínculo pendiente no da acceso al estudiante');
-select tests.expect_error($$
-  select * from public.get_available_slots('20000000-0000-4000-a000-000000000001',
-    '50000000-0000-4000-a000-000000000001', (select tue from tests.d), (select tue from tests.d)) $$, null);
+reset role;
+-- El talón de la escuela es la verificación: vínculo aprobado y cuenta activa al momento
+select tests.assert((select status = 'approved' from public.guardian_students
+  where guardian_id = '30000000-0000-4000-a000-000000000001'), 'Código válido aprueba el vínculo al momento');
+select tests.assert((select status = 'active' from public.profiles where id = '30000000-0000-4000-a000-000000000001'),
+  'Código válido activa la cuenta de familia');
+select tests.login('30000000-0000-4000-a000-000000000001');
+set role authenticated;
+select tests.assert((select count(*) = 1 from public.students), 'La familia ve sólo a su hijo vinculado');
 -- No puede leer el horario laboral del docente
 select tests.assert((select count(*) = 0 from public.teacher_schedule_blocks), 'Familia no ve bloques de clase');
 select tests.assert((select count(*) = 0 from public.office_hours), 'Familia no ve tabla de horarios');
@@ -176,7 +180,12 @@ reset role;
 select tests.login('30000000-0000-4000-a000-000000000001');
 set role authenticated;
 select tests.expect_error($$ select public.admin_review_link((select id from public.guardian_students limit 1), true) $$, null);
-select tests.expect_error($$ update public.profiles set status = 'active' where id = auth.uid() $$, null);
+select tests.expect_error($$ update public.profiles set status = 'suspended' where id = auth.uid() $$, null);
+-- Las funciones del alta con NIP son exclusivas del servidor
+select tests.expect_error($$ select public.family_code_lookup('ABCD2345') $$, null);
+select tests.expect_error($$ select public.family_activate(auth.uid(), '50000000-0000-4000-a000-000000000001', 'madre', '5512345678', null) $$, null);
+select tests.expect_error($$ select public.access_log('pin', 'x', true) $$, null);
+select tests.expect_error($$ select * from public.access_attempts $$, null);
 reset role;
 
 -- Dirección aprueba (activa la cuenta)
@@ -436,5 +445,28 @@ select tests.login('30000000-0000-4000-a000-000000000002');
 set role authenticated;
 select tests.assert((select public.request_student_link('ncrp-2345', 'padre') ->> 'ok') = 'true', 'Vinculación sólo con código (sin CURP)');
 reset role;
+
+-- Alta con NIP desde el servidor (service_role)
+grant usage on schema tests to service_role;
+grant execute on all functions in schema tests to service_role;
+set role service_role;
+select tests.assert((select public.family_code_lookup('ncrp 2345') ->> 'first_name') = 'Sin', 'Consulta del código del talón');
+select tests.assert((select public.family_code_lookup('ZZZZ9999')) is null, 'Código inexistente no devuelve datos');
+select public.access_log('pin', '5500000000', false);
+select public.access_log('pin', '5500000000', false);
+select tests.assert(public.access_failures('pin', '5500000000', interval '15 minutes') = 2, 'Cuenta intentos fallidos');
+select public.access_log('pin', '5500000000', true);
+select tests.assert(public.access_failures('pin', '5500000000', interval '15 minutes') = 0, 'Entrar bien limpia los fallos');
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('30000000-0000-4000-a000-000000000009', '5511112222@familia.severoconecta.invalid', '{"full_name":"Mamá Con Nip"}');
+set role service_role;
+select public.family_activate('30000000-0000-4000-a000-000000000009', '50000000-0000-4000-a000-000000000009', 'madre', '5511112222', '');
+reset role;
+select tests.assert((select p.status = 'active' and pp.login_phone = '5511112222' and not pp.notify_email
+  from public.profiles p join public.profile_private pp using (id) where p.id = '30000000-0000-4000-a000-000000000009'),
+  'Alta con NIP: cuenta activa, celular de acceso y sin correo');
+select tests.assert((select status = 'approved' from public.guardian_students where guardian_id = '30000000-0000-4000-a000-000000000009'),
+  'Alta con NIP: vínculo aprobado');
 
 \echo '  ✓ motor de disponibilidad, reservaciones, RLS y estadísticas'

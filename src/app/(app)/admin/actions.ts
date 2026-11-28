@@ -10,6 +10,7 @@ import { env } from "@/lib/env";
 import { fromDbError, fieldErrorsFromZod, type ActionResult } from "@/lib/action-result";
 import { dispatchSoon } from "@/lib/notifications/dispatcher";
 import { emailChannel } from "@/lib/notifications/channels/email";
+import { pinPassword, randomPin } from "@/lib/family-auth";
 
 const uuid = z.string().uuid();
 const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Color inválido.");
@@ -23,6 +24,22 @@ async function adminCtx() {
 }
 
 const refresh = (p = "/admin") => revalidatePath(p, "layout");
+
+// ── Familias ────────────────────────────────────────────────────────
+/** Asigna un NIP nuevo a una familia que lo olvidó y lo muestra una sola vez. */
+export async function resetFamilyPin(userId: string): Promise<ActionResult<{ pin: string; phone: string }>> {
+  if (!uuid.safeParse(userId).success) return { ok: false, error: "Datos inválidos." };
+  const { schoolId } = await adminCtx();
+  const admin = createAdminClient();
+  const { data: p } = await admin.from("profiles").select("id, role, school_id, private:profile_private(login_phone)").eq("id", userId).maybeSingle();
+  const phone = (p?.private as unknown as { login_phone: string | null } | null)?.login_phone;
+  if (!p || p.role !== "guardian" || p.school_id !== schoolId || !phone) return { ok: false, error: "Esta cuenta no entra con NIP." };
+  const pin = randomPin();
+  const { error } = await admin.auth.admin.updateUserById(userId, { password: pinPassword(phone, pin) });
+  if (error) return { ok: false, error: "No fue posible asignar el NIP." };
+  await admin.rpc("access_log", { p_kind: "pin", p_key: phone, p_success: true });
+  return { ok: true, data: { pin, phone } };
+}
 
 // ── Verificaciones ──────────────────────────────────────────────────
 export async function reviewLink(linkId: string, approve: boolean, note?: string): Promise<ActionResult> {
