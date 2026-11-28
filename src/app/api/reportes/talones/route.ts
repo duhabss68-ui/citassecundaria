@@ -57,8 +57,8 @@ export async function GET(req: Request) {
     text(page, sn, x + sw - 24 - regular.widthOfTextAtSize(sn, 8), top - 13, regular, 8, rgb(0.88, 0.92, 1));
 
     const qr = await doc.embedPng(await qrPng(`${env.siteUrl}/registro?c=${s.code}`));
-    const qs = 104;
-    page.drawImage(qr, { x, y: top - 32 - qs, width: qs, height: qs });
+    const qs = 94;
+    page.drawImage(qr, { x, y: top - 30 - qs, width: qs, height: qs });
 
     const tx = x + qs + 10, tw = sw - qs - 34;
     text(page, "Acceso para la familia de", tx, top - 40, regular, 8, muted);
@@ -68,7 +68,7 @@ export async function GET(req: Request) {
     text(page, `${s.code.slice(0, 4)} ${s.code.slice(4)}`, tx, y - 34, bold, 17, ink);
 
     const steps = ["1. Escanea el QR con la cámara del celular.", "2. Escribe tu nombre, tu celular y un NIP de 6 números.", "3. Después entras sólo con tu celular y tu NIP."];
-    let sy = top - 32 - qs - 12;
+    let sy = top - 30 - qs - 10;
     for (const st of steps) sy = wrap(page, st, x, sy, sw - 24, regular, 7.5, 9.5, ink);
     text(page, `Sin cámara: entra a ${site}/registro`, x, sy - 1, regular, 7, muted);
   }
