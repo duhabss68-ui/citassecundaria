@@ -9,8 +9,8 @@ La plataforma trata datos de menores de edad. Estas son las medidas implementada
 | Acceso a datos de otros estudiantes o familias | RLS en todas las tablas; la familia sólo ve estudiantes con vínculo **aprobado** por la dirección; citas filtradas por participante | `migrations/…0005_rls.sql` |
 | Exposición del horario laboral docente | Las familias no tienen permiso de lectura sobre jornada, clases ni horarios; sólo reciben espacios libres vía `get_available_slots`, que valida que el docente atienda a su hijo | `…0003_appointments.sql` |
 | Escalamiento de privilegios | El rol se toma de `app_metadata` (sólo escribible con `service_role`); un trigger impide que un usuario cambie su rol, estado o escuela | `…0004`, prueba “escalamiento de privilegios” |
-| Suplantación de tutor | Vinculación con CURP + código institucional de 8 caracteres + aprobación humana de la dirección | `request_student_link`, `admin_review_link` |
-| Fuerza bruta de códigos | Máx. 5 intentos fallidos por hora por cuenta; mensaje genérico que no revela si la CURP existe | `request_student_link` |
+| Suplantación de tutor | Código institucional de 8 caracteres por estudiante (≈1.1 billones de combinaciones) + aprobación humana de la dirección. No se almacena la CURP | `request_student_link`, `admin_review_link` |
+| Fuerza bruta de códigos | Máx. 5 intentos fallidos por hora por cuenta; mensaje genérico | `request_student_link` |
 | Solicitudes fraudulentas / spam | Límite de solicitudes pendientes y diarias por familia (configurable); una cita activa por docente y estudiante; campo trampa anti-bots en el registro; límites de Supabase Auth | políticas escolares |
 | Dobles reservaciones / condiciones de carrera | *Advisory lock* por docente + restricción `EXCLUDE` | prueba de concurrencia |
 | Manipulación de citas desde el cliente | Sin permisos de escritura directa; toda transición pasa por RPC con validación de rol, estado y tiempo | `…0005_rls.sql` |
@@ -39,7 +39,7 @@ Los registros estructurales (fecha, estado, motivo categorizado) se conservan pa
 
 - **Escuela pública**: Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (y su normativa estatal correspondiente). La Unidad de Transparencia de la autoridad educativa es la vía para derechos ARCO.
 - **Escuela particular**: Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
-- Interés superior de la niñez (Ley General de los Derechos de Niñas, Niños y Adolescentes): se minimizan los datos del estudiante (nombre, CURP, grupo) y no se recaban datos sensibles.
+- Interés superior de la niñez (Ley General de los Derechos de Niñas, Niños y Adolescentes): se minimizan los datos del estudiante (nombre, grupo y matrícula opcional; no se guarda la CURP) y no se recaban datos sensibles.
 
 El aviso de privacidad incluido (`/privacidad`) es una **base** que debe revisar y aprobar el área jurídica o de transparencia antes de su publicación oficial. Registra al responsable de datos personales en **Configuración → Políticas** para que aparezca en el aviso.
 

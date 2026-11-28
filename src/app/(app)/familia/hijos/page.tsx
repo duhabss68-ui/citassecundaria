@@ -72,7 +72,7 @@ export default async function ChildrenPage() {
           <Card className="lg:sticky lg:top-24">
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><KeyRound className="size-5 text-brand" /> Vincular estudiante</CardTitle>
-              <CardDescription>Necesitas su CURP y el código de 8 caracteres que entrega la dirección o el tutor de grupo.</CardDescription>
+              <CardDescription>Escribe el código de 8 caracteres que te entregó la dirección o el tutor de grupo. Cada hijo tiene su propio código.</CardDescription>
             </CardHeader>
             <CardContent><LinkForm /></CardContent>
           </Card>

@@ -43,12 +43,12 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
   }
 
   let query = supabase.from("students")
-    .select("id, full_name, curp, enrollment_code, is_active, code:student_link_codes(code), enrollments:student_enrollments!inner(group_id, cycle_id), guardians:guardian_students(status)")
+    .select("id, full_name, enrollment_code, is_active, code:student_link_codes(code), enrollments:student_enrollments!inner(group_id, cycle_id), guardians:guardian_students(status)")
     .eq("enrollments.cycle_id", cycle?.id ?? "").order("full_name").limit(300);
   if (grupo) query = query.eq("enrollments.group_id", grupo);
-  if (q) query = query.or(`full_name.ilike.%${q.replace(/[%,()]/g, "")}%,curp.ilike.%${q.replace(/[%,()]/g, "")}%`);
+  if (q) query = query.or(`full_name.ilike.%${q.replace(/[%,()]/g, "")}%,enrollment_code.ilike.%${q.replace(/[%,()]/g, "")}%`);
   const { data } = await query;
-  type Row = { id: string; full_name: string; curp: string; enrollment_code: string | null; is_active: boolean; code: { code: string } | null; enrollments: { group_id: string }[]; guardians: { status: string }[] };
+  type Row = { id: string; full_name: string; enrollment_code: string | null; is_active: boolean; code: { code: string } | null; enrollments: { group_id: string }[]; guardians: { status: string }[] };
   const rows = (data ?? []) as unknown as Row[];
 
   return (
@@ -60,7 +60,7 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
           <StudentDialog groups={groupOpts} />
         </>} />
       <form className="mb-4 grid gap-2 sm:grid-cols-[1fr_200px_auto]">
-        <Input name="q" defaultValue={q} placeholder="Buscar por nombre o CURP" aria-label="Buscar" className="h-11" />
+        <Input name="q" defaultValue={q} placeholder="Buscar por nombre o matrícula" aria-label="Buscar" className="h-11" />
         <Select name="grupo" defaultValue={grupo ?? ""} aria-label="Grupo" className="h-11"><option value="">Todos los grupos</option>{groupOpts.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}</Select>
         <Button type="submit" variant="outline">Filtrar</Button>
       </form>
@@ -76,13 +76,13 @@ export default async function StudentsAdmin({ searchParams }: { searchParams: Pr
                 const pending = s.guardians.filter((g) => g.status === "pending").length;
                 return (
                   <tr key={s.id} className={s.is_active ? "" : "opacity-50"}>
-                    <td className="p-3"><p className="font-medium">{s.full_name}</p><p className="font-mono text-xs text-muted">{s.curp}</p></td>
+                    <td className="p-3"><p className="font-medium">{s.full_name}</p>{s.enrollment_code && <p className="text-xs text-muted">Matrícula {s.enrollment_code}</p>}</td>
                     <td className="p-3">{groupOpts.find((g) => g.id === s.enrollments[0]?.group_id)?.label}</td>
                     <td className="p-3"><span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2 py-1 font-mono text-xs font-semibold tracking-widest"><KeyRound className="size-3 text-muted" />{s.code?.code ?? "—"}</span></td>
                     <td className="p-3">{approved} verificados{pending ? <Link href="/admin/verificaciones" className="ml-1 text-accent-700 underline">· {pending} pendiente(s)</Link> : ""}</td>
                     <td className="p-3">
                       <div className="flex justify-end gap-1">
-                        <StudentDialog groups={groupOpts} student={{ id: s.id, full_name: s.full_name, curp: s.curp, enrollment_code: s.enrollment_code, group_id: s.enrollments[0]?.group_id }} />
+                        <StudentDialog groups={groupOpts} student={{ id: s.id, full_name: s.full_name, enrollment_code: s.enrollment_code, group_id: s.enrollments[0]?.group_id }} />
                         <ActionButton variant="ghost" size="icon" action={regenerateLinkCode.bind(null, s.id)} confirm="Se generará un código nuevo y el anterior dejará de funcionar. ¿Continuar?" aria-label="Regenerar código" title="Regenerar código"><RefreshCw /></ActionButton>
                         <ActionButton variant="ghost" size="sm" action={setStudentActive.bind(null, s.id, !s.is_active)} confirm={s.is_active ? "¿Dar de baja al estudiante?" : undefined}>{s.is_active ? "Baja" : "Reactivar"}</ActionButton>
                       </div>

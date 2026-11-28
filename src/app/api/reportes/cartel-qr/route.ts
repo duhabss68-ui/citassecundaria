@@ -21,7 +21,7 @@ export async function GET() {
   page.drawImage(qr, { x: 156, y: 270, width: 300, height: 300 });
   center("Escanea con la cámara de tu celular", 236, bold, 18, rgb(0.06, 0.09, 0.16));
   center(env.siteUrl.replace(/^https?:\/\//, ""), 212, regular, 13, brand);
-  const steps = ["1. Crea tu cuenta con tu correo.", "2. Vincula a tu hijo con su CURP y el código que te da la escuela.", "3. Elige docente, fecha y hora. ¡Listo!"];
+  const steps = ["1. Crea tu cuenta con tu correo.", "2. Vincula a tu hijo con el código que te da la escuela.", "3. Elige docente, fecha y hora. ¡Listo!"];
   let y = 160;
   for (const s of steps) { y = wrap(page, s, 120, y, 380, regular, 13, 20); }
   center("Puedes instalarla en tu celular como una aplicación, sin tiendas de apps.", 50, regular, 10, rgb(0.39, 0.45, 0.55));

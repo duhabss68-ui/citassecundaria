@@ -41,7 +41,7 @@ export default async function PrivacyPage() {
 
       <Section title="2. Datos personales que se recaban">
         <p><strong>De madres, padres y tutores:</strong> nombre completo, correo electrónico, número telefónico (opcional), parentesco con el estudiante y registro de las reuniones solicitadas.</p>
-        <p><strong>De estudiantes (menores de edad):</strong> nombre, CURP, grado y grupo, y los acuerdos que el personal docente decida registrar sobre su seguimiento académico. La CURP se utiliza exclusivamente para validar la relación entre el estudiante y su tutor.</p>
+        <p><strong>De estudiantes (menores de edad):</strong> nombre, grado y grupo, matrícula (opcional) y los acuerdos que el personal docente decida registrar sobre su seguimiento académico. No se recaba la CURP. La relación con el tutor se valida con un código institucional y la aprobación de la dirección.</p>
         <p><strong>Del personal docente:</strong> nombre, correo institucional, fotografía (opcional), horario laboral y asignaturas que imparte.</p>
         <p>No se recaban datos personales sensibles. Se solicita no incluir información de salud u otra información sensible en los campos de texto libre.</p>
       </Section>

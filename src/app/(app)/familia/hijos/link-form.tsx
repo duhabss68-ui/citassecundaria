@@ -10,12 +10,8 @@ export function LinkForm() {
     <ActionForm action={requestLink} resetOnSuccess>
       {({ pending, errors }) => (
         <>
-          <Field label="CURP del estudiante" htmlFor="curp" error={errors.curp} hint="18 caracteres, la encuentras en su acta o boleta.">
-            <Input id="curp" name="curp" autoCapitalize="characters" autoComplete="off" maxLength={18} required aria-invalid={!!errors.curp}
-              className="font-mono uppercase tracking-wider" placeholder="ABCD123456HDFRRR09" />
-          </Field>
-          <Field label="Código de vinculación" htmlFor="code" error={errors.code}>
-            <Input id="code" name="code" autoCapitalize="characters" autoComplete="off" maxLength={9} required aria-invalid={!!errors.code}
+          <Field label="Código de vinculación" htmlFor="code" error={errors.code} hint="Viene en el papel que te entregó la escuela. Mayúsculas y guiones no importan.">
+            <Input id="code" name="code" autoCapitalize="characters" autoComplete="off" maxLength={9} required aria-invalid={!!errors.code} autoFocus
               className="font-mono text-lg uppercase tracking-[0.3em]" placeholder="XXXX0000" />
           </Field>
           <Field label="Parentesco" htmlFor="relationship" error={errors.relationship}>

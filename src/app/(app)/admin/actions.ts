@@ -8,7 +8,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireSession } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { fromDbError, fieldErrorsFromZod, type ActionResult } from "@/lib/action-result";
-import { CURP_REGEX } from "@/lib/utils";
 import { dispatchSoon } from "@/lib/notifications/dispatcher";
 import { emailChannel } from "@/lib/notifications/channels/email";
 
@@ -104,9 +103,11 @@ export async function createStaff(_: ActionResult<{ link?: string }> | null, fd:
 }
 
 // ── Estudiantes ─────────────────────────────────────────────────────
+// Por decisión de la escuela no se almacena la CURP: basta el nombre, el
+// grupo y (opcional) la matrícula. El acceso de las familias se controla
+// con el código de vinculación + aprobación de la dirección.
 const studentSchema = z.object({
-  full_name: z.string().trim().min(5, "Nombre incompleto.").max(120),
-  curp: z.string().trim().toUpperCase().regex(CURP_REGEX, "CURP inválida."),
+  full_name: z.string().trim().min(5, "Escribe nombre y apellidos.").max(120),
   enrollment_code: z.string().trim().max(30).optional(),
   group_id: uuid,
 });
@@ -116,11 +117,11 @@ export async function saveStudent(_: ActionResult | null, fd: FormData): Promise
   if (!p.success) return { ok: false, error: "Revisa los datos.", fieldErrors: fieldErrorsFromZod(p.error.issues) };
   const { supabase, schoolId, cycleId } = await adminCtx();
   if (!cycleId) return { ok: false, error: "Configura primero el ciclo escolar vigente." };
-  const row = { school_id: schoolId, full_name: p.data.full_name, curp: p.data.curp, enrollment_code: p.data.enrollment_code || null };
+  const row = { school_id: schoolId, full_name: p.data.full_name, enrollment_code: p.data.enrollment_code || null };
   const { data: student, error } = p.data.id
     ? await supabase.from("students").update(row).eq("id", p.data.id).select("id").single()
     : await supabase.from("students").insert(row).select("id").single();
-  if (error) return error.code === "23505" ? { ok: false, error: "Ya existe un estudiante con esa CURP.", fieldErrors: { curp: "CURP duplicada." } } : fromDbError(error);
+  if (error) return error.code === "23505" ? { ok: false, error: "Ya existe un estudiante con esa matrícula.", fieldErrors: { enrollment_code: "Matrícula duplicada." } } : fromDbError(error);
   const { error: e2 } = await supabase.from("student_enrollments").upsert({ student_id: student.id, cycle_id: cycleId, group_id: p.data.group_id }, { onConflict: "student_id,cycle_id" });
   if (e2) return fromDbError(e2);
   if (!p.data.id) await supabase.from("student_link_codes").insert({ student_id: student.id });
@@ -147,6 +148,12 @@ export async function regenerateLinkCode(studentId: string): Promise<ActionResul
   return { ok: true, message: "Nuevo código generado. El anterior dejó de funcionar." };
 }
 
+const normName = (v: string) => v.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+/**
+ * Importa estudiantes desde .xlsx/.csv con columnas: Nombre, Grado, Grupo, Matrícula.
+ * Si el estudiante ya existe (misma matrícula o mismo nombre), se actualiza su grupo.
+ */
 export async function importStudents(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
   const file = fd.get("file");
   if (!(file instanceof File) || !file.size) return { ok: false, error: "Selecciona un archivo." };
@@ -161,36 +168,54 @@ export async function importStudents(_: ActionResult | null, fd: FormData): Prom
   } else {
     const wb = new ExcelJS.Workbook();
     try { await wb.xlsx.load(await file.arrayBuffer()); } catch { return { ok: false, error: "No se pudo leer el archivo." }; }
-    wb.worksheets[0]?.eachRow((r, n) => { if (n > 1) rows.push([1, 2, 3, 4, 5].map((i) => String(r.getCell(i).text ?? "").trim())); });
+    wb.worksheets[0]?.eachRow((r, n) => { if (n > 1) rows.push([1, 2, 3, 4].map((i) => String(r.getCell(i).text ?? "").trim())); });
   }
   if (!rows.length) return { ok: false, error: "El archivo no contiene estudiantes." };
   if (rows.length > 3000) return { ok: false, error: "Máximo 3000 estudiantes por archivo." };
 
-  const { data: groups } = await supabase.from("groups").select("id, name, grade:grades(level)").eq("cycle_id", cycleId);
+  const [{ data: groups }, { data: existing }] = await Promise.all([
+    supabase.from("groups").select("id, name, grade:grades(level)").eq("cycle_id", cycleId),
+    supabase.from("students").select("id, full_name, enrollment_code").eq("school_id", schoolId),
+  ]);
   const gmap = new Map((groups ?? []).map((g) => [`${(g.grade as unknown as { level: number }).level}-${g.name}`, g.id as string]));
-  const errors: string[] = [];
-  const valid: { full_name: string; curp: string; enrollment_code: string | null; group_id: string }[] = [];
-  rows.forEach((r, i) => {
-    const [name, curp, grade, group, matricula] = r;
-    const gid = gmap.get(`${String(grade).replace(/\D/g, "")}-${String(group).toUpperCase()}`);
-    if (!name || !CURP_REGEX.test(String(curp).toUpperCase()) || !gid) errors.push(`fila ${i + 2}`);
-    else valid.push({ full_name: name, curp: curp.toUpperCase(), enrollment_code: matricula || null, group_id: gid });
-  });
-  if (errors.length) return { ok: false, error: `Revisa nombre, CURP, grado y grupo en: ${errors.slice(0, 8).join(", ")}${errors.length > 8 ? "…" : ""}. Los grupos deben existir en el ciclo vigente.` };
+  const byCode = new Map((existing ?? []).filter((e) => e.enrollment_code).map((e) => [String(e.enrollment_code).toUpperCase(), e.id as string]));
+  const byName = new Map((existing ?? []).map((e) => [normName(e.full_name), e.id as string]));
 
-  const { data: upserted, error } = await supabase.from("students")
-    .upsert(valid.map((v) => ({ school_id: schoolId, full_name: v.full_name, curp: v.curp, enrollment_code: v.enrollment_code })), { onConflict: "school_id,curp" })
-    .select("id, curp");
-  if (error) return fromDbError(error);
-  const idByCurp = new Map((upserted ?? []).map((s) => [s.curp as string, s.id as string]));
+  const errors: string[] = [];
+  const valid: { id?: string; full_name: string; enrollment_code: string | null; group_id: string }[] = [];
+  const seen = new Set<string>();
+  rows.forEach((r, i) => {
+    const [name, grade, group, matricula] = r;
+    const gid = gmap.get(`${String(grade).replace(/\D/g, "")}-${String(group).toUpperCase().trim()}`);
+    const key = matricula ? `m:${matricula.toUpperCase()}` : `n:${normName(name ?? "")}`;
+    if (!name || name.trim().length < 5 || !gid) { errors.push(`fila ${i + 2}`); return; }
+    if (seen.has(key)) return; // fila duplicada en el archivo
+    seen.add(key);
+    const id = (matricula && byCode.get(matricula.toUpperCase())) || byName.get(normName(name));
+    valid.push({ id, full_name: name.trim(), enrollment_code: matricula || null, group_id: gid });
+  });
+  if (errors.length) return { ok: false, error: `Revisa nombre, grado y grupo en: ${errors.slice(0, 8).join(", ")}${errors.length > 8 ? "…" : ""}. Los grupos deben existir en el ciclo vigente.` };
+
+  const toInsert = valid.filter((v) => !v.id);
+  const toUpdate = valid.filter((v) => v.id);
+  if (toInsert.length) {
+    const { data: created, error } = await supabase.from("students")
+      .insert(toInsert.map((v) => ({ school_id: schoolId, full_name: v.full_name, enrollment_code: v.enrollment_code })))
+      .select("id");
+    if (error) return error.code === "23505" ? { ok: false, error: "Hay matrículas repetidas en el archivo o ya registradas con otro nombre." } : fromDbError(error);
+    created!.forEach((c, i) => { toInsert[i].id = c.id as string; });
+  }
+  for (const v of toUpdate) {
+    await supabase.from("students").update({ full_name: v.full_name, ...(v.enrollment_code ? { enrollment_code: v.enrollment_code } : {}) }).eq("id", v.id!);
+  }
   const { error: e2 } = await supabase.from("student_enrollments").upsert(
-    valid.map((v) => ({ student_id: idByCurp.get(v.curp)!, cycle_id: cycleId, group_id: v.group_id })), { onConflict: "student_id,cycle_id" });
+    valid.map((v) => ({ student_id: v.id!, cycle_id: cycleId, group_id: v.group_id })), { onConflict: "student_id,cycle_id" });
   if (e2) return fromDbError(e2);
   const { error: e3 } = await supabase.from("student_link_codes").upsert(
-    [...idByCurp.values()].map((id) => ({ student_id: id })), { onConflict: "student_id", ignoreDuplicates: true });
+    valid.map((v) => ({ student_id: v.id! })), { onConflict: "student_id", ignoreDuplicates: true });
   if (e3) return fromDbError(e3);
   refresh();
-  return { ok: true, message: `Se importaron ${valid.length} estudiantes. Descarga los códigos de vinculación desde Reportes.` };
+  return { ok: true, message: `Listo: ${toInsert.length} estudiantes nuevos y ${toUpdate.length} actualizados. Descarga los códigos de vinculación desde Reportes.` };
 }
 
 // ── Catálogo ────────────────────────────────────────────────────────

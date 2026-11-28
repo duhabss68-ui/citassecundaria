@@ -85,7 +85,7 @@ export default async function Landing() {
         <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
           <h2 className="text-center text-2xl font-bold tracking-tight">¿Cómo funciona?</h2>
           <ol className="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-3">
-            {[["Crea tu cuenta", "Con tu correo y una contraseña."], ["Vincula a tu hijo", "Con su CURP y el código que te entrega la escuela."], ["Agenda", "Elige docente, fecha y hora. Recibirás la confirmación."]].map(([t, d], i) => (
+            {[["Crea tu cuenta", "Con tu correo y una contraseña."], ["Vincula a tu hijo", "Con el código que te entrega la escuela."], ["Agenda", "Elige docente, fecha y hora. Recibirás la confirmación."]].map(([t, d], i) => (
               <li key={t} className="rounded-2xl border border-border p-5">
                 <span className="grid size-9 place-items-center rounded-full bg-accent text-sm font-bold text-white">{i + 1}</span>
                 <p className="mt-3 font-semibold">{t}</p><p className="text-sm text-muted">{d}</p>

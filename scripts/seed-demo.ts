@@ -34,7 +34,7 @@ async function reset() {
     await db.from("appointments").delete().or(`teacher_id.in.(${ids}),guardian_id.in.(${ids})`);
   }
   for (const u of users) await db.auth.admin.deleteUser(u.id);
-  await db.from("students").delete().like("curp", "%DEMO%");
+  await db.from("students").delete().like("enrollment_code", "DEMO-%");
   console.log(`✔ Eliminadas ${users.length} cuentas de demostración.`);
 }
 
@@ -131,7 +131,7 @@ async function seed() {
     }
   }
 
-  // Estudiantes ficticios (CURP con marca DEMO)
+  // Estudiantes ficticios (matrícula con prefijo DEMO-; la clave interna sólo identifica a cada uno en este script)
   const students = [
     ["Sofía Hernández Ruiz", "HERS120304MDEMOFA1", "1A"], ["Diego Hernández Ruiz", "HERD100506HDEMOGA2", "3A"],
     ["Valentina López Cruz", "LOCV120708MDEMOLA3", "1A"], ["Mateo García Flores", "GAFM110910HDEMOTA4", "2A"],
@@ -139,9 +139,11 @@ async function seed() {
     ["Camila Vargas León", "VALC110303MDEMOMA7", "2A"], ["Emiliano Castro Paz", "CAPE100404HDEMOMA8", "3A"],
   ];
   const sid: Record<string, string> = {};
-  for (const [name, curp, g] of students) {
-    const s = must(await db.from("students").upsert({ school_id: school.id, full_name: name, curp }, { onConflict: "school_id,curp" }).select("id").single(), "estudiante");
-    sid[curp] = s.id;
+  for (const [name, key, g] of students) {
+    const matricula = `DEMO-${key.slice(0, 4)}`;
+    const found = await db.from("students").select("id").eq("school_id", school.id).eq("enrollment_code", matricula).maybeSingle();
+    const s = found.data ?? must(await db.from("students").insert({ school_id: school.id, full_name: name, enrollment_code: matricula }).select("id").single(), "estudiante");
+    sid[key] = s.id;
     await db.from("student_enrollments").upsert({ student_id: s.id, cycle_id: cycle.id, group_id: groups[g] }, { onConflict: "student_id,cycle_id" });
     await db.from("student_link_codes").upsert({ student_id: s.id }, { onConflict: "student_id", ignoreDuplicates: true });
   }
@@ -154,8 +156,8 @@ async function seed() {
     [fam, "HERS120304MDEMOFA1", "madre", "approved"], [fam, "HERD100506HDEMOGA2", "madre", "approved"],
     [fam2, "LOCV120708MDEMOLA3", "padre", "approved"], [fam3, "TODR120101MDEMOGA5", "madre", "pending"],
   ] as const;
-  for (const [g, curp, rel, status] of links) {
-    await db.from("guardian_students").upsert({ school_id: school.id, guardian_id: g, student_id: sid[curp], relationship: rel, status, reviewed_by: status === "approved" ? admin : null, reviewed_at: status === "approved" ? new Date().toISOString() : null },
+  for (const [g, key, rel, status] of links) {
+    await db.from("guardian_students").upsert({ school_id: school.id, guardian_id: g, student_id: sid[key], relationship: rel, status, reviewed_by: status === "approved" ? admin : null, reviewed_at: status === "approved" ? new Date().toISOString() : null },
       { onConflict: "guardian_id,student_id" });
   }
   await db.from("profiles").update({ status: "active" }).in("id", [fam, fam2]);

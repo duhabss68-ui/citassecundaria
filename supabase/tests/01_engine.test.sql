@@ -149,8 +149,8 @@ reset role;
 -- ---------------------------------------------------------------------
 select tests.login('30000000-0000-4000-a000-000000000001');
 set role authenticated;
-select tests.assert((select public.request_student_link('TOAS120304MDFRNFA1', 'XXXX0000') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select public.request_student_link('toas120304mdfrnfa1', 'abcd-2345', 'madre');
+select tests.assert((select public.request_student_link('XXXX0000') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select public.request_student_link('abcd-2345', 'madre');
 -- Pendiente: aún no ve al estudiante ni puede agendar
 select tests.assert((select count(*) = 0 from public.students), 'Vínculo pendiente no da acceso al estudiante');
 select tests.expect_error($$
@@ -164,12 +164,12 @@ reset role;
 -- Rate limiting de vinculación
 select tests.login('30000000-0000-4000-a000-000000000003');
 set role authenticated;
-select tests.assert((select public.request_student_link('DIMM120708HDFZTTA3', 'BAD00001') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select tests.assert((select public.request_student_link('DIMM120708HDFZTTA3', 'BAD00002') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select tests.assert((select public.request_student_link('DIMM120708HDFZTTA3', 'BAD00003') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select tests.assert((select public.request_student_link('DIMM120708HDFZTTA3', 'BAD00004') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select tests.assert((select public.request_student_link('DIMM120708HDFZTTA3', 'BAD00005') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
-select tests.expect_error($$ select public.request_student_link('DIMM120708HDFZTTA3', 'JKLM2345') $$, 'rate_limited');
+select tests.assert((select public.request_student_link('BAD00001') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select tests.assert((select public.request_student_link('BAD00002') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select tests.assert((select public.request_student_link('BAD00003') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select tests.assert((select public.request_student_link('BAD00004') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select tests.assert((select public.request_student_link('BAD00005') ->> 'error') = 'no_match', 'Código incorrecto rechazado');
+select tests.expect_error($$ select public.request_student_link('JKLM2345') $$, 'rate_limited');
 reset role;
 
 -- La familia no puede auto-aprobarse
@@ -191,7 +191,7 @@ select tests.assert((select status = 'active' from public.profiles where id = '3
 -- Segunda familia vinculada a Diego (1°A)
 select tests.login('30000000-0000-4000-a000-000000000002');
 set role authenticated;
-select public.request_student_link('PEDD120506HDFRZGA2', 'EFGH6789', 'padre');
+select public.request_student_link('EFGH6789', 'padre');
 reset role;
 select tests.login('10000000-0000-4000-a000-000000000001');
 set role authenticated;
@@ -427,5 +427,14 @@ reset role;
 select tests.assert((select count(*) = 0 from public.appointments
   where teacher_id = '20000000-0000-4000-a000-000000000001' and status in ('pending','confirmed','rescheduled')),
   'Suspender a un docente cancela sus citas futuras');
+
+-- Estudiantes sin CURP: vinculación sólo con código institucional
+insert into public.students (id, school_id, full_name) values
+  ('50000000-0000-4000-a000-000000000009', '00000000-0000-4000-a000-000000000001', 'Sin Curp Alumno');
+insert into public.student_link_codes (student_id, code) values ('50000000-0000-4000-a000-000000000009', 'NCRP2345');
+select tests.login('30000000-0000-4000-a000-000000000002');
+set role authenticated;
+select tests.assert((select public.request_student_link('ncrp-2345', 'padre') ->> 'ok') = 'true', 'Vinculación sólo con código (sin CURP)');
+reset role;
 
 \echo '  ✓ motor de disponibilidad, reservaciones, RLS y estadísticas'

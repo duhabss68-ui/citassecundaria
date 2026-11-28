@@ -56,7 +56,7 @@ export default async function GuardianHome() {
               <p className="font-semibold text-amber-900">{pendingLinks ? "La escuela está revisando tu solicitud" : "Vincula a tus hijos para comenzar"}</p>
               <p className="text-sm text-amber-800">{pendingLinks
                 ? "Te avisaremos en cuanto la dirección confirme tu relación con el estudiante. Normalmente toma de 1 a 2 días hábiles."
-                : "Necesitas la CURP de tu hijo y el código de vinculación que te entrega la escuela."}</p>
+                : "Sólo necesitas el código de vinculación de tu hijo, que te entrega la escuela."}</p>
             </div>
             <Button asChild variant={pendingLinks ? "outline" : "primary"}><Link href="/familia/hijos">{pendingLinks ? "Ver estado" : "Vincular ahora"}</Link></Button>
           </CardContent>

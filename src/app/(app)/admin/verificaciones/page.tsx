@@ -19,13 +19,13 @@ export default async function VerificationsPage() {
   const supabase = await createClient();
   const [{ data: links }, { data: orphan }] = await Promise.all([
     supabase.from("guardian_students")
-      .select("id, relationship, requested_at, guardian:profiles!guardian_students_guardian_id_fkey(id, full_name, status, private:profile_private(email, phone)), student:students(full_name, curp, enrollments:student_enrollments(group:groups(name, grade:grades(level), cycle:school_cycles(is_current))))")
+      .select("id, relationship, requested_at, guardian:profiles!guardian_students_guardian_id_fkey(id, full_name, status, private:profile_private(email, phone)), student:students(full_name, enrollment_code, enrollments:student_enrollments(group:groups(name, grade:grades(level), cycle:school_cycles(is_current))))")
       .eq("status", "pending").order("requested_at"),
     supabase.from("profiles").select("id, full_name, created_at, private:profile_private(email)").eq("role", "guardian").eq("status", "pending").order("created_at", { ascending: false }).limit(50),
   ]);
   type Link = { id: string; relationship: string; requested_at: string;
     guardian: { id: string; full_name: string; status: string; private: { email: string; phone: string | null } | null } | null;
-    student: { full_name: string; curp: string; enrollments: { group: { name: string; grade: { level: number } | null; cycle: { is_current: boolean } | null } | null }[] } | null };
+    student: { full_name: string; enrollment_code: string | null; enrollments: { group: { name: string; grade: { level: number } | null; cycle: { is_current: boolean } | null } | null }[] } | null };
   const rows = (links ?? []) as unknown as Link[];
   const withLinks = new Set(rows.map((r) => r.guardian?.id));
   const pendingAccounts = (orphan ?? []).filter((p) => !withLinks.has(p.id));
@@ -51,7 +51,7 @@ export default async function VerificationsPage() {
                 </div>
                 <div className="rounded-xl bg-slate-50 p-3 text-sm">
                   <p><span className="text-muted">{RELATIONSHIPS.find((x) => x.value === r.relationship)?.label} de </span><span className="font-semibold">{r.student?.full_name}</span></p>
-                  <p className="font-mono text-xs text-muted">{r.student?.curp} {g && `· ${g.grade?.level}° ${g.name}`}</p>
+                  <p className="text-xs text-muted">{g ? `${g.grade?.level}° ${g.name}` : "Sin grupo"}{r.student?.enrollment_code ? ` · Matrícula ${r.student.enrollment_code}` : ""}</p>
                   <p className="mt-1 flex items-center gap-1 text-xs text-muted"><Clock className="size-3" />Solicitado {relativeFromNow(r.requested_at)} · validado con código institucional</p>
                 </div>
                 <ReviewButtons linkId={r.id} />

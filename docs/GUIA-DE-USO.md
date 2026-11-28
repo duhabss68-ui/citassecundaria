@@ -3,7 +3,7 @@
 ## Familias (madres, padres y tutores)
 
 1. **Crea tu cuenta** en *Crear cuenta*: nombre, correo, teléfono (opcional) y contraseña. Confirma tu correo con el enlace que recibirás.
-2. **Vincula a tus hijos** en *Mis hijos*: escribe la CURP del estudiante y el código de 8 caracteres que te entregó la escuela. La dirección revisará la solicitud (normalmente 1–2 días hábiles) y te avisará.
+2. **Vincula a tus hijos** en *Mis hijos*: escribe el código de 8 caracteres que te entregó la escuela (uno por cada hijo). La dirección revisará la solicitud (normalmente 1–2 días hábiles) y te avisará.
 3. **Agenda una cita** en *Agendar cita*:
    1. Elige a tu hijo.
    2. Elige al docente (sólo aparecen quienes le dan clase).

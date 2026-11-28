@@ -68,7 +68,7 @@ npm run create:admin -- --email directora@escuela.edu.mx --name "Nombre Completo
 
 2. En **Configuración**: datos de la escuela, logotipo, colores, políticas y responsable de datos personales.
 3. En **Grados, grupos y materias**: crea los grupos del ciclo.
-4. En **Estudiantes**: importa la matrícula (plantilla Excel) y descarga los **códigos de vinculación** desde Reportes para entregarlos a cada familia (boleta, circular o junta).
+4. En **Estudiantes**: importa la lista de estudiantes (plantilla Excel: nombre, grado, grupo y matrícula opcional) y descarga los **códigos de vinculación** desde Reportes para entregarlos a cada familia (boleta, circular o junta).
 5. En **Docentes**: registra al personal; cada docente recibe su enlace de activación, configura su horario y habilita sus horarios de atención.
 6. Imprime el **cartel QR** (Reportes) y difúndelo.
 
